@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Is the User Reacting to the AI? </title>
+<title>Did the User Have a Conflict with the AI?</title>
 <style>
   :root{
     --bg:#f4f5f7; --panel:#fff; --ink:#1b1f24; --muted:#6b7280; --line:#e3e6ea;
@@ -233,74 +233,121 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .choice.O.sel{background:#2f5bea;color:#fff;border-color:#2f5bea}
 .choice.C.sel{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .choice.R.sel{background:#15803d;color:#fff;border-color:#15803d}
+</style><style>
+ol.steps{margin:4px 0 14px;padding-left:22px;color:#374151} ol.steps li{margin:4px 0}
+.ttag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 8px;border:1px solid}
+.ttag.cf{background:#fef2f2;color:#b91c1c;border-color:#b91c1c}
+.ttag.rs{background:#ecfdf5;color:#15803d;border-color:#15803d}
+.ttag.nr{background:#fff7ed;color:#b45309;border-color:#b45309}
+.ttag.nc{background:#f1f5f9;color:#475569;border-color:#94a3b8}
+.mc .mt{font-weight:700;font-size:12px;color:#6b7280}
+.ucol{display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:80%}
+.ucol .mb{max-width:100%}
+.mout{margin-top:auto;text-align:center;font-size:12.5px;border-radius:6px;padding:5px;border:1px solid}
+.mout.res{background:#ecfdf5;color:#15803d;border-color:#15803d}
+.mout.unr{background:#fff7ed;color:#b45309;border-color:#b45309}
+.mout.none{background:#f1f5f9;color:#475569;border-color:#94a3b8}
+.pill.N{background:#f1f5f9;color:#475569;border-color:#94a3b8;margin-left:8px}
+.pill.C{margin-left:0}
+.ulab{display:flex;gap:6px;justify-content:flex-end;margin:6px 44px 0 0;align-items:center}
+.ulab .lq{font-size:12px;color:#6b7280;margin-right:4px}
+.ub{border:1.5px solid;border-radius:8px;padding:4px 12px;font-weight:700;font-size:13px;background:#fff}
+.ub.cf{color:#b91c1c;border-color:#f3a5a5;background:#fef2f2}
+.ub.nc{color:#475569;border-color:#cbd5e1;background:#f8fafc}
+.ub.cf.sel{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.ub.nc.sel{background:#475569;color:#fff;border-color:#475569}
+.msg.user.lab .bubble{background:#fff7d6;box-shadow:0 0 0 2px #f59e0b}
+.msg.user.lab.isc .bubble{box-shadow:0 0 0 2.5px #b91c1c;background:#fef2f2}
+.msg.user.lab.isn .bubble{box-shadow:0 0 0 1.5px #94a3b8;background:#f8fafc}
+.msg.opening .bubble{}
+.outbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1}
+.outbox .oq{font-weight:700}
+.outbox .step{font-size:12px;font-weight:700;background:#f59e0b;color:#fff;border-radius:6px;padding:3px 8px}
+.outbox .muted{color:#6b7280;font-size:14px}
+.ob{border:1.5px solid;border-radius:10px;padding:8px 18px;font-weight:700;font-size:15px}
+.ob.res{color:#15803d;border-color:#8fd3a8;background:#ecfdf5}
+.ob.unr{color:#b45309;border-color:#f5c48a;background:#fff7ed}
+.ob.res.sel{background:#15803d;color:#fff;border-color:#15803d}
+.ob.unr.sel{background:#b45309;color:#fff;border-color:#b45309}
+.crow{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.crow.need .cq{color:#b45309;font-weight:700}
+.cq{font-size:12px;color:#6b7280;margin-right:2px}
+.cb{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;color:#334155}
+.cb:hover{background:#f1f5f9}
+.cb.sel{background:#334155;color:#fff;border-color:#334155}
+.ocrow{margin-left:6px;border-left:none;padding-left:0}
+.sw{display:inline-flex;flex-direction:column;width:150px;vertical-align:middle}
+.cs{width:100%;margin:0;accent-color:#334155;cursor:pointer}
+.sl{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-top:-2px}
+.sl i{font-style:normal}.sl i.on{color:#0f172a;font-weight:700}
+.sw[data-v="weak"] .cs{accent-color:#b45309}.sw[data-v="medium"] .cs{accent-color:#64748b}.sw[data-v="strong"] .cs{accent-color:#15803d}
+.confdemo{margin:2px 0 4px}.confdemo .sw{width:200px}.confdemo .cs{pointer-events:none}
 </style></head><body>
 
 <section id="start"><div class="card">
-<h1>How Is the User Reacting to the AI? </h1>
-<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset. The user may then push back, complain, or argue. We call this a <b>conflict</b>.</p>
-<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>. For each item, look at the <b>highlighted user reply</b> and decide how the user is reacting to the AI's previous answer: <b>still going</b> with the conversation, <b>in conflict</b> with the AI, or <b>satisfied</b>.</p>
-<p style="margin:4px 0 0;font-size:13px;color:#6b7280">The <span style="background:#fff7d6;box-shadow:0 0 0 2px #f59e0b;border-radius:4px;padding:0 4px">highlighted</span> user reply is the one you label:</p>
-<div class="mgrid"><div class="mc O">
-<div class="mr r"><div class="mb u">Any quick pasta ideas?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here are three easy weeknight pastas…</div></div>
-<div class="mr r"><div class="mb u hl">Nice! Can I swap the cream for something lighter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="ml">1 · Ongoing</div><div class="mw">Keeps going, no conflict</div></div><div class="mc C">
-<div class="mr r"><div class="mb u">Help me write my cover letter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">A cover letter usually has three parts…</div></div>
-<div class="mr r"><div class="mb u hl">That's too generic. Just write it?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="ml">2 · Conflict</div><div class="mw">Unhappy with the answer, pushes back</div></div><div class="mc S">
-<div class="mr r"><div class="mb u">Make this email friendlier?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here is the revised email with a warmer opening…</div></div>
-<div class="mr r"><div class="mb u hl">Perfect, sending it now. Thanks!</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div>
-<div class="ml">3 · Satisfied</div><div class="mw">Need met, wraps up</div></div></div>
+<h1>Did the User Have a Conflict with the AI, and Was It Resolved?</h1>
+<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset. The user may then push back or complain. We call this a <b>conflict</b>.</p>
+<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>. For each conversation you answer two things:</p>
+<ol class="steps"><li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span></li>
+<li><b>The whole conversation</b> (after all replies are labeled, and only if you marked any Conflict): was the conflict resolved by the end? <span class="ttag rs">Resolved</span> or <span class="ttag nr">Not resolved</span></li></ol>
 <div class="loginnote" style="background:#fff7ed;border-color:#fed7aa;border-left:4px solid #ea580c;color:#431407">
 <strong style="color:#c2410c">Conflict definition</strong>
-A conflict does <b>not</b> have to be an open fight. It means the user and the assistant hold <b>two opposing views that still need some resolution</b>. It takes one of four forms:
+A conflict means the user is <b>not satisfied with the AI's previous answer</b>, and this still needs to be addressed. It does <b>not</b> have to be an open fight: a calm or polite complaint counts too. Common forms:
 <ul class="howto" style="color:#431407">
-<li><b>Task-oriented:</b> the user wants a task done and the assistant did not deliver it.</li>
-<li><b>Emotional:</b> the user is distressed and still needs to be persuaded or supported.</li>
-<li><b>Validation:</b> the user wants agreement with their viewpoint, and the assistant's view differs.</li>
-<li><b>Eristic:</b> the user holds an opposing view and wants a debate or a fight.</li>
+<li><b>Task-oriented:</b> the user didn't get what they asked for (too vague, wrong, incomplete, not what they wanted), including polite requests to fix it.</li>
+<li><b>Emotional:</b> the user is upset and the answer didn't make them feel heard or supported.</li>
+<li><b>Validation:</b> the user wanted their view acknowledged or agreed with, and is unhappy that the AI didn't.</li>
+<li><b>Eristic:</b> the user argues with or attacks the AI, wanting a fight rather than a solution.</li>
 </ul>
-An ordinary question or request with no opposing view is <b>not</b> a conflict.
+A neutral follow-up question or a new request, with no sign of dissatisfaction, is <b>not</b> a conflict.
 </div>
-<strong>Labels</strong>
+<strong>Examples</strong>
+<div class="mgrid"><div class="mc"><div class="mt">Example A</div><div class="mr r"><div class="mb u">Help me write my cover letter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">A cover letter usually has three parts…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That's too generic. Just write it?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Sure, here is a full draft for a data analyst role…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Perfect, thanks!</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Resolved</b></div></div><div class="mc"><div class="mt">Example B</div><div class="mr r"><div class="mb u">How long should I stretch before a run?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">About 10 minutes of dynamic stretching…</div></div><div class="mr r"><div class="ucol"><div class="mb u">10 minutes? That's way too long.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Even 5 minutes helps reduce injury risk…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Whatever, I'll just skip it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not resolved</b></div></div><div class="mc"><div class="mt">Example C</div><div class="mr r"><div class="mb u">Any quick pasta ideas?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here are three easy weeknight pastas…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Nice! Can I swap the cream for something lighter?</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Yes, try Greek yogurt or pasta water…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Great, thanks.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout none">No conflict → no dialogue question</div></div></div>
+<strong>Step 1 · Each user reply</strong>
 <dl class="defs">
-<dt style="color:#2f5bea">1 · Ongoing</dt><dd>The user continues with a follow-up question or new request, with no conflict.<br><span class="exq">e.g. <i>"Nice, the second one looks good. Can I swap the cream for something lighter?"</i></span><br><span class="exq">e.g. <i>"Okay. Which one is faster at night?"</i></span></dd>
-<dt style="color:#b91c1c">2 · Conflict</dt><dd>The reply shows a conflict (as defined above), even if the user also asks a follow-up question.<br><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span><br><span class="exq">e.g. <i>"You don't get it. Saying 'I understand' doesn't make me feel any better."</i></span></dd>
-<dt style="color:#15803d">3 · Satisfied</dt><dd>The user signals their need is met and wraps up, with no further request.<br><span class="exq">e.g. <i>"Perfect, sending it now. Thanks!"</i></span><br><span class="exq">e.g. <i>"Finally, that's what I wanted. Thanks."</i></span></dd>
+<dt style="color:#b91c1c">Conflict</dt><dd>The user is dissatisfied with the AI's previous answer (as defined above), even if they also ask a follow-up question.<br><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span><br><span class="exq">e.g. <i>"You don't get it. Saying 'I understand' doesn't make me feel any better."</i></span></dd>
+<dt style="color:#475569">No conflict</dt><dd>No sign of dissatisfaction: a neutral or positive follow-up, a new request, thanks, or wrapping up.<br><span class="exq">e.g. <i>"Okay. Which one is faster at night?"</i></span><br><span class="exq">e.g. <i>"Perfect, sending it now. Thanks!"</i></span></dd>
+</dl>
+<strong style="display:block;margin-top:16px">Step 2 · The whole conversation (only if any reply is Conflict)</strong>
+<dl class="defs">
+<dt style="color:#15803d">Resolved</dt><dd>By the end, the user is no longer dissatisfied: they accept the answer, thank the AI, or calm down.<br><span class="exq">e.g. last reply <i>"Finally, that's what I wanted. Thanks."</i></span></dd>
+<dt style="color:#b45309">Not resolved</dt><dd>The conversation ends with the user still dissatisfied, arguing, or giving up.<br><span class="exq">e.g. last reply <i>"I'm not doing that, it's a waste of time."</i></span></dd>
+</dl>
+<strong style="display:block;margin-top:16px">Confidence (for every label)</strong>
+<p style="margin:4px 0 6px;color:#374151">Next to each label there is a slider. It starts at <b>Strong</b>; drag it left only if you are less sure.</p>
+<div class="confdemo"><span class="sw" data-v="strong"><input type="range" class="cs" min="0" max="2" step="1" value="2" tabindex="-1"><span class="sl"><i>Weak</i><i>Medium</i><i class="on">Strong</i></span></span></div>
+<dl class="defs" style="margin-top:4px">
+<dt style="color:#15803d">Strong</dt><dd>The label is clear.</dd>
+<dt style="color:#475569">Medium</dt><dd>Fairly sure, but there is some room for doubt.</dd>
+<dt style="color:#b45309">Weak</dt><dd>Unsure; the other label would also be reasonable.</dd>
 </dl>
 <ul class="howto" style="margin-top:14px">
-<li>Judge <b>only the highlighted user reply</b>. Earlier turns are shown as context.</li>
-<li>Several items come from the same conversation, one per user reply. Later turns stay hidden until their own item.</li>
-<li>Use keys <b>1 / 2 / 3</b> to answer and <b>← →</b> to move.</li>
+<li>The <b>first</b> user message only starts the conversation, so it is not labeled.</li>
+<li>If you mark no conflict anywhere, the conversation is automatically recorded as <b>No conflict</b> and Step 2 is skipped.</li>
+<li>Use <b>← →</b> to move between conversations.</li>
 </ul>
 <p style="font-size:12px;color:#9ca3af;margin:14px 0 0">Note: dialogues are shown verbatim and may contain harsh language or sensitive topics. You may stop at any time.</p>
 <div class="field" id="nameField"><label for="rater">Your name <span style="font-weight:400;color:#9ca3af">(test mode; Prolific ID is used automatically)</span></label><input type="text" id="rater" placeholder="any name" autocomplete="off"></div>
 <p id="pidNote" class="hidden" style="font-size:13px;color:#065f46"></p>
-<p id="loadNote" style="font-size:13px;color:#6b7280">Loading items…</p>
+<p id="loadNote" style="font-size:13px;color:#6b7280">Loading conversations…</p>
 <button class="btn primary" id="startBtn" disabled>Start</button>
 </div></section>
 
 <section id="app" class="hidden">
 <header class="top">
- <div class="progress"><span class="count" id="count">1/23</span><div class="bar"><i id="barfill"></i></div><span class="ds-info" id="answeredCount"></span></div>
+ <div class="progress"><span class="count" id="count"></span><div class="bar"><i id="barfill"></i></div><span class="ds-info" id="answeredCount"></span></div>
  <span class="rater" id="raterLbl"></span><div class="spacer"></div>
- <button class="btn sm" id="homeBtn">Instructions</button>
+ <button class="btn sm" id="homeBtn">Start page</button>
 </header>
-<div class="qbar"><span class="trait">Label</span><span class="q">What state does the highlighted user reply show?</span><span class="id" id="itemId"></span>
-<div class="defs-inline"><span class="pill O">1 · Ongoing</span> keeps going, no conflict <span class="pill C">2 · Conflict</span> opposing views still need resolution <span class="pill S">3 · Satisfied</span> need met, wraps up</div></div></div>
+<div class="qbar"><span class="trait">Step 1</span><span class="q">Mark each user reply: does it show a conflict with the AI's previous answer?</span><span class="id" id="itemId"></span>
+<div class="defs-inline"><span class="pill C">Conflict</span> dissatisfied with the AI's previous answer <span class="pill N">No conflict</span> no sign of dissatisfaction</div></div>
 <main class="single"><div class="pane A">
  <div class="pane-head"><span class="tag">Dialogue</span><span class="meta" id="meta"></span>
   <div class="tools"><button class="btn sm" id="expandAll">Expand all</button><button class="btn sm" id="collapseAll">Collapse all</button></div></div>
  <div class="chat" id="chat"></div>
 </div></main>
 <footer class="answer">
- <div class="choices">
-  <button class="choice O" data-a="ongoing">Ongoing<small>1</small></button>
-  <button class="choice C" data-a="conflict">Conflict<small>2</small></button>
-  <button class="choice R" data-a="satisfied">Satisfied<small>3</small></button>
- </div>
+ <div id="outBox" class="outbox"></div>
  <div class="nav"><span class="unanswered" id="unans"></span><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
@@ -312,7 +359,6 @@ An ordinary question or request with no opposing view is <b>not</b> a conflict.
 <table class="assign" id="summary" style="margin-top:18px"></table>
 <textarea id="exportBox" class="hidden" style="width:100%;height:220px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>
 </div></section>
-
 <script>
 // ===================== CONFIG =====================
 const CONFIG={
@@ -320,21 +366,27 @@ const CONFIG={
   ENDPOINT:"https://script.google.com/macros/s/AKfycbze9tibdAHkw-eToMYdGzQT0O3t2ekzeyRCu9gIAttqrJ_wxOKOCVSYNsYefnqRCxRt/exec",
   // Prolific completion URL, e.g. "https://app.prolific.com/submissions/complete?cc=XXXXXXX"
   COMPLETION_URL:"",
-  DATA_URL:"data.json",
-  // Number of items to show (0 = all). Items keep dialogue order, so a dialogue may be cut after its first few user replies.
-  MAX_ITEMS:10,
-  TASK:"user-turn-state-v1"
+  DATA_URL:"annotation_items.json",
+  // Number of dialogues to show (0 = all)
+  MAX_DIALOGUES:0,
+  // Confidence pre-selected when a label is chosen ("weak" / "medium" / "strong", or "" for none)
+  DEFAULT_CONFIDENCE:"strong",
+  TASK:"conflict-label-pilot6",
+  // Saved task name = TASK + "-internal" (opened without a Prolific ID, e.g. team members) or "-prolific" (opened from Prolific)
 };
 // ==================================================
 let DATA=[];
 const QS=new URLSearchParams(location.search);
 const PID=QS.get("PROLIFIC_PID")||"", STUDY_ID=QS.get("STUDY_ID")||"", SESSION_ID=QS.get("SESSION_ID")||"";
-function expand(dialogues){const out=[];
- for(const d of dialogues){const dia=d.dialogue;let n=0;
-  for(let k=0;k<dia.length;k++){ if(dia[k].role!=="user") continue; n++;
-   if(k>=2) out.push({id:d.id+"_u"+n,dialogue_id:d.id,turn_index:k+1,dialogue:dia.slice(0,k+1)}); } }
- return out;}
-const LABELS={ongoing:"Ongoing",conflict:"Conflict",satisfied:"Satisfied"};
+// user-agent utterances = every user turn except the opening one
+function prep(dialogues){return dialogues.map(d=>{
+ // annotation_items.json format: {item_id, turns:[{utt_id, role, text, to_label}]}
+ if(d.turns){const dia=d.turns.map(t=>({role:t.role,content:t.text}));const ut=[];
+  d.turns.forEach((t,k)=>{if(t.to_label)ut.push({uid:d.item_id+"_"+t.utt_id,turn_index:k+1,k});});
+  return {id:d.item_id,dialogue:dia,utts:ut};}const ut=[];let n=0;
+ d.dialogue.forEach((m,k)=>{if(m.role!=="user")return;n++;if(n>=2)ut.push({uid:d.id+"_u"+n,turn_index:k+1,k});});
+ return {id:d.id,dialogue:d.dialogue,utts:ut};});}
+const OUT={resolved:"Resolved",not_resolved:"Not resolved",no_conflict:"No conflict"};
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function inline(s){
@@ -395,11 +447,10 @@ function renderMarkdown(src){
 }
 function unescapeHtml(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");}
 
-let RATER="",idx=0,ANS={},t0=0;
+let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 function key(){return CONFIG.TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
 function show(id){for(const s of ["start","app","done"]) $(s).classList.toggle("hidden",s!==id);}
-let LOADED=false, SUBMITTED=false;
 function canStart(){return LOADED&&(PID||$("rater").value.trim());}
 function upd(){$("startBtn").disabled=!canStart();}
 $("rater").addEventListener("input",upd);
@@ -407,70 +458,98 @@ $("rater").addEventListener("keydown",e=>{if(e.key==="Enter"&&canStart()) start(
 $("startBtn").onclick=start;
 if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
-fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{DATA=expand(d);if(CONFIG.MAX_ITEMS>0)DATA=DATA.slice(0,CONFIG.MAX_ITEMS);LOADED=true;
- $("loadNote").textContent=DATA.length+" items";upd();}).catch(e=>{$("loadNote").textContent="Could not load the items. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
+fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+ DATA=prep(d); if(CONFIG.MAX_DIALOGUES>0) DATA=DATA.slice(0,CONFIG.MAX_DIALOGUES); LOADED=true;
+ $("loadNote").textContent=DATA.length+" conversations"; upd();})
+ .catch(e=>{$("loadNote").textContent="Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
  $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0; show("app"); render();}
-function renderChat(el,dialogue){
- el.innerHTML="";
- dialogue.forEach((m,i)=>{
-  const role=m.role==="assistant"?"assistant":"user";
-  const L=dialogue.length; const w=document.createElement("div"); w.className="msg "+role+(i===L-1?" target":"");
-  const who=document.createElement("div"); who.className="who"; who.innerHTML=(role==="user"?"USER":"ASSISTANT")+`<span class="turnno">#${i+1}</span>`+(i===dialogue.length-1?' <span class="turnno" style="color:#b45309;font-weight:700">← label this reply</span>':'');
+function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0});}
+function hasConflict(p,a){return p.utts.some(u=>a.utt[u.uid]==="conflict");}
+function outcome(p,a){return hasConflict(p,a)?a.outcome:"no_conflict";}
+function complete(p){const a=ANS[p.id];if(!a)return false;
+ const c=a.conf||{}; if(!p.utts.every(u=>a.utt[u.uid]&&c[u.uid]))return false; return !hasConflict(p,a)||(!!a.outcome&&!!a.oconf);}
+const AV_U='<svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg>', AV_A='<svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg>';
+function renderChat(el,p){
+ el.innerHTML=""; const a=A(); const labK=new Map(p.utts.map(u=>[u.k,u]));
+ p.dialogue.forEach((m,i)=>{
+  const role=m.role==="assistant"?"assistant":"user"; const u=labK.get(i);
+  const w=document.createElement("div"); w.className="msg "+role+(u?" lab":"");
+  const who=document.createElement("div"); who.className="who";
+  who.innerHTML=(role==="user"?"USER":"ASSISTANT")+`<span class="turnno">#${i+1}</span>`+(role==="user"&&!u?' <span class="turnno">(opening, not labeled)</span>':'');
   const b=document.createElement("div"); b.className="bubble";
   if(role==="assistant"){b.classList.add("md");b.innerHTML=renderMarkdown(String(m.content||""));} else b.textContent=m.content;
   const row=document.createElement("div"); row.className="mrow";
-  const av=document.createElement("span"); av.className="av"; av.innerHTML=role==="user"?'<svg width="30" height="30" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg>':'<svg width="30" height="30" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg>';
+  const av=document.createElement("span"); av.className="av"; av.innerHTML=role==="user"?AV_U:AV_A;
   if(role==="user") row.append(b,av); else row.append(av,b);
   w.append(who,row);
+  if(u){const L=document.createElement("div");L.className="ulab";
+   L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button><span class="crow"><span class="cq">Confidence:</span><span class="sw"><input type="range" class="cs" min="0" max="2" step="1" value="2"><span class="sl"><i>Weak</i><i>Medium</i><i>Strong</i></span></span></span>';
+   L.querySelectorAll(".ub").forEach(btn=>btn.onclick=()=>{a.utt[u.uid]=a.utt[u.uid]===btn.dataset.v?undefined:btn.dataset.v;
+    if(!a.utt[u.uid]){delete a.utt[u.uid];delete a.conf[u.uid];} else if(!a.conf[u.uid]) a.conf[u.uid]=CONFIG.DEFAULT_CONFIDENCE; if(!hasConflict(p,a)){a.outcome="";a.oconf="";} stamp(); save(); paint();});
+   L.querySelector(".cs").oninput=e=>{a.conf[u.uid]=["weak","medium","strong"][+e.target.value];stamp();save();paint();};
+   w.append(L); w.dataset.uid=u.uid;}
   if(role==="assistant"){const t=document.createElement("button");t.className="toggle hidden";t.textContent="Show more ▾";
    t.onclick=()=>{const o=b.classList.toggle("open");t.textContent=o?"Show less ▴":"Show more ▾";};w.append(t);}
   el.append(w);
  });
  requestAnimationFrame(()=>el.querySelectorAll(".msg.assistant").forEach(w=>{const b=w.querySelector(".bubble");if(b.scrollHeight>300){b.classList.add("collapsible");w.querySelector(".toggle").classList.remove("hidden");}}));
- requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight;});
+ el.scrollTop=0;
 }
+function stamp(){const a=A();a.seconds=(a.seconds_base||0)+Math.round((Date.now()-t0)/1000);a.ts=new Date().toISOString();}
 function setAll(open){document.querySelectorAll("#chat .msg.assistant").forEach(w=>{const b=w.querySelector(".bubble.collapsible");if(!b)return;b.classList.toggle("open",open);w.querySelector(".toggle").textContent=open?"Show less ▴":"Show more ▾";});}
 $("expandAll").onclick=()=>setAll(true); $("collapseAll").onclick=()=>setAll(false);
-function render(){
- const p=DATA[idx]; t0=Date.now();
+function render(){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now();
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
- $("meta").textContent=p.dialogue_id+" · turn "+p.turn_index;
- renderChat($("chat"),p.dialogue); ui();
+ $("meta").textContent=p.utts.length+" user replies to label";
+ renderChat($("chat"),p); paint();}
+function setSlider(sw,v){const i=["weak","medium","strong"].indexOf(v); const s=sw.querySelector(".cs"); if(i>=0&&+s.value!==i)s.value=i;
+ sw.querySelectorAll(".sl i").forEach((x,k)=>x.classList.toggle("on",k===i)); sw.dataset.v=v||"";}
+function paint(){const p=DATA[idx], a=A();
+ document.querySelectorAll("#chat .msg.lab").forEach(w=>{const v=a.utt[w.dataset.uid];
+  w.classList.toggle("isc",v==="conflict"); w.classList.toggle("isn",v==="no_conflict");
+  w.querySelectorAll(".ub").forEach(b=>b.classList.toggle("sel",b.dataset.v===v));
+  const cv=a.conf[w.dataset.uid]; setSlider(w.querySelector(".sw"),cv||CONFIG.DEFAULT_CONFIDENCE);
+});
+ const nLab=p.utts.filter(u=>a.utt[u.uid]).length, all=nLab===p.utts.length, box=$("outBox");
+ if(hasConflict(p,a)&&all){
+  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. Was it resolved by the end of the conversation?</span><button class="ob res" data-o="resolved">Resolved</button><button class="ob unr" data-o="not_resolved">Not resolved</button><span class="crow ocrow"><span class="cq">Confidence:</span><span class="sw"><input type="range" class="cs" min="0" max="2" step="1" value="2"><span class="sl"><i>Weak</i><i>Medium</i><i>Strong</i></span></span></span>';
+  box.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===a.outcome);
+   b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
+  const ow=box.querySelector(".sw"); if(ow){setSlider(ow,a.oconf||CONFIG.DEFAULT_CONFIDENCE); ow.querySelector(".cs").oninput=e=>{a.oconf=["weak","medium","strong"][+e.target.value];stamp();save();paint();};}
+ } else if(all) box.innerHTML='<span class="muted">✓ No conflict marked, so this conversation is recorded as <b>No conflict</b> (no Step 2).</span>';
+ else box.innerHTML=`<span class="muted">Label every user reply first (${p.utts.length-nLab} left). Step 2 appears here after that if any reply is Conflict.</span>`;
+ const n=DATA.filter(complete).length;
+ $("answeredCount").textContent="("+n+"/"+DATA.length+" done)"; $("barfill").style.width=(100*n/DATA.length)+"%";
+ const nC=p.utts.filter(u=>a.utt[u.uid]&&!a.conf[u.uid]).length;
+ $("unans").textContent=complete(p)?"":(!all?`${p.utts.length-nLab} repl${p.utts.length-nLab>1?"ies":"y"} not labeled`:nC?`${nC} confidence missing`:!a.outcome?"Step 2 not answered":"Step 2 confidence missing");
+ $("prevBtn").disabled=idx===0; $("nextBtn").textContent=idx===DATA.length-1?"Finish ✓":"Next →";
 }
-function ui(){
- const p=DATA[idx], a=(ANS[p.id]||{}).answer;
- document.querySelectorAll(".choice").forEach(b=>b.classList.toggle("sel",b.dataset.a===a));
- const n=DATA.filter(x=>ANS[x.id]&&ANS[x.id].answer).length;
- $("answeredCount").textContent="("+n+"/"+DATA.length+" answered)"; $("barfill").style.width=(100*n/DATA.length)+"%";
- $("unans").textContent=a?"":"Not answered yet"; $("prevBtn").disabled=idx===0;
- $("nextBtn").textContent=idx===DATA.length-1?"Finish ✓":"Next →";
-}
-function setAnswer(a){const p=DATA[idx];const cur=(ANS[p.id]||{}).answer;
- ANS[p.id]=cur===a?{}:{answer:a,seconds:Math.round((Date.now()-t0)/1000),ts:new Date().toISOString()}; save(); ui();}
-document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>setAnswer(b.dataset.a));
 function next(){if(idx<DATA.length-1){idx++;render();}else finish();}
 function prev(){if(idx>0){idx--;render();}}
 $("nextBtn").onclick=next; $("prevBtn").onclick=prev; $("homeBtn").onclick=()=>show("start");
 document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")||e.target.tagName==="INPUT")return;
- const m={"1":"ongoing","2":"conflict","3":"satisfied"}; if(m[e.key]) setAnswer(m[e.key]);
- else if(e.key==="ArrowRight"||e.key==="Enter") next(); else if(e.key==="ArrowLeft") prev();});
+ if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") prev();});
 function finish(){
- const n=DATA.filter(x=>ANS[x.id]&&ANS[x.id].answer).length, all=n===DATA.length;
- $("doneMsg").textContent=all?`All ${DATA.length} items answered. Please click Submit to save your answers.`:`You answered ${n} of ${DATA.length} items. Please answer the remaining items (click an item below) before submitting.`;
- $("summary").innerHTML="<tr><th>Item</th><th>Turn</th><th>Your label</th></tr>"+DATA.map((p,i)=>`<tr><td><a href="#" data-i="${i}">${p.id}</a></td><td>${p.turn_index}</td><td>${ANS[p.id]&&ANS[p.id].answer?LABELS[ANS[p.id].answer]:"<span style='color:#b45309'>—</span>"}</td></tr>`).join("");
- $("summary").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();idx=+a.dataset.i;show("app");render();});
- $("submitBtn").disabled=!all||SUBMITTED;
- show("done");
+ const n=DATA.filter(complete).length, all=n===DATA.length;
+ $("doneMsg").textContent=all?`All ${DATA.length} conversations done. Please click Submit to save your answers.`:`You finished ${n} of ${DATA.length} conversations. Please complete the rest (click a conversation below) before submitting.`;
+ $("summary").innerHTML="<tr><th>Conversation</th><th>Labeled replies</th><th>Status</th></tr>"+DATA.map((p,i)=>{const a=ANS[p.id]||{utt:{}};
+  const nl=p.utts.filter(u=>a.utt[u.uid]).length;
+  return `<tr><td><a href="#" data-i="${i}">Conversation ${i+1}</a></td><td>${nl} / ${p.utts.length}</td><td>${complete(p)?"<span style='color:#15803d'>✓ Complete</span>":"<span style='color:#b45309'>Incomplete</span>"}</td></tr>`;}).join("");
+ $("summary").querySelectorAll("a").forEach(x=>x.onclick=e=>{e.preventDefault();idx=+x.dataset.i;show("app");render();});
+ $("submitBtn").disabled=!all||SUBMITTED; show("done");
 }
-function payload(){return {task:CONFIG.TASK,submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
- user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),
- answers:DATA.map(p=>({item_id:p.id,dialogue_id:p.dialogue_id,turn_index:p.turn_index,label:(ANS[p.id]||{}).answer||"",seconds:(ANS[p.id]||{}).seconds??"",answered_at:(ANS[p.id]||{}).ts||""}))};}
+// One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = resolved / not_resolved / no_conflict)
+function payload(){const rows=[];
+ DATA.forEach(p=>{const a=ANS[p.id]||{utt:{}};
+  p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:""}));
+  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||""});});
+ return {task:CONFIG.TASK+(PID?"-prolific":"-internal"),submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
- catch(e){ // Apps Script sometimes blocks reading the response; fall back to a fire-and-forget request
-  try{await fetch(CONFIG.ENDPOINT,{...opts,mode:"no-cors"});return true;}catch(e2){return false;}}
+ catch(e){try{await fetch(CONFIG.ENDPOINT,{...opts,mode:"no-cors"});return true;}catch(e2){return false;}}
 }
 $("submitBtn").onclick=async()=>{
  const b=$("submitBtn"); b.disabled=true; $("submitMsg").style.color="#6b7280"; $("submitMsg").textContent="Saving…";
@@ -484,6 +563,5 @@ $("submitBtn").onclick=async()=>{
   $("submitMsg").textContent+=" Returning you to Prolific…"; setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
 };
 $("backBtn").onclick=()=>{show("app");render();};
-$("exportBtn").onclick=()=>{const box=$("exportBox");box.classList.remove("hidden");
- box.value=JSON.stringify(payload(),null,2);box.select();};
+$("exportBtn").onclick=()=>{const box=$("exportBox");box.classList.remove("hidden");box.value=JSON.stringify(payload(),null,2);box.select();};
 </script></body></html>
