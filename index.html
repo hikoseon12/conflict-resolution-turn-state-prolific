@@ -320,6 +320,8 @@ footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
 .prfb.ok{color:#15803d}.prfb.bad{color:#b91c1c;font-weight:600}
 .prout{margin-top:12px}.prout .prfb{flex-basis:100%;text-align:left;margin:0}
 .prmsg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:21px}
+/* phone-width screens: let the whole page scroll so the questions below do not cover the dialogue */
+@media (max-width:700px){#app{height:auto;min-height:100dvh} #app main{overflow:visible} #app .pane{height:auto} #app .chat{overflow:visible}}
 </style></head><body>
 
 <section id="start"><div class="card">
@@ -670,7 +672,7 @@ $("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
 function render(){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now();
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
  $("meta").textContent=p.utts.length+" user replies to label";
- $("why").value=a.comment||""; renderChat($("chat"),p); paint();}
+ $("why").value=a.comment||""; renderChat($("chat"),p); paint(); window.scrollTo(0,0);}
 function paint(){const p=DATA[idx], a=A();
  document.querySelectorAll("#chat .msg.lab").forEach(w=>{const v=a.utt[w.dataset.uid];
   w.classList.toggle("isc",v==="conflict"); w.classList.toggle("isn",v==="no_conflict");
