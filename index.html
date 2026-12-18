@@ -313,8 +313,9 @@ footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
 .wq.need .wl{color:#b45309}
 .wchips{display:flex;gap:6px;flex-wrap:wrap}
 .wchips .cb{padding:4px 12px;font-size:13px}
-.whytext{order:3;flex:1;min-width:300px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.whytext .wl{font-weight:700;font-size:14px}
+.whytext{order:3;flex:1 1 100%;min-width:300px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.whytext .wl{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.whytext .step{font-size:12px;font-weight:700;background:#f59e0b;color:#fff;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .whytext input{flex:1;min-width:240px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px}
 .whytext.need input{border-color:#f59e0b;background:#fffbeb}
 .wother{flex:1;min-width:220px;padding:5px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px}
@@ -356,7 +357,7 @@ details.more[open] summary{margin-bottom:6px}
 <ol class="steps">
 <li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
 <li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark></li>
-<li><b>Two quick clicks and one sentence:</b> what you saw, whether anything was hard to decide, and in your own words why you chose these labels.</li>
+<li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
 <details class="more"><summary>More details and examples (optional)</summary>
@@ -398,7 +399,6 @@ details.more[open] summary{margin-bottom:6px}
 </ul>
 <ul class="howto" style="margin-top:14px">
 <li>If you mark no conflict anywhere, the conversation is automatically recorded as <b>No conflict</b> and Step 2 is skipped.</li>
-<li>If you choose <i>Other</i> in Step 3, a box appears next to it: describe it in a few words.</li>
 <li>Use <b>← →</b> to move between conversations.</li>
 </ul>
 </details>
@@ -436,7 +436,7 @@ details.more[open] summary{margin-bottom:6px}
   <div class="wq"><span class="step">Step 3</span><span class="wl" id="q1Label"></span><span id="q1Chips" class="wchips"></span><input type="text" id="q1Other" class="wother hidden" maxlength="300" autocomplete="off" placeholder="Other: please describe in a few words"></div>
   <div class="wq"><span class="wl">Was anything hard to decide?</span><span id="q2Chips" class="wchips"></span><input type="text" id="q2Other" class="wother hidden" maxlength="300" autocomplete="off" placeholder="Other: please describe in a few words"></div>
  </div>
- <div id="whyText" class="whytext hidden"><label for="why" class="wl">In one sentence, why did you choose these labels?</label><input type="text" id="why" maxlength="300" autocomplete="off" placeholder="e.g. In #5 the user asks the same question again, so the answer did not settle it."></div>
+ <div id="whyText" class="whytext hidden"><label for="why" class="wl"><span class="step">Step 3</span>In one sentence, why did you choose these labels? If anything was hard to decide, say what.</label><input type="text" id="why" maxlength="300" autocomplete="off" placeholder="e.g. In #5 the user asks the same question again, so the answer did not settle it."></div>
  <div class="nav"><span class="unanswered" id="unans"></span><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
@@ -460,8 +460,8 @@ const CONFIG={
   MAX_DIALOGUES:0,
   // Confidence pre-selected when a label is chosen ("weak" / "medium" / "strong", or "" for none = annotator must pick)
   DEFAULT_CONFIDENCE:"",
-  // Step 3: two click questions per conversation (reason for the labels, what was hard to decide)
-  STEP3:true,
+  // Step 3 click questions (reason for the labels, what was hard to decide). false = off: Step 3 is only the written comment below.
+  STEP3:false,
   // One-sentence written comment per conversation (true = required, false = no comment box)
   COMMENT:true,
   // Minimum length (characters) of the written comment, and of the text for "Other" in a Step 3 question
