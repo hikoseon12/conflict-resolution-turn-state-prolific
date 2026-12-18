@@ -390,8 +390,8 @@ dl.defs.cards .exs .exq{display:block;margin:2px 0}
 const CONFIG={
   // Google Apps Script web app URL (ends with /exec). Leave "" to test without saving.
   ENDPOINT:"https://script.google.com/macros/s/AKfycbwm_iONXT9sGAFR282Gq8WwGeq1MX4_JaIR0sYxMMhi8uEOpXE3zvv8PDAQv1k-uhwW/exec",
-  // Prolific completion URL, e.g. "https://app.prolific.com/submissions/complete?cc=XXXXXXX"
-  COMPLETION_URL:"",
+  // Prolific completion URL (Redirect URL from the study's completion path). Used only when the page was opened from Prolific (PROLIFIC_PID present).
+  COMPLETION_URL:"https://app.prolific.com/submissions/complete?cc=C1IMADHF",
   DATA_URL:"annotation_items.json",
   // Number of dialogues to show (0 = all)
   MAX_DIALOGUES:0,
@@ -585,7 +585,7 @@ $("submitBtn").onclick=async()=>{
  SUBMITTED=true; $("backBtn").classList.add("hidden"); b.classList.add("hidden");
  if(!CONFIG.ENDPOINT){$("submitMsg").style.color="#b45309";$("submitMsg").textContent="Test mode: no endpoint is set, so nothing was saved.";return;}
  $("submitMsg").style.color="#065f46"; $("submitMsg").textContent="✓ Your answers were saved. Thank you!";
- if(CONFIG.COMPLETION_URL){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");
+ if(CONFIG.COMPLETION_URL&&PID){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");
   $("submitMsg").textContent+=" Returning you to Prolific…"; setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
 };
 $("backBtn").onclick=()=>{show("app");render();};
