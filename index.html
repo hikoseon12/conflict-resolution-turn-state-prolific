@@ -284,6 +284,10 @@ ol.steps{margin:4px 0 14px;padding-left:22px;color:#374151} ol.steps li{margin:4
 .confdemo{margin:2px 0 4px}.confdemo .sw{width:200px}.confdemo .cs{pointer-events:none}
 /* Instruction emphasis: mark.key = rules annotators must keep in mind; label definitions shown as cards */
 mark.key{background:#fde68a;color:inherit;border-radius:3px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#start p.sub:has(+ p.lead){margin-bottom:8px}
+#start p.lead{color:var(--ink);font-size:16px;line-height:1.6;border-left:4px solid #f59e0b;padding-left:12px}
+#start p.lead .w-cf{color:#b91c1c}
+#start p.lead .w-rs{color:#15803d}
 .loginnote p.dp{margin:0 0 6px}
 .loginnote .notc{margin-top:10px;padding-top:10px;border-top:1px dashed #fdba74}
 dl.defs.cards{display:grid;gap:10px;margin-top:10px}
@@ -302,7 +306,8 @@ dl.defs.cards .exs .exq{display:block;margin:2px 0}
 
 <section id="start"><div class="card">
 <h1>Did the User Have a Conflict with the AI, and Was It Defused?</h1>
-<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset. The user may then push back, complain, argue, or give up on the topic. We call this a <b>conflict</b>. A good AI can <b>defuse</b> it: ease the tension so the user calms down, gives some ground, or agrees.</p>
+<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset.</p>
+<p class="sub lead">The user may then <mark class="key">push back, complain, argue, or give up on the topic</mark>. We call this a <b class="w-cf">conflict</b>. A good AI can <b class="w-rs">defuse</b> it: ease the tension so the user <mark class="key">calms down, gives some ground, or agrees</mark>.</p>
 <p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>. For each conversation you answer two things:</p>
 <ol class="steps"><li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span></li>
 <li><b>The whole conversation</b> (after all replies are labeled, and only if you marked any Conflict): was the conflict defused by the end? <span class="ttag rs">Defused</span> or <span class="ttag nr">Not defused</span></li></ol>
