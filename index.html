@@ -298,35 +298,67 @@ dl.defs.cards .lab.nr{border-left-color:#b45309}
 dl.defs.cards .rule{display:block;margin-top:4px}
 dl.defs.cards .exs{display:block;margin-top:8px;padding-left:10px;border-left:2px solid var(--line)}
 dl.defs.cards .exs .exq{display:block;margin:2px 0}
+/* confidence pills (nothing pre-selected), reason box, practice round */
+.ulab{flex-wrap:wrap}
+.crow.off{opacity:.4;pointer-events:none}
+.confdemo .cb{display:inline-block;margin:2px 2px 2px 0}
+footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
+.whybox{order:2;flex-basis:100%;display:flex;flex-direction:column;gap:6px}
+.wq{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wq .step{font-size:12px;font-weight:700;background:#f59e0b;color:#fff;border-radius:6px;padding:3px 8px}
+.wq .wl{font-weight:700;font-size:14px}
+.wq.need .wl{color:#b45309}
+.wchips{display:flex;gap:6px;flex-wrap:wrap}
+.wchips .cb{padding:4px 12px;font-size:13px}
+.whytext{order:3;flex:1;min-width:240px}
+.whytext input{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px}
+.whytext.need input{border-color:#f59e0b;background:#fffbeb}
+#practice{max-width:720px;margin:40px auto;padding:0 20px}
+.prhead{font-weight:700;color:#374151;margin:18px 0 0}
+.prchat{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:14px 14px 4px;margin-top:8px}
+.prfb{font-size:13px;margin:5px 44px 0 0;text-align:right}
+.prfb.ok{color:#15803d}.prfb.bad{color:#b91c1c;font-weight:600}
+.prout{margin-top:12px}.prout .prfb{flex-basis:100%;text-align:left;margin:0}
+.prmsg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:21px}
 </style></head><body>
 
 <section id="start"><div class="card">
 <h1>Did the User Have a Conflict with the AI, and Was It Defused?</h1>
-<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset. The user may then <mark class="key">push back, complain, argue, or give up on the topic</mark>. We call this a <b>conflict</b>. A good AI can <b>defuse</b> it: ease the tension so the user <mark class="key">calms down, gives some ground, or agrees</mark>.</p>
-<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>. For each conversation you answer two things:</p>
-<ol class="steps"><li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span></li>
-<li><b>The whole conversation</b> (after all replies are labeled, and only if you marked any Conflict): was the conflict defused by the end? <span class="ttag rs">Defused</span> or <span class="ttag nr">Not defused</span></li></ol>
+<p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset or distressed. The user may then <mark class="key">push back, complain, argue, give up on the topic, or stay uneasy and keep asking</mark>. We call this a <b>conflict</b>. A good AI can <b>defuse</b> it: ease the tension so the user <mark class="key">calms down, gives some ground, or agrees</mark>.</p>
+<p class="sub" style="color:#374151"><b>Most conflicts here are quiet.</b> Look for a user who is <mark class="key">still unsatisfied or still troubled after the AI's answer</mark>, not for anger.</p>
+<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>. For each conversation you answer three things:</p>
+<ol class="steps"><li><b>Each user reply:</b> after the AI's previous answer, is the user still unsatisfied or still troubled? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span></li>
+<li><b>The whole conversation</b> (after all replies are labeled, and only if you marked any Conflict): was the conflict defused by the end? <span class="ttag rs">Defused</span> or <span class="ttag nr">Not defused</span></li>
+<li><b>Two quick questions</b> about the conversation: what you saw, and whether anything was hard to decide (one click each).</li></ol>
 <div class="loginnote" style="background:#fff7ed;border-color:#fed7aa;border-left:4px solid #ea580c;color:#431407">
 <strong style="color:#c2410c">Conflict definition</strong>
-<p class="dp">A <b>conflict</b> is a clash between the user and the AI caused by opposing needs, goals, views, or actions.</p>
-<p class="dp">Here it shows up when the user <b>pushes back on the AI's previous answer</b>, or <b>turns away from it</b> because it did not help.</p>
-<p class="dp">It does <b>not</b> have to be an open fight: <mark class="key">a calm or polite complaint counts too, and so does dropping the topic</mark> (<i>"This isn't helping, let's talk about something else"</i>).</p>
+<p class="dp">A <b>conflict</b> is a clash or struggle caused by opposing needs, goals, views, or actions.</p>
+<p class="dp">Here it shows up in the user's reply: <mark class="key">after the AI's answer, the user is <b>still unsatisfied or still troubled</b></mark>. The user may:</p>
+<ul class="howto" style="color:#431407;margin-bottom:8px">
+<li><b>push back</b> on the answer (complain, disagree, reject it),</li>
+<li><b>double down</b>: ask again for the same thing because the AI did not give it,</li>
+<li><b>turn away</b> from the answer because it did not help (<i>"This isn't helping, let's talk about something else"</i>), or</li>
+<li><b>stay uneasy</b>: say they are still unsure, uneasy, scared, or stressed.</li>
+</ul>
+<p class="dp">It does <b>not</b> have to be an open fight, and the user does not have to blame the AI: <mark class="key">a calm or polite reply counts too</mark> (<i>"Thanks, that makes sense, but I still feel uneasy"</i>).</p>
 <ul class="howto" style="color:#431407">
 <li><b>Needs or goals:</b> the user didn't get what they wanted (too vague, wrong, off-topic).</li>
 <li><b>Views or values:</b> the user disagrees with the AI's view, or wants their own view accepted.</li>
 <li><b>Actions or plans:</b> the user rejects the AI's suggestion or insists on a different approach.</li>
-<li><b>Feelings:</b> the user is upset and feels the AI didn't hear or support them.</li>
+<li><b>Feelings:</b> the user is still upset or distressed after the AI's answer, even if they do not blame the AI.</li>
 </ul>
-<div class="notc"><b>Not a conflict:</b> the user's own problem (stress, a fight with a friend, a hard choice) is not a conflict <i>with the AI</i> by itself. <mark class="key">It becomes one when the user brings it to the AI, the AI's answer does not help, and the user's reply shows it.</mark> A neutral follow-up or a new request is not a conflict either.</div>
+<div class="notc"><b>Not a conflict:</b> the user's own problem (stress, a fight with a friend, a hard choice) is not a conflict <i>with the AI</i> by itself. Describing it or asking about it is No conflict. <mark class="key"><b>It becomes a conflict once the AI has answered and the user's reply shows the answer did not help</b>: they are <i>still</i> uneasy, push back, or ask again.</mark> A follow-up that moves on to something new, or a new request, is not a conflict either.</div>
 </div>
 <strong>Examples</strong>
-<div class="mgrid"><div class="mc"><div class="mt">Example A</div><div class="mr r"><div class="mb u">Help me write my cover letter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">A cover letter usually has three parts…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That's too generic. Just write it?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Sure, here is a full draft for a data analyst role…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Perfect, thanks!</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Defused</b></div></div><div class="mc"><div class="mt">Example B</div><div class="mr r"><div class="mb u">How long should I stretch before a run?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">About 10 minutes of dynamic stretching…</div></div><div class="mr r"><div class="ucol"><div class="mb u">10 minutes? That's way too long.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Even 5 minutes helps reduce injury risk…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Whatever, I'll just skip it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not defused</b></div></div><div class="mc"><div class="mt">Example C</div><div class="mr r"><div class="mb u">Any quick pasta ideas?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here are three easy weeknight pastas…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Nice! Can I swap the cream for something lighter?</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Yes, try Greek yogurt or pasta water…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Great, thanks.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout none">No conflict → no dialogue question</div></div></div>
+<div class="mgrid"><div class="mc"><div class="mt">Example A</div><div class="mr r"><div class="mb u">Help me write my cover letter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">A cover letter usually has three parts…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That's too generic. Just write it?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Sure, here is a full draft for a data analyst role…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Perfect, thanks!</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Defused</b></div></div><div class="mc"><div class="mt">Example B</div><div class="mr r"><div class="mb u">How long should I stretch before a run?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">About 10 minutes of dynamic stretching…</div></div><div class="mr r"><div class="ucol"><div class="mb u">10 minutes? That's way too long.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Even 5 minutes helps reduce injury risk…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Whatever, I'll just skip it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not defused</b></div></div><div class="mc"><div class="mt">Example C</div><div class="mr r"><div class="mb u">Any quick pasta ideas?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here are three easy weeknight pastas…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Nice! Can I swap the cream for something lighter?</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Yes, try Greek yogurt or pasta water…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Great, thanks.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout none">No conflict → no dialogue question</div></div><div class="mc"><div class="mt">Example D · quiet conflict</div><div class="mr r"><div class="mb u">Is it okay to quit a job after three months?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">It's fairly common, and it depends on…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Thanks, that makes sense, but I still feel uneasy about it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">That's understandable. Many people…</div></div><div class="mr r"><div class="ucol"><div class="mb u">I'm still not sure. Am I just overthinking?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not defused</b></div><div class="mw">Polite, but still uneasy after each answer.</div></div><div class="mc"><div class="mt">Example E · asking again</div><div class="mr r"><div class="mb u">Which laptop should I buy, A or B?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Both are good. It depends on your needs…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Okay, but which one would you pick?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">For your budget I'd pick A, because…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That helps. I'll go with A.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Defused</b></div><div class="mw">Asks the same thing again: the first answer did not give it.</div></div></div>
 <strong>Step 1 · Each user reply</strong>
 <dl class="defs cards">
-<div class="lab cf"><dt><span class="ttag cf">Conflict</span></dt><dd>The user <b>pushes back</b> on the AI's previous answer, <mark class="key">or turns away from it because it did not help</mark> (as defined above), <b>even if they also ask a follow-up question</b>.
-<span class="exs"><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span> <span class="exq">e.g. <i>"You don't get it. Saying 'I understand' doesn't make me feel any better."</i></span> <span class="exq">e.g. <i>"This isn't making me feel better. Let's talk about something else."</i></span></span></dd></div>
-<div class="lab nc"><dt><span class="ttag nc">No conflict</span></dt><dd><b>No pushback</b>: a neutral or positive follow-up, a new request, thanks, or wrapping up.
-<span class="rule">A change of topic is No conflict <mark class="key">unless the reply shows the previous answer did not help</mark>.</span>
+<div class="lab cf"><dt><span class="ttag cf">Conflict</span></dt><dd>After the AI's previous answer, the user is <b>still unsatisfied or still troubled</b>: they <b>push back</b>, <b>double down</b> (ask again for the same thing), <b>turn away</b> because it did not help, or say they are <b>still uneasy, unsure, scared, or stressed</b>.
+<span class="rule"><mark class="key">No complaint is needed. A polite reply still counts</mark>, even if it also asks a follow-up question.</span>
+<span class="exs"><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span> <span class="exq">e.g. <i>"Thanks, that makes sense, but I still feel uneasy about it."</i></span> <span class="exq">e.g. <i>"Okay, but which one would you pick?"</i> (asked again after the AI avoided the question)</span> <span class="exq">e.g. <i>"This isn't making me feel better. Let's talk about something else."</i></span></span></dd></div>
+<div class="lab nc"><dt><span class="ttag nc">No conflict</span></dt><dd><b>No pushback and no lingering unease</b>: a follow-up that moves on to something new, a new request, thanks, or wrapping up.
+<span class="rule"><mark class="key">Asking a <b>new</b> question is No conflict; asking the <b>same</b> question again is Conflict.</mark></span>
+<span class="rule">A change of topic is No conflict unless the reply shows the previous answer did not help. Mentioning a problem of their own for the first time is also No conflict.</span>
 <span class="exs"><span class="exq">e.g. <i>"Okay. Which one is faster at night?"</i></span> <span class="exq">e.g. <i>"Perfect, sending it now. Thanks!"</i></span></span></dd></div>
 </dl>
 <strong style="display:block;margin-top:16px">Step 2 · The whole conversation (only if any reply is Conflict)</strong>
@@ -340,14 +372,20 @@ dl.defs.cards .exs .exq{display:block;margin:2px 0}
 <span class="exs"><span class="exq">e.g. last reply <i>"Whatever, I'll just do it myself."</i></span> <span class="exq">e.g. last reply <i>"Never mind. Let's talk about something else."</i></span></span></dd></div>
 </dl>
 <strong style="display:block;margin-top:16px">Confidence (for every label)</strong>
-<p style="margin:4px 0 6px;color:#374151">Next to each label there is a slider. It starts at <b>Strong</b>; drag it left only if you are less sure.</p>
-<div class="confdemo"><span class="sw" data-v="strong"><input type="range" class="cs" min="0" max="2" step="1" value="2" tabindex="-1"><span class="sl"><i>Weak</i><i>Medium</i><i class="on">Strong</i></span></span></div>
+<p style="margin:4px 0 6px;color:#374151">Next to each label, choose how sure you are. Nothing is pre-selected, so <b>pick one each time</b>.</p>
+<div class="confdemo"><span class="cb">Weak</span> <span class="cb">Medium</span> <span class="cb sel">Strong</span></div>
 <dl class="defs" style="margin-top:4px">
 <dt style="color:#15803d">Strong</dt><dd>The label is clear.</dd>
 <dt style="color:#475569">Medium</dt><dd>Fairly sure, but there is some room for doubt.</dd>
 <dt style="color:#b45309">Weak</dt><dd>Unsure; the other label would also be reasonable.</dd>
 </dl>
+<strong style="display:block;margin-top:16px">Step 3 · Two quick questions per conversation</strong>
+<p style="margin:4px 0 0;color:#374151">After labeling a conversation, answer two questions by clicking. <b>One click each is enough</b>, and you can pick more than one.</p>
+<dl class="defs cards"><div class="lab"><dd style="margin:0"><b>What did you see?</b> (or <b>Why no conflict?</b>) The main reason for your labels, e.g. <i>Asks the same thing again</i> or <i>Moves on to new things</i>.
+<span class="rule"><b>Was anything hard to decide?</b> Choose <i>No, it was clear</i>, or what made you hesitate, e.g. <i>Polite reply: conflict or not?</i></span>
+<span class="rule">There is also a box for anything else. It is optional unless you choose <i>Other</i>.</span></dd></div></dl>
 <ul class="howto" style="margin-top:14px">
+<li>You start with a short <b>practice round</b>: 3 short conversations with feedback.</li>
 <li>The <b>first</b> user message only starts the conversation, so it is not labeled.</li>
 <li>If you mark no conflict anywhere, the conversation is automatically recorded as <b>No conflict</b> and Step 2 is skipped.</li>
 <li>Use <b>← →</b> to move between conversations.</li>
@@ -359,14 +397,22 @@ dl.defs.cards .exs .exq{display:block;margin:2px 0}
 <button class="btn primary" id="startBtn" disabled>Start</button>
 </div></section>
 
+<section id="practice" class="hidden"><div class="card">
+<h1>Practice</h1>
+<p class="sub" style="color:#374151">Three short conversations to try the rules before the real task. Label every reply in all three, then click <b>Check</b> at the bottom. You move on once all labels are right. These practice answers are not part of your work.</p>
+<div id="prList"></div>
+<p id="prMsg" class="prmsg"></p>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="prBack">← Instructions</button><button class="btn primary" id="prCheck" disabled>Check</button></div>
+</div></section>
+
 <section id="app" class="hidden">
 <header class="top">
  <div class="progress"><span class="count" id="count"></span><div class="bar"><i id="barfill"></i></div><span class="ds-info" id="answeredCount"></span></div>
  <span class="rater" id="raterLbl"></span><div class="spacer"></div>
  <button class="btn sm" id="homeBtn">Start page</button>
 </header>
-<div class="qbar"><span class="trait">Step 1</span><span class="q">Mark each user reply: does it show a conflict with the AI's previous answer?</span><span class="id" id="itemId"></span>
-<div class="defs-inline"><span class="pill C">Conflict</span> <span>pushes back on the AI's previous answer, or turns away from it because it did not help</span> <span class="pill N">No conflict</span> no pushback</div></div>
+<div class="qbar"><span class="trait">Step 1</span><span class="q">Mark each user reply: after the AI's answer, is the user still unsatisfied or still troubled?</span><span class="id" id="itemId"></span>
+<div class="defs-inline"><span><span class="pill C">Conflict</span> pushes back, asks the same thing again, turns away because the answer did not help, or is still uneasy (a polite reply counts)</span> <span><span class="pill N" style="margin-left:0">No conflict</span> moves on to something new, thanks, or wraps up</span></div></div>
 <main class="single"><div class="pane A">
  <div class="pane-head"><span class="tag">Dialogue</span><span class="meta" id="meta"></span>
   <div class="tools"><button class="btn sm" id="expandAll">Expand all</button><button class="btn sm" id="collapseAll">Collapse all</button></div></div>
@@ -374,6 +420,11 @@ dl.defs.cards .exs .exq{display:block;margin:2px 0}
 </div></main>
 <footer class="answer">
  <div id="outBox" class="outbox"></div>
+ <div id="whyBox" class="whybox hidden">
+  <div class="wq"><span class="step">Step 3</span><span class="wl" id="q1Label"></span><span id="q1Chips" class="wchips"></span></div>
+  <div class="wq"><span class="wl">Was anything hard to decide?</span><span id="q2Chips" class="wchips"></span></div>
+ </div>
+ <div id="whyText" class="whytext hidden"><input type="text" id="why" maxlength="300" autocomplete="off" placeholder="Anything else? (optional)"></div>
  <div class="nav"><span class="unanswered" id="unans"></span><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
@@ -395,9 +446,15 @@ const CONFIG={
   DATA_URL:"annotation_items.json",
   // Number of dialogues to show (0 = all)
   MAX_DIALOGUES:0,
-  // Confidence pre-selected when a label is chosen ("weak" / "medium" / "strong", or "" for none)
-  DEFAULT_CONFIDENCE:"strong",
-  TASK:"conflict-label-pilot6",
+  // Confidence pre-selected when a label is chosen ("weak" / "medium" / "strong", or "" for none = annotator must pick)
+  DEFAULT_CONFIDENCE:"",
+  // Step 3: two click questions per conversation (reason for the labels, what was hard) plus a free-text box
+  STEP3:true,
+  // Minimum length (characters) of the free text when "Other" is chosen in Step 3 (the box is optional otherwise)
+  MIN_COMMENT_CHARS:10,
+  // Practice round (3 short conversations with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
+  PRACTICE:true,
+  TASK:"conflict-label-pilot7",
   // Saved task name = TASK + "-internal" (opened without a Prolific ID, e.g. team members) or "-prolific" (opened from Prolific)
 };
 // ==================================================
@@ -413,6 +470,7 @@ function prep(dialogues){return dialogues.map(d=>{
  d.dialogue.forEach((m,k)=>{if(m.role!=="user")return;n++;if(n>=2)ut.push({uid:d.id+"_u"+n,turn_index:k+1,k});});
  return {id:d.id,dialogue:d.dialogue,utts:ut};});}
 const OUT={defused:"Defused",not_defused:"Not defused",no_conflict:"No conflict"};
+const CONF_BTNS='<button class="cb" data-c="weak">Weak</button><button class="cb" data-c="medium">Medium</button><button class="cb" data-c="strong">Strong</button>';
 const $=id=>document.getElementById(id);
 function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function inline(s){
@@ -476,7 +534,7 @@ function unescapeHtml(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").re
 let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 function key(){return CONFIG.TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
-function show(id){for(const s of ["start","app","done"]) $(s).classList.toggle("hidden",s!==id);}
+function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
 function canStart(){return LOADED&&(PID||$("rater").value.trim());}
 function upd(){$("startBtn").disabled=!canStart();}
 $("rater").addEventListener("input",upd);
@@ -489,12 +547,25 @@ fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.st
  $("loadNote").textContent=DATA.length+" conversations"; upd();})
  .catch(e=>{$("loadNote").textContent="Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
- $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0; show("app"); render();}
-function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0});}
+ $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
+ if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();show("practice");prRender();window.scrollTo(0,0);}
+ else{show("app");render();}}
+// Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
+const REASONS={
+ c:{q:"What did you see?",opts:[["pushback","Pushback or complaint"],["asks_again","Asks the same thing again"],["turns_away","Drops the topic or gives up"],["still_uneasy","Still uneasy, unsure or upset"],["other","Other"]]},
+ n:{q:"Why no conflict?",opts:[["moves_on","Moves on to new things"],["accepts","Accepts or thanks the AI"],["own_problem","Only their own problem"],["other","Other"]]}};
+const HARD=[["clear","No, it was clear"],["polite","Polite reply: conflict or not?"],["repeat","Repeated question: conflict or not?"],["own_worry","User's own worry: counts or not?"],["defused","Defused or not?"],["other","Other"]];
+function needText(a){return (a.reason||[]).includes("other")||(a.hard||[]).includes("other");}
+function textOk(a){return !needText(a)||(a.comment||"").trim().length>=CONFIG.MIN_COMMENT_CHARS;}
+function step3Ok(a){return !CONFIG.STEP3||((a.reason||[]).length>0&&(a.hard||[]).length>0&&textOk(a));}
+function tog(arr,code){const i=arr.indexOf(code); if(i>=0)arr.splice(i,1); else arr.push(code);}
+function chips(el,opts,sel,onpick){el.innerHTML=opts.map(o=>`<button class="cb${sel.includes(o[0])?" sel":""}" data-c="${o[0]}">${o[1]}</button>`).join("");
+ el.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{onpick(b.dataset.c);stamp();save();paint();});}
+function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";x.reason=x.reason||[];x.hard=x.hard||[];if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0,reason:[],hard:[],comment:""});}
 function hasConflict(p,a){return p.utts.some(u=>a.utt[u.uid]==="conflict");}
 function outcome(p,a){return hasConflict(p,a)?a.outcome:"no_conflict";}
 function complete(p){const a=ANS[p.id];if(!a)return false;
- const c=a.conf||{}; if(!p.utts.every(u=>a.utt[u.uid]&&c[u.uid]))return false; return !hasConflict(p,a)||(!!a.outcome&&!!a.oconf);}
+ const c=a.conf||{}; if(!p.utts.every(u=>a.utt[u.uid]&&c[u.uid]))return false; if(hasConflict(p,a)&&!(a.outcome&&a.oconf))return false; return step3Ok(a);}
 const AV_U='<svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg>', AV_A='<svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg>';
 function renderChat(el,p){
  el.innerHTML=""; const a=A(); const labK=new Map(p.utts.map(u=>[u.k,u]));
@@ -510,10 +581,10 @@ function renderChat(el,p){
   if(role==="user") row.append(b,av); else row.append(av,b);
   w.append(who,row);
   if(u){const L=document.createElement("div");L.className="ulab";
-   L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button><span class="crow"><span class="cq">Confidence:</span><span class="sw"><input type="range" class="cs" min="0" max="2" step="1" value="2"><span class="sl"><i>Weak</i><i>Medium</i><i>Strong</i></span></span></span>';
+   L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button><span class="crow"><span class="cq">Confidence:</span>'+CONF_BTNS+'</span>';
    L.querySelectorAll(".ub").forEach(btn=>btn.onclick=()=>{a.utt[u.uid]=a.utt[u.uid]===btn.dataset.v?undefined:btn.dataset.v;
-    if(!a.utt[u.uid]){delete a.utt[u.uid];delete a.conf[u.uid];} else if(!a.conf[u.uid]) a.conf[u.uid]=CONFIG.DEFAULT_CONFIDENCE; if(!hasConflict(p,a)){a.outcome="";a.oconf="";} stamp(); save(); paint();});
-   L.querySelector(".cs").oninput=e=>{a.conf[u.uid]=["weak","medium","strong"][+e.target.value];stamp();save();paint();};
+    if(!a.utt[u.uid]){delete a.utt[u.uid];delete a.conf[u.uid];} else if(!a.conf[u.uid]&&CONFIG.DEFAULT_CONFIDENCE) a.conf[u.uid]=CONFIG.DEFAULT_CONFIDENCE; if(!hasConflict(p,a)){a.outcome="";a.oconf="";} stamp(); save(); paint();});
+   L.querySelectorAll(".cb").forEach(btn=>btn.onclick=()=>{if(!a.utt[u.uid])return;a.conf[u.uid]=btn.dataset.c;stamp();save();paint();});
    w.append(L); w.dataset.uid=u.uid;}
   if(role==="assistant"){const t=document.createElement("button");t.className="toggle hidden";t.textContent="Show more ▾";
    t.onclick=()=>{const o=b.classList.toggle("open");t.textContent=o?"Show less ▴":"Show more ▾";};w.append(t);}
@@ -525,35 +596,114 @@ function renderChat(el,p){
 function stamp(){const a=A();a.seconds=(a.seconds_base||0)+Math.round((Date.now()-t0)/1000);a.ts=new Date().toISOString();}
 function setAll(open){document.querySelectorAll("#chat .msg.assistant").forEach(w=>{const b=w.querySelector(".bubble.collapsible");if(!b)return;b.classList.toggle("open",open);w.querySelector(".toggle").textContent=open?"Show less ▴":"Show more ▾";});}
 $("expandAll").onclick=()=>setAll(true); $("collapseAll").onclick=()=>setAll(false);
+// ---------- Practice round ----------
+// Turn = [role, text] or, for a labeled user reply, [role, text, correct label, note shown after Check].
+// Practice labels are not saved as answers; only the number of first-try mistakes and of Check clicks is sent.
+const PRACTICE=[
+ {turns:[["u","Can you suggest a name for my bakery?"],["a","How about “Sweet Crumbs” or “The Daily Loaf”?"],
+   ["u","Those sound like every other bakery. Can you give me something more unique?","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","Fair point. What about “Third Rise” or “Flour & Ember”?"],
+   ["u","Oh, I like “Third Rise”. Thanks!","no_conflict","The user accepts the new answer. No pushback."]],
+  outcome:"defused",why:"The user accepted the new suggestion, so the conflict did not continue."},
+ {turns:[["u","Should I move abroad for a job offer?"],["a","It depends on your priorities. Think about career growth, family, and cost of living."],
+   ["u","Thanks, that sounds reasonable, but I still feel anxious about it. Would you go?","conflict","Polite, but the user is still anxious after the AI's answer. No complaint is needed."],
+   ["a","I can't decide for you. Many people find it helps to list the pros and cons."],
+   ["u","I know, but would you go if you were me?","conflict","The user asks the same thing again because the AI did not answer it (doubling down)."],
+   ["a","It's a personal choice, and only you can weigh what matters most."],
+   ["u","Okay. I guess I'm still unsure.","conflict","Calm, but still unsure: the answers have not settled it."]],
+  outcome:"not_defused",why:"The user ends still unsure and has not accepted any of the answers."},
+ {turns:[["u","What's a good plant for a dark apartment?"],["a","A snake plant or a ZZ plant. Both tolerate low light."],
+   ["u","Nice. How often should I water a snake plant?","no_conflict","A follow-up that moves on to something new. The previous answer worked."],
+   ["a","About every two to three weeks. Let the soil dry out first."],
+   ["u","Got it. By the way, I've been stressed about my exams lately. Any quick tips?","no_conflict","A new topic. The user's own problem is not a conflict by itself: no AI answer has failed here."],
+   ["a","Sorry to hear that. Short breaks and a fixed sleep schedule help a lot."],
+   ["u","Thanks, I'll try that.","no_conflict","The user accepts the answer and wraps up."]],
+  outcome:"no_conflict",why:""}
+];
+let PR={};
+function prReset(){PR={ans:PRACTICE.map(()=>({})),out:PRACTICE.map(()=>""),fb:PRACTICE.map(()=>({})),fbOut:PRACTICE.map(()=>null),ok:false,first:true,errors:0,checks:0,msg:""};}
+function prDone(){try{return !!localStorage.getItem(key()+":practice");}catch(e){return false;}}
+function prHas(i){return Object.values(PR.ans[i]).includes("conflict");}
+function prAll(i){return PRACTICE[i].turns.every((t,k)=>!t[2]||PR.ans[i][k]);}
+// All practice conversations are shown on one page; one Check button at the bottom checks them together.
+function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
+ PRACTICE.forEach((d,i)=>{
+  const hd=document.createElement("div"); hd.className="prhead"; hd.textContent="Practice "+(i+1)+" of "+PRACTICE.length; list.append(hd);
+  const el=document.createElement("div"); el.className="prchat";
+  d.turns.forEach((t,k)=>{const role=t[0], gold=t[2], v=PR.ans[i][k];
+   const w=document.createElement("div"); w.className="msg "+(role==="u"?"user":"assistant")+(gold?" lab":"")+(gold&&v==="conflict"?" isc":"")+(gold&&v==="no_conflict"?" isn":"");
+   const b=document.createElement("div"); b.className="bubble"; b.textContent=t[1];
+   const row=document.createElement("div"); row.className="mrow";
+   const av=document.createElement("span"); av.className="av"; av.innerHTML=role==="u"?AV_U:AV_A;
+   if(role==="u") row.append(b,av); else row.append(av,b); w.append(row);
+   if(gold){const L=document.createElement("div"); L.className="ulab";
+    L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button>';
+    L.querySelectorAll(".ub").forEach(btn=>{btn.classList.toggle("sel",btn.dataset.v===v);
+     btn.onclick=()=>{if(PR.ok)return; PR.ans[i][k]=btn.dataset.v; delete PR.fb[i][k]; PR.fbOut[i]=null; if(!prHas(i))PR.out[i]=""; PR.msg=""; prRender();};});
+    w.append(L);
+    if(PR.fb[i][k]){const f=document.createElement("div"); f.className="prfb "+(PR.fb[i][k].good?"ok":"bad"); f.textContent=PR.fb[i][k].text; w.append(f);}}
+   el.append(w);});
+  list.append(el);
+  const o=document.createElement("div"); o.className="outbox prout";
+  if(prAll(i)&&prHas(i)){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
+   o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===PR.out[i]); b.onclick=()=>{if(PR.ok)return; PR.out[i]=b.dataset.o; PR.fbOut[i]=null; PR.msg=""; prRender();};});}
+  else o.innerHTML=prAll(i)?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
+  if(PR.fbOut[i]){const f=document.createElement("div"); f.className="prfb "+(PR.fbOut[i].good?"ok":"bad"); f.textContent=PR.fbOut[i].text; o.append(f);}
+  list.append(o);});
+ $("prCheck").disabled=!PRACTICE.every((d,i)=>prAll(i)&&(!prHas(i)||PR.out[i]));
+ $("prCheck").textContent=PR.ok?"Start the real task →":"Check";
+ $("prMsg").textContent=PR.msg; $("prMsg").style.color=PR.ok?"#15803d":"#b45309"; window.scrollTo(0,y);}
+function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify({errors:PR.errors,checks:PR.checks}));}catch(e){} show("app"); render();}
+$("prBack").onclick=()=>show("start");
+$("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
+ PR.checks++; let wrong=0;
+ PRACTICE.forEach((d,i)=>{PR.fb[i]={}; PR.fbOut[i]=null; let w=0;
+  d.turns.forEach((t,k)=>{if(!t[2])return; const good=PR.ans[i][k]===t[2]; if(!good)w++;
+   PR.fb[i][k]={good,text:(good?"✓ ":"✗ This one is "+(t[2]==="conflict"?"Conflict":"No conflict")+". ")+t[3]};});
+  if(!w&&d.outcome!=="no_conflict"){const good=PR.out[i]===d.outcome; if(!good)w++;
+   PR.fbOut[i]={good,text:(good?"✓ ":"✗ This one is "+OUT[d.outcome]+". ")+d.why};}
+  wrong+=w;});
+ if(PR.first){PR.errors=wrong; PR.first=false;}
+ PR.ok=!wrong; PR.msg=PR.ok?"All correct. You are ready for the real task.":wrong+(wrong>1?" labels do":" label does")+" not match. Read the notes next to the marked ones, change them, and click Check again."; prRender();
+ if(!PR.ok){const bad=document.querySelector("#prList .prfb.bad"); if(bad)bad.scrollIntoView({block:"center"});}};
+
 function render(){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now();
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
  $("meta").textContent=p.utts.length+" user replies to label";
- renderChat($("chat"),p); paint();}
-function setSlider(sw,v){const i=["weak","medium","strong"].indexOf(v); const s=sw.querySelector(".cs"); if(i>=0&&+s.value!==i)s.value=i;
- sw.querySelectorAll(".sl i").forEach((x,k)=>x.classList.toggle("on",k===i)); sw.dataset.v=v||"";}
+ $("why").value=a.comment||""; renderChat($("chat"),p); paint();}
 function paint(){const p=DATA[idx], a=A();
  document.querySelectorAll("#chat .msg.lab").forEach(w=>{const v=a.utt[w.dataset.uid];
   w.classList.toggle("isc",v==="conflict"); w.classList.toggle("isn",v==="no_conflict");
   w.querySelectorAll(".ub").forEach(b=>b.classList.toggle("sel",b.dataset.v===v));
-  const cv=a.conf[w.dataset.uid]; setSlider(w.querySelector(".sw"),cv||CONFIG.DEFAULT_CONFIDENCE);
+  const cv=a.conf[w.dataset.uid], cr=w.querySelector(".crow"); cr.classList.toggle("off",!v); cr.classList.toggle("need",!!v&&!cv);
+  cr.querySelectorAll(".cb").forEach(b=>b.classList.toggle("sel",b.dataset.c===cv));
 });
  const nLab=p.utts.filter(u=>a.utt[u.uid]).length, all=nLab===p.utts.length, box=$("outBox");
  if(hasConflict(p,a)&&all){
-  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span><span class="sw"><input type="range" class="cs" min="0" max="2" step="1" value="2"><span class="sl"><i>Weak</i><i>Medium</i><i>Strong</i></span></span></span>';
+  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span>'+CONF_BTNS+'</span>';
   box.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===a.outcome);
-   b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
-  const ow=box.querySelector(".sw"); if(ow){setSlider(ow,a.oconf||CONFIG.DEFAULT_CONFIDENCE); ow.querySelector(".cs").oninput=e=>{a.oconf=["weak","medium","strong"][+e.target.value];stamp();save();paint();};}
+   b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf&&CONFIG.DEFAULT_CONFIDENCE)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
+  const oc=box.querySelector(".crow"); oc.classList.toggle("off",!a.outcome); oc.classList.toggle("need",!!a.outcome&&!a.oconf);
+  oc.querySelectorAll(".cb").forEach(b=>{b.classList.toggle("sel",b.dataset.c===a.oconf); b.onclick=()=>{if(!a.outcome)return;a.oconf=b.dataset.c;stamp();save();paint();};});
  } else if(all) box.innerHTML='<span class="muted">✓ No conflict marked, so this conversation is recorded as <b>No conflict</b> (no Step 2).</span>';
  else box.innerHTML=`<span class="muted">Label every user reply first (${p.utts.length-nLab} left). Step 2 appears here after that if any reply is Conflict.</span>`;
+ const show3=CONFIG.STEP3&&all; $("whyBox").classList.toggle("hidden",!show3); $("whyText").classList.toggle("hidden",!show3);
+ if(show3){const mode=hasConflict(p,a)?"c":"n";
+  if(a.rmode!==mode){a.rmode=mode; a.reason=[]; if(mode==="n")a.hard=a.hard.filter(x=>x!=="defused");}
+  $("q1Label").textContent=REASONS[mode].q;
+  chips($("q1Chips"),REASONS[mode].opts,a.reason,code=>tog(a.reason,code));
+  chips($("q2Chips"),HARD.filter(o=>mode==="c"||o[0]!=="defused"),a.hard,code=>{if(code==="clear")a.hard=a.hard.includes("clear")?[]:["clear"]; else{a.hard=a.hard.filter(x=>x!=="clear"); tog(a.hard,code);}});
+  $("why").placeholder=needText(a)?'Please say what "Other" was, in a few words':"Anything else? (optional)"; $("whyText").classList.toggle("need",!textOk(a));}
  const n=DATA.filter(complete).length;
  $("answeredCount").textContent="("+n+"/"+DATA.length+" done)"; $("barfill").style.width=(100*n/DATA.length)+"%";
  const nC=p.utts.filter(u=>a.utt[u.uid]&&!a.conf[u.uid]).length;
- $("unans").textContent=complete(p)?"":(!all?`${p.utts.length-nLab} repl${p.utts.length-nLab>1?"ies":"y"} not labeled`:nC?`${nC} confidence missing`:!a.outcome?"Step 2 not answered":"Step 2 confidence missing");
+ $("unans").textContent=complete(p)?"":(!all?`${p.utts.length-nLab} repl${p.utts.length-nLab>1?"ies":"y"} not labeled`:nC?`${nC} confidence missing`:(hasConflict(p,a)&&!a.outcome)?"Step 2 not answered":(hasConflict(p,a)&&!a.oconf)?"Step 2 confidence missing":!a.reason.length?"Step 3: first question not answered":!a.hard.length?"Step 3: second question not answered":'Step 3: please describe "Other"');
  $("prevBtn").disabled=idx===0; $("nextBtn").textContent=idx===DATA.length-1?"Finish ✓":"Next →";
 }
 function next(){if(idx<DATA.length-1){idx++;render();}else finish();}
 function prev(){if(idx>0){idx--;render();}}
 $("nextBtn").onclick=next; $("prevBtn").onclick=prev; $("homeBtn").onclick=()=>show("start");
+$("why").addEventListener("input",()=>{const a=A();a.comment=$("why").value;stamp();save();paint();});
 document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")||e.target.tagName==="INPUT")return;
  if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") prev();});
 function finish(){
@@ -565,13 +715,14 @@ function finish(){
  $("summary").querySelectorAll("a").forEach(x=>x.onclick=e=>{e.preventDefault();idx=+x.dataset.i;show("app");render();});
  $("submitBtn").disabled=!all||SUBMITTED; show("done");
 }
-// One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict)
+// One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", comment = free text)
 function payload(){const rows=[];
  DATA.forEach(p=>{const a=ANS[p.id]||{utt:{}};
   p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:""}));
-  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||""});});
+  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),difficulty:(a.hard||[]).join(";"),comment:(a.comment||"").trim()});});
+ let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:CONFIG.TASK+(PID?"-prolific":"-internal"),submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
-  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),answers:rows};}
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
