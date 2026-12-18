@@ -313,6 +313,10 @@ footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
 .wq.need .wl{color:#b45309}
 .wchips{display:flex;gap:6px;flex-wrap:wrap}
 .wchips .cb{padding:4px 12px;font-size:13px}
+.whytext{order:3;flex:1;min-width:300px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.whytext .wl{font-weight:700;font-size:14px}
+.whytext input{flex:1;min-width:240px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px}
+.whytext.need input{border-color:#f59e0b;background:#fffbeb}
 .wother{flex:1;min-width:220px;padding:5px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px}
 .wother.need{border-color:#f59e0b;background:#fffbeb}
 #practice{max-width:720px;margin:40px auto;padding:0 20px}
@@ -352,7 +356,7 @@ details.more[open] summary{margin-bottom:6px}
 <ol class="steps">
 <li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
 <li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark></li>
-<li><b>Two quick clicks:</b> what you saw, and whether anything was hard to decide.</li>
+<li><b>Two quick clicks and one sentence:</b> what you saw, whether anything was hard to decide, and in your own words why you chose these labels.</li>
 </ol>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
 <details class="more"><summary>More details and examples (optional)</summary>
@@ -432,6 +436,7 @@ details.more[open] summary{margin-bottom:6px}
   <div class="wq"><span class="step">Step 3</span><span class="wl" id="q1Label"></span><span id="q1Chips" class="wchips"></span><input type="text" id="q1Other" class="wother hidden" maxlength="300" autocomplete="off" placeholder="Other: please describe in a few words"></div>
   <div class="wq"><span class="wl">Was anything hard to decide?</span><span id="q2Chips" class="wchips"></span><input type="text" id="q2Other" class="wother hidden" maxlength="300" autocomplete="off" placeholder="Other: please describe in a few words"></div>
  </div>
+ <div id="whyText" class="whytext hidden"><label for="why" class="wl">In one sentence, why did you choose these labels?</label><input type="text" id="why" maxlength="300" autocomplete="off" placeholder="e.g. In #5 the user asks the same question again, so the answer did not settle it."></div>
  <div class="nav"><span class="unanswered" id="unans"></span><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
@@ -457,7 +462,9 @@ const CONFIG={
   DEFAULT_CONFIDENCE:"",
   // Step 3: two click questions per conversation (reason for the labels, what was hard to decide)
   STEP3:true,
-  // Minimum length (characters) of the text an annotator writes when choosing "Other" in a Step 3 question (each question has its own box)
+  // One-sentence written comment per conversation (true = required, false = no comment box)
+  COMMENT:true,
+  // Minimum length (characters) of the written comment, and of the text for "Other" in a Step 3 question
   MIN_COMMENT_CHARS:10,
   // Practice round (3 short conversations with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
   PRACTICE:true,
@@ -568,11 +575,13 @@ const REASONS={
  n:{q:"Why no conflict?",opts:[["moves_on","Moves on to new things"],["accepts","Accepts or thanks the AI"],["own_problem","Only their own problem"],["other","Other"]]}};
 const HARD=[["clear","No, it was clear"],["polite","Polite reply: conflict or not?"],["repeat","Repeated question: conflict or not?"],["own_worry","User's own worry: counts or not?"],["defused","Defused or not?"],["other","Other"]];
 function otherOk(sel,txt){return !(sel||[]).includes("other")||(txt||"").trim().length>=CONFIG.MIN_COMMENT_CHARS;}
-function step3Ok(a){return !CONFIG.STEP3||((a.reason||[]).length>0&&(a.hard||[]).length>0&&otherOk(a.reason,a.reasonOther)&&otherOk(a.hard,a.hardOther));}
+function chipsOk(a){return !CONFIG.STEP3||((a.reason||[]).length>0&&(a.hard||[]).length>0&&otherOk(a.reason,a.reasonOther)&&otherOk(a.hard,a.hardOther));}
+function commentOk(a){return !CONFIG.COMMENT||(a.comment||"").trim().length>=CONFIG.MIN_COMMENT_CHARS;}
+function step3Ok(a){return chipsOk(a)&&commentOk(a);}
 function tog(arr,code){const i=arr.indexOf(code); if(i>=0)arr.splice(i,1); else arr.push(code);}
 function chips(el,opts,sel,onpick,otherBox){el.innerHTML=opts.map(o=>`<button class="cb${sel.includes(o[0])?" sel":""}" data-c="${o[0]}">${o[1]}</button>`).join("");
  el.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{onpick(b.dataset.c);stamp();save();paint(); if(b.dataset.c==="other"&&!otherBox.classList.contains("hidden"))otherBox.focus();});}
-function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";x.reason=x.reason||[];x.hard=x.hard||[];if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0,reason:[],hard:[],reasonOther:"",hardOther:""});}
+function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";x.reason=x.reason||[];x.hard=x.hard||[];if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0,reason:[],hard:[],reasonOther:"",hardOther:"",comment:""});}
 function hasConflict(p,a){return p.utts.some(u=>a.utt[u.uid]==="conflict");}
 function outcome(p,a){return hasConflict(p,a)?a.outcome:"no_conflict";}
 function complete(p){const a=ANS[p.id];if(!a)return false;
@@ -681,7 +690,7 @@ $("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
 function render(){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now();
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
  $("meta").textContent=p.utts.length+" user replies to label";
- $("q1Other").value=a.reasonOther||""; $("q2Other").value=a.hardOther||""; renderChat($("chat"),p); paint(); window.scrollTo(0,0);}
+ $("q1Other").value=a.reasonOther||""; $("q2Other").value=a.hardOther||""; $("why").value=a.comment||""; renderChat($("chat"),p); paint(); window.scrollTo(0,0);}
 function paint(){const p=DATA[idx], a=A();
  document.querySelectorAll("#chat .msg.lab").forEach(w=>{const v=a.utt[w.dataset.uid];
   w.classList.toggle("isc",v==="conflict"); w.classList.toggle("isn",v==="no_conflict");
@@ -699,6 +708,7 @@ function paint(){const p=DATA[idx], a=A();
  } else if(all) box.innerHTML='<span class="muted">✓ No conflict marked, so this conversation is recorded as <b>No conflict</b> (no Step 2).</span>';
  else box.innerHTML=`<span class="muted">Label every user reply first (${p.utts.length-nLab} left). Step 2 appears here after that if any reply is Conflict.</span>`;
  const show3=CONFIG.STEP3&&all; $("whyBox").classList.toggle("hidden",!show3);
+ $("whyText").classList.toggle("hidden",!(CONFIG.COMMENT&&all)); $("whyText").classList.toggle("need",all&&!commentOk(a));
  if(show3){const mode=hasConflict(p,a)?"c":"n", o1=$("q1Other"), o2=$("q2Other");
   if(a.rmode!==mode){a.rmode=mode; a.reason=[]; a.reasonOther=""; o1.value=""; if(mode==="n")a.hard=a.hard.filter(x=>x!=="defused");}
   $("q1Label").textContent=REASONS[mode].q;
@@ -709,12 +719,13 @@ function paint(){const p=DATA[idx], a=A();
  const n=DATA.filter(complete).length;
  $("answeredCount").textContent="("+n+"/"+DATA.length+" done)"; $("barfill").style.width=(100*n/DATA.length)+"%";
  const nC=p.utts.filter(u=>a.utt[u.uid]&&!a.conf[u.uid]).length;
- $("unans").textContent=complete(p)?"":(!all?`${p.utts.length-nLab} repl${p.utts.length-nLab>1?"ies":"y"} not labeled`:nC?`${nC} confidence missing`:(hasConflict(p,a)&&!a.outcome)?"Step 2 not answered":(hasConflict(p,a)&&!a.oconf)?"Step 2 confidence missing":!a.reason.length?"Step 3: first question not answered":!a.hard.length?"Step 3: second question not answered":'Step 3: please describe "Other"');
+ $("unans").textContent=complete(p)?"":(!all?`${p.utts.length-nLab} repl${p.utts.length-nLab>1?"ies":"y"} not labeled`:nC?`${nC} confidence missing`:(hasConflict(p,a)&&!a.outcome)?"Step 2 not answered":(hasConflict(p,a)&&!a.oconf)?"Step 2 confidence missing":(CONFIG.STEP3&&!a.reason.length)?"Step 3: first question not answered":(CONFIG.STEP3&&!a.hard.length)?"Step 3: second question not answered":!chipsOk(a)?'Step 3: please describe "Other"':"Step 3: write one sentence on why");
  $("prevBtn").disabled=idx===0; $("nextBtn").textContent=idx===DATA.length-1?"Finish ✓":"Next →";
 }
 function next(){if(idx<DATA.length-1){idx++;render();}else finish();}
 function prev(){if(idx>0){idx--;render();}}
 $("nextBtn").onclick=next; $("prevBtn").onclick=prev; $("homeBtn").onclick=()=>show("start");
+$("why").addEventListener("input",()=>{const a=A();a.comment=$("why").value;stamp();save();paint();});
 $("q1Other").addEventListener("input",()=>{const a=A();a.reasonOther=$("q1Other").value;stamp();save();paint();});
 $("q2Other").addEventListener("input",()=>{const a=A();a.hardOther=$("q2Other").value;stamp();save();paint();});
 document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")||e.target.tagName==="INPUT")return;
@@ -728,11 +739,11 @@ function finish(){
  $("summary").querySelectorAll("a").forEach(x=>x.onclick=e=>{e.preventDefault();idx=+x.dataset.i;show("app");render();});
  $("submitBtn").disabled=!all||SUBMITTED; show("done");
 }
-// One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", reason_other / difficulty_other = the text written for "Other")
+// One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", reason_other / difficulty_other = the text written for "Other", comment = the one-sentence reason)
 function payload(){const rows=[];
  DATA.forEach(p=>{const a=ANS[p.id]||{utt:{}};
   p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:""}));
-  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():""});});
+  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:CONFIG.TASK+(PID?"-prolific":"-internal"),submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
   user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",answers:rows};}
