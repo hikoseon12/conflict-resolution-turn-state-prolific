@@ -269,7 +269,7 @@ ol.steps{margin:4px 0 14px;padding-left:22px;color:#374151} ol.steps li{margin:4
 .ob.res.sel{background:#15803d;color:#fff;border-color:#15803d}
 .ob.unr.sel{background:#b45309;color:#fff;border-color:#b45309}
 .crow{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
-.crow.need .cq{color:#b45309;font-weight:700}
+.crow.need .cq{color:#b45309}
 .cq{font-size:12px;color:#6b7280;margin-right:2px}
 .cb{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;color:#334155}
 .cb:hover{background:#f1f5f9}
@@ -329,38 +329,34 @@ footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
 details.more{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fafbfc;margin:0 0 4px}
 details.more summary{cursor:pointer;font-weight:600;color:#374151}
 details.more[open] summary{margin-bottom:6px}
-/* what is still missing: orange = still to do, red = Next / Finish was clicked before the conversation was complete */
-.msg.user.lab:not(.isc):not(.isn) .bubble{outline:2px dashed #f59e0b;outline-offset:2px}
-.ulab.todo .lq{color:#b45309;font-weight:700}
-.ulab.todo .lq::before,.crow.need .cq::before,.outbox.need .oq::before{content:"\25CF";color:#f59e0b;font-size:10px;margin-right:5px;vertical-align:1px}
-.crow.need{background:#fffbeb;border-radius:8px;padding:2px 8px 2px 10px}
-.whytext .req{font-size:12px;font-weight:700;color:#b45309;white-space:nowrap;border:1.5px solid #f5c48a;background:#fffbeb;border-radius:999px;padding:1px 9px}
-.whytext .req.ok{color:#15803d;border-color:#bbe5c8;background:#f0fdf4}
+/* What is still missing. Nothing here changes size or position when an answer is clicked: the only marker is a dot, and its space is always reserved.
+   orange dot = still to do; red dot = Finish (or Next, with REQUIRE_COMPLETE) was clicked while something was missing. */
+#chat .ulab .lq,#chat .crow .cq,#outBox .crow .cq,#outBox .step,.whytext .step{position:relative}
+#chat .ulab .lq::before,#chat .crow .cq::before,#outBox .crow .cq::before,#outBox .step::before,.whytext .step::before{content:"";position:absolute;left:-12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:transparent;--pc:transparent}   /* sits in the gap to the left of the word or of the Step badge: takes no room, so everything is laid out exactly as without it */
+#chat .crow{padding-left:14px}   /* 4px more than before, room for the dot between the divider and "Confidence:" */
+#chat .ulab.nolab .lq::before,#chat .crow.need .cq::before,#outBox.need .step::before,#outBox .crow.need .cq::before,.whytext.need .step::before{background:#f59e0b;--pc:rgba(245,158,11,.7)}
+.whytext .req{font-size:12px;font-weight:600;color:#b45309;white-space:nowrap}
 .needmsg{order:4;flex-basis:100%;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px}
 footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 .todo{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:auto;font-size:13px}
-.todo .tl{font-weight:700;color:#374151;margin-right:2px}
-.todo.done .tl{color:#15803d}
-.tp{border:1.5px solid;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;line-height:1.4}
+.todo .tl{display:inline-grid;font-weight:700;color:#374151;margin-right:2px}   /* both wordings share one slot, so the pills stay put */
+.todo .tl>span{grid-area:1/1}
+.todo .tl .b,.todo.done .tl .a{visibility:hidden}
+.todo.done .tl .b{visibility:visible;color:#15803d}
+.tp{border:1.5px solid;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.tp .ic{display:inline-block;width:1.1em;margin-right:3px;text-align:center}
 .tp.miss{color:#b45309;border-color:#f5c48a;background:#fffbeb}
 .tp.miss:hover{background:#fef3c7}
 .tp.ok{color:#15803d;border-color:#bbe5c8;background:#f0fdf4;cursor:default}
 .btn.primary.notready{opacity:.5}
 .btn.primary.notready:hover{opacity:.75}
-#app.flag .msg.user.lab:not(.isc):not(.isn) .bubble{outline-color:#dc2626}
-#app.flag .ulab.todo{width:fit-content;margin-left:auto;padding:5px 8px;border-radius:8px;background:#fef2f2;outline:2px solid #dc2626}
-#app.flag .ulab.todo .lq,#app.flag .crow.need .cq{color:#b91c1c}
-#app.flag .whytext.need .req{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
-#app.flag .ulab.todo .lq::before,#app.flag .crow.need .cq::before,#app.flag .outbox.need .oq::before{color:#dc2626}
-#app.flag .crow.need{background:#fef2f2;outline:2px solid #dc2626;border-left-color:transparent}
-#app.flag .outbox.need{background:#fef2f2;outline:2px solid #dc2626;outline-offset:4px;border-radius:8px}
+#app.flag #chat .ulab.nolab .lq,#app.flag .crow.need .cq,#app.flag #outBox.need .oq,#app.flag .whytext .req{color:#b91c1c}
+#app.flag #chat .ulab.nolab .lq::before,#app.flag #chat .crow.need .cq::before,#app.flag #outBox.need .step::before,#app.flag #outBox .crow.need .cq::before,#app.flag .whytext.need .step::before{background:#dc2626;--pc:rgba(220,38,38,.65)}
 #app.flag .whytext.need input{border-color:#dc2626;background:#fef2f2}
 #app.flag .tp.miss{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(245,158,11,.75)}100%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}
-.ping{animation:ping .7s 2;border-radius:8px}
-@keyframes nudge{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-#app.nudge .ulab.todo,#app.nudge .crow.need,#app.nudge .outbox.need,#app.nudge .whytext.need input,#app.nudge .needmsg{animation:nudge .45s}
-@media (prefers-reduced-motion:reduce){#app.nudge *,.ping{animation:none!important}}
+@keyframes dotpulse{0%{box-shadow:0 0 0 0 var(--pc)}100%{box-shadow:0 0 0 9px transparent}}
+#app.pulse #chat .lq::before,#app.pulse .cq::before,#app.pulse .step::before,.ping .lq::before,.ping .cq::before,.ping .step::before{animation:dotpulse .9s 3}
+@media (prefers-reduced-motion:reduce){#app.pulse *::before,.ping *::before{animation:none!important}}
 /* phone-width screens: let the whole page scroll so the questions below do not cover the dialogue */
 @media (max-width:700px){#app{height:auto;min-height:100dvh} #app main{overflow:visible} #app .pane{height:auto} #app .chat{overflow:visible}}
 </style></head><body>
@@ -494,9 +490,10 @@ const CONFIG={
   DEFAULT_CONFIDENCE:"",
   // Step 3 click questions (reason for the labels, what was hard to decide). false = off: Step 3 is only the written comment below.
   STEP3:false,
-  // true = Next / Finish stays on a conversation until every reply has a label and a confidence, Step 2 is answered and the comment is written.
-  // false = free navigation between conversations (Finish still jumps to the first unfinished conversation).
-  REQUIRE_COMPLETE:true,
+  // false = Next moves freely between conversations, also unfinished ones. Finish does not reach the Submit page until every conversation
+  //         is complete: it opens the first unfinished conversation and marks what is missing with red dots.
+  // true  = Next also stays on a conversation until it is complete.
+  REQUIRE_COMPLETE:false,
   // One-sentence written comment per conversation (true = required, false = no comment box)
   COMMENT:true,
   // Minimum length (characters) of the written comment, and of the text for "Other" in a Step 3 question
@@ -587,7 +584,8 @@ function unescapeHtml(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").re
 
 let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 // FLAG = Next / Finish was clicked while the current conversation was unfinished: what is missing is shown in red until it is filled in.
-let FLAG=false,FLAGMSG="";
+// FINISHING = Finish was clicked while a conversation was unfinished: until everything is complete, the main button says Finish and goes to the next unfinished conversation.
+let FLAG=false,FLAGMSG="",FINISHING=false;
 function key(){return CONFIG.TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
 function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
@@ -603,7 +601,7 @@ fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.st
  $("loadNote").textContent=DATA.length+" conversations"; upd();})
  .catch(e=>{$("loadNote").textContent="Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
- $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
+ $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0; FINISHING=false;
  if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();show("practice");prRender();window.scrollTo(0,0);}
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
@@ -731,11 +729,10 @@ function render(keepFlag){const p=DATA[idx]; const a=A(); a.seconds_base=a.secon
 function paint(){const p=DATA[idx], a=A();
  if(complete(p)){FLAG=false;FLAGMSG="";} $("app").classList.toggle("flag",FLAG);
  document.querySelectorAll("#chat .msg.lab").forEach(w=>{const v=a.utt[w.dataset.uid];
-  const L=w.querySelector(".ulab"); L.classList.toggle("todo",!v); L.querySelector(".lq").textContent=!v&&FLAG?"Not labeled yet. Choose one:":"This reply:";
+  w.querySelector(".ulab").classList.toggle("nolab",!v);
   w.classList.toggle("isc",v==="conflict"); w.classList.toggle("isn",v==="no_conflict");
   w.querySelectorAll(".ub").forEach(b=>b.classList.toggle("sel",b.dataset.v===v));
   const cv=a.conf[w.dataset.uid], cr=w.querySelector(".crow"); cr.classList.toggle("off",!v); cr.classList.toggle("need",!!v&&!cv);
-  cr.querySelector(".cq").textContent=v&&!cv?"Confidence (click to set):":"Confidence:";
   setSlider(cr.querySelector(".sw"),cv);
 });
  const nLab=p.utts.filter(u=>a.utt[u.uid]).length, all=nLab===p.utts.length, box=$("outBox");
@@ -744,13 +741,11 @@ function paint(){const p=DATA[idx], a=A();
   box.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===a.outcome);
    b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf&&CONFIG.DEFAULT_CONFIDENCE)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
   const oc=box.querySelector(".crow"); oc.classList.toggle("off",!a.outcome); oc.classList.toggle("need",!!a.outcome&&!a.oconf);
-  oc.querySelector(".cq").textContent=a.outcome&&!a.oconf?"Confidence (click to set):":"Confidence:";
   setSlider(oc.querySelector(".sw"),a.oconf); wireSlider(oc.querySelector(".sw"),v=>{if(!a.outcome)return;a.oconf=v;stamp();save();paint();});
  } else if(all) box.innerHTML='<span class="muted">✓ No conflict marked, so this conversation is recorded as <b>No conflict</b> (no Step 2).</span>';
  else box.innerHTML=`<span class="muted">Label every user reply first (${p.utts.length-nLab} left). Step 2 appears here after that if any reply is Conflict.</span>`;
  box.classList.toggle("need",all&&hasConflict(p,a)&&!a.outcome);
- const cl=(a.comment||"").trim().length, rq=$("whyReq"); rq.classList.toggle("ok",commentOk(a));
- rq.textContent=commentOk(a)?"\u2713 Done":cl?`Required: ${CONFIG.MIN_COMMENT_CHARS-cl} more character${CONFIG.MIN_COMMENT_CHARS-cl>1?"s":""}`:"Required";
+ const cl=(a.comment||"").trim().length; $("whyReq").textContent=cl&&!commentOk(a)?`Please write at least ${CONFIG.MIN_COMMENT_CHARS} characters.`:"";
  const show3=CONFIG.STEP3&&all; $("whyBox").classList.toggle("hidden",!show3);
  $("whyText").classList.toggle("hidden",!(CONFIG.COMMENT&&all)); $("whyText").classList.toggle("need",all&&!commentOk(a));
  if(show3){const mode=hasConflict(p,a)?"c":"n", o1=$("q1Other"), o2=$("q2Other");
@@ -767,12 +762,13 @@ function paint(){const p=DATA[idx], a=A();
  if(all&&hasConflict(p,a)) pills.push(["out",!!(a.outcome&&a.oconf),a.outcome&&!a.oconf?"Step 2 confidence":"Step 2"]);
  if(CONFIG.STEP3||CONFIG.COMMENT) pills.push(["why",step3Ok(a),CONFIG.STEP3?"Step 3":"Step 3 comment"]);
  const td=$("todo"); td.classList.toggle("done",done);
- td.innerHTML=`<span class="tl">${done?"\u2713 This conversation is complete":"To finish this conversation:"}</span>`+pills.map(([k,ok,t])=>`<button type="button" class="tp ${ok?"ok":"miss"}" data-k="${k}"${ok?" tabindex='-1'":" title='Show me where'"}>${ok?"\u2713":"\u25CB"} ${t}</button>`).join("");
+ td.innerHTML=`<span class="tl"><span class="a">To finish this conversation:</span><span class="b">\u2713 This conversation is done</span></span>`+pills.map(([k,ok,t])=>`<button type="button" class="tp ${ok?"ok":"miss"}" data-k="${k}"${ok?" tabindex='-1'":" title='Show me where'"}><span class="ic">${ok?"\u2713":"\u25CB"}</span>${t}</button>`).join("");
  td.querySelectorAll(".tp.miss").forEach(b=>b.onclick=()=>reveal(firstMissing(b.dataset.k)));
  const last=idx===DATA.length-1, nm=$("needMsg"); nm.classList.toggle("hidden",!FLAG);
- if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete what is marked in red, then click "+(last?"Finish":"Next")+".";
- $("nextBtn").classList.toggle("notready",CONFIG.REQUIRE_COMPLETE?!done:(last&&!DATA.every(complete)));
- $("prevBtn").disabled=idx===0; $("nextBtn").textContent=idx===DATA.length-1?"Finish ✓":"Next →";
+ const fin=last||FINISHING;
+ if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete the parts marked with a red dot, then click "+(fin?"Finish":"Next")+" again.";
+ $("nextBtn").classList.toggle("notready",CONFIG.REQUIRE_COMPLETE&&!done);
+ $("prevBtn").disabled=idx===0; $("nextBtn").textContent=fin?"Finish ✓":"Next →";
 }
 // First unfinished part of the current conversation, in reading order (kind: lab / conf / out / why; none = any).
 function firstMissing(kind){const p=DATA[idx], a=A(), ws=[...document.querySelectorAll("#chat .msg.lab")];
@@ -785,12 +781,12 @@ function firstMissing(kind){const p=DATA[idx], a=A(), ws=[...document.querySelec
  if(!step3Ok(a)) return CONFIG.STEP3&&!chipsOk(a)?$("whyBox"):$("whyText");
  return null;}
 function reveal(el){if(!el)return; el.scrollIntoView({block:"center",behavior:"smooth"}); if(el.id==="whyText") $("why").focus({preventScroll:true});
- el.classList.remove("ping"); void el.offsetWidth; el.classList.add("ping"); setTimeout(()=>el.classList.remove("ping"),1500);}
+ el.classList.remove("ping"); void el.offsetWidth; el.classList.add("ping"); setTimeout(()=>el.classList.remove("ping"),2800);}
 function flagMissing(msg){FLAG=true; FLAGMSG=msg||""; paint();
- const app=$("app"); app.classList.remove("nudge"); void app.offsetWidth; app.classList.add("nudge"); setTimeout(()=>app.classList.remove("nudge"),700);
+ const app=$("app"); app.classList.remove("pulse"); void app.offsetWidth; app.classList.add("pulse"); clearTimeout(flagMissing.t); flagMissing.t=setTimeout(()=>app.classList.remove("pulse"),2800);
  requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(firstMissing())));}
 function next(){if(CONFIG.REQUIRE_COMPLETE&&!complete(DATA[idx])){flagMissing();return;}
- if(idx<DATA.length-1){idx++;render();}else finish();}
+ if(idx<DATA.length-1&&!FINISHING){idx++;render();}else finish();}
 function prev(){if(idx>0){idx--;render();}}
 $("nextBtn").onclick=next; $("prevBtn").onclick=prev; $("homeBtn").onclick=()=>show("start");
 $("why").addEventListener("input",()=>{const a=A();a.comment=$("why").value;stamp();save();paint();});
@@ -800,9 +796,9 @@ document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")
  if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") prev();});
 function finish(){
  // Finish never lands on the Submit page with something missing: it opens the first unfinished conversation and marks what is missing.
- const bad=DATA.findIndex(p=>!complete(p));
+ const bad=DATA.findIndex(p=>!complete(p)); FINISHING=bad>=0;
  if(bad>=0){const moved=bad!==idx; idx=bad; show("app"); FLAG=true; if(moved) render(true);
-  flagMissing(moved?`Conversation ${bad+1} is not finished yet.`:""); return;}
+  flagMissing(`Conversation ${bad+1} of ${DATA.length} is not finished yet.`); return;}
  const n=DATA.filter(complete).length, all=n===DATA.length;
  $("doneMsg").textContent=all?`All ${DATA.length} conversations done. Please click Submit to save your answers.`:`You finished ${n} of ${DATA.length} conversations. Please complete the rest (click a conversation below) before submitting.`;
  $("summary").innerHTML="<tr><th>Conversation</th><th>Labeled replies</th><th>Status</th></tr>"+DATA.map((p,i)=>{const a=ANS[p.id]||{utt:{}};
