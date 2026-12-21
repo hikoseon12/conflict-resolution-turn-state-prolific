@@ -357,6 +357,18 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 @keyframes dotpulse{0%{box-shadow:0 0 0 0 var(--pc)}100%{box-shadow:0 0 0 9px transparent}}
 #app.pulse #chat .lq::before,#app.pulse .cq::before,#app.pulse .step::before,.ping .lq::before,.ping .cq::before,.ping .step::before{animation:dotpulse .9s 3}
 @media (prefers-reduced-motion:reduce){#app.pulse *::before,.ping *::before{animation:none!important}}
+/* summary page (after Finish): one row per conversation, what is still missing, click a row to open that conversation */
+#summary tr[data-i]{cursor:pointer}
+#summary tr[data-i]:hover td{background:#f3f4f6}
+#summary tr.sum-open td{background:#fffbeb}
+#summary tr.sum-open:hover td{background:#fef3c7}
+#summary .sum-ok{color:#15803d;font-weight:600}
+#summary .sum-no{color:#b45309;font-weight:600}
+#summary .sum-no::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-right:7px;vertical-align:1px}
+#summary td:first-child,#summary td:last-child{white-space:nowrap}
+#summary td:last-child{text-align:right}
+.btn.sumbtn{border-color:var(--accent);color:var(--accent);font-weight:600}
+@media (max-width:640px){#summary th:nth-child(2),#summary td:nth-child(2),#summary th:nth-child(4),#summary td:nth-child(4){display:none}}   /* phone: conversation and status only; the row itself opens the conversation */
 /* phone-width screens: let the whole page scroll so the questions below do not cover the dialogue */
 @media (max-width:700px){#app{height:auto;min-height:100dvh} #app main{overflow:visible} #app .pane{height:auto} #app .chat{overflow:visible}}
 </style></head><body>
@@ -465,15 +477,15 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
  </div>
  <div id="whyText" class="whytext hidden"><label for="why" class="wl"><span class="step">Step 3</span>In one sentence, why did you choose these labels? If anything was hard to decide, say what.<span class="req" id="whyReq"></span></label><input type="text" id="why" maxlength="300" autocomplete="off" placeholder="e.g. In #5 the user asks the same question again, so the answer did not settle it."></div>
  <div id="needMsg" class="needmsg hidden" role="alert"></div>
- <div class="nav"><div class="todo" id="todo"></div><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
+ <div class="nav"><div class="todo" id="todo"></div><button class="btn sumbtn hidden" id="sumBtn">Back to summary</button><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
 
 <section id="done" class="hidden"><div class="card">
-<h1>Thanks!</h1><p class="sub" id="doneMsg"></p>
+<h1 id="doneTitle">Thanks!</h1><p class="sub" id="doneMsg"></p>
+<table class="assign" id="summary" style="margin:0 0 18px"></table>
 <p id="submitMsg" style="font-size:14px;margin:12px 0 0"></p>
 <div style="display:flex;gap:8px;margin-top:14px;align-items:center"><button class="btn" id="backBtn">Review answers</button><button class="btn primary" id="submitBtn">Submit</button><a id="returnLink" class="btn primary hidden" href="#">Return to Prolific</a><button class="btn sm hidden" id="exportBtn" style="margin-left:auto">Export JSON</button></div>
-<table class="assign" id="summary" style="margin-top:18px"></table>
 <textarea id="exportBox" class="hidden" style="width:100%;height:220px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>
 </div></section>
 <script>
@@ -490,8 +502,8 @@ const CONFIG={
   DEFAULT_CONFIDENCE:"",
   // Step 3 click questions (reason for the labels, what was hard to decide). false = off: Step 3 is only the written comment below.
   STEP3:false,
-  // false = Next moves freely between conversations, also unfinished ones. Finish does not reach the Submit page until every conversation
-  //         is complete: it opens the first unfinished conversation and marks what is missing with red dots.
+  // false = Next moves freely between conversations, also unfinished ones. Finish opens the summary page, which lists what is still
+  //         missing in each conversation (click a row to open it); Submit is enabled only when every conversation is complete.
   // true  = Next also stays on a conversation until it is complete.
   REQUIRE_COMPLETE:false,
   // One-sentence written comment per conversation (true = required, false = no comment box)
@@ -584,7 +596,8 @@ function unescapeHtml(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").re
 
 let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 // FLAG = Next / Finish was clicked while the current conversation was unfinished: what is missing is shown in red until it is filled in.
-let FLAG=false,FLAGMSG="";
+// SEEN_SUMMARY = the summary page (after Finish) was opened at least once: from then on a "Back to summary" button is shown next to Prev.
+let FLAG=false,FLAGMSG="",SEEN_SUMMARY=false;
 function key(){return CONFIG.TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
 function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
@@ -764,7 +777,8 @@ function paint(){const p=DATA[idx], a=A();
  td.innerHTML=`<span class="tl"><span class="a">To finish this conversation:</span><span class="b">\u2713 This conversation is done</span></span>`+pills.map(([k,ok,t])=>`<button type="button" class="tp ${ok?"ok":"miss"}" data-k="${k}"${ok?" tabindex='-1'":" title='Show me where'"}><span class="ic">${ok?"\u2713":"\u25CB"}</span>${t}</button>`).join("");
  td.querySelectorAll(".tp.miss").forEach(b=>b.onclick=()=>reveal(firstMissing(b.dataset.k)));
  const last=idx===DATA.length-1, nm=$("needMsg"); nm.classList.toggle("hidden",!FLAG);
- if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete the parts marked with a red dot"+(last?", then click Finish again.":FLAGMSG?". Then go on with Next and click Finish on the last conversation.":", then click Next again.");
+ if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete the parts marked with a red dot, then click "+(FLAGMSG?(last?"Finish.":"\u201CBack to summary\u201D."):(last?"Finish again.":"Next again."));
+ $("sumBtn").classList.toggle("hidden",!SEEN_SUMMARY||last);
  $("nextBtn").classList.toggle("notready",CONFIG.REQUIRE_COMPLETE&&!done);
  $("prevBtn").disabled=idx===0; $("nextBtn").textContent=last?"Finish ✓":"Next →";
 }
@@ -792,18 +806,31 @@ $("q1Other").addEventListener("input",()=>{const a=A();a.reasonOther=$("q1Other"
 $("q2Other").addEventListener("input",()=>{const a=A();a.hardOther=$("q2Other").value;stamp();save();paint();});
 document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")||e.target.tagName==="INPUT")return;
  if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") prev();});
+// What is still missing in conversation p, in words (for the summary page). Empty list = complete.
+function missingList(p){const a=ANS[p.id]||{utt:{}}, c=a.conf||{}, out=[], plural=k=>k>1?"replies":"reply";
+ const nl=p.utts.filter(u=>!a.utt[u.uid]).length, nc=p.utts.filter(u=>a.utt[u.uid]&&!c[u.uid]).length, cm=(a.comment||"").trim();
+ if(nl===p.utts.length&&!cm) return ["Not started"];
+ if(nl) out.push(`${nl} ${plural(nl)} not labeled`);
+ if(nc) out.push(`confidence missing on ${nc} ${plural(nc)}`);
+ if(!nl&&hasConflict(p,a)&&!(a.outcome&&a.oconf)) out.push(a.outcome?"Step 2 confidence missing":"Step 2 not answered");
+ if(!step3Ok(a)) out.push(CONFIG.STEP3&&!chipsOk(a)?"Step 3 not answered":cm?"Step 3 comment too short":"Step 3 comment missing");
+ return out;}
+// Open conversation i from the summary page; if it is unfinished, what is missing is marked with red dots and scrolled into view.
+function openFromSummary(i){if(SUBMITTED)return; idx=i; show("app");
+ if(complete(DATA[i])){render();return;}
+ FLAG=true; render(true); flagMissing(`Conversation ${i+1} of ${DATA.length} is not finished yet.`);}
 function finish(){
- // Finish never lands on the Submit page with something missing: it opens the first unfinished conversation and marks what is missing.
- const bad=DATA.findIndex(p=>!complete(p));
- if(bad>=0){const moved=bad!==idx; idx=bad; show("app"); FLAG=true; if(moved) render(true);
-  flagMissing(`Conversation ${bad+1} of ${DATA.length} is not finished yet.`); return;}
- const n=DATA.filter(complete).length, all=n===DATA.length;
- $("doneMsg").textContent=all?`All ${DATA.length} conversations done. Please click Submit to save your answers.`:`You finished ${n} of ${DATA.length} conversations. Please complete the rest (click a conversation below) before submitting.`;
- $("summary").innerHTML="<tr><th>Conversation</th><th>Labeled replies</th><th>Status</th></tr>"+DATA.map((p,i)=>{const a=ANS[p.id]||{utt:{}};
+ // Finish always opens the summary page: one row per conversation with what is still missing. Submit is enabled only when every conversation is complete.
+ SEEN_SUMMARY=true; FLAG=false; FLAGMSG="";
+ const N=DATA.length, n=DATA.filter(complete).length, all=n===N;
+ $("doneTitle").textContent=all||SUBMITTED?"Thanks!":"Not finished yet";
+ $("doneMsg").textContent=all?`All ${N} conversations done. Please click Submit to save your answers.`:`${n} of ${N} conversations are complete. Click a conversation that is not finished to fill in what is missing. You can submit when all ${N} are complete.`;
+ $("summary").innerHTML="<tr><th>Conversation</th><th>Labeled replies</th><th>Status</th><th></th></tr>"+DATA.map((p,i)=>{const a=ANS[p.id]||{utt:{}}, ok=complete(p);
   const nl=p.utts.filter(u=>a.utt[u.uid]).length;
-  return `<tr><td><a href="#" data-i="${i}">Conversation ${i+1}</a></td><td>${nl} / ${p.utts.length}</td><td>${complete(p)?"<span style='color:#15803d'>✓ Complete</span>":"<span style='color:#b45309'>Incomplete</span>"}</td></tr>`;}).join("");
- $("summary").querySelectorAll("a").forEach(x=>x.onclick=e=>{e.preventDefault();idx=+x.dataset.i;show("app");render();});
- $("submitBtn").disabled=!all||SUBMITTED; show("done");
+  return `<tr data-i="${i}"${ok?"":' class="sum-open"'}><td><a href="#" data-i="${i}">Conversation ${i+1}</a></td><td>${nl} / ${p.utts.length}</td><td>${ok?'<span class="sum-ok">\u2713 Complete</span>':`<span class="sum-no">${missingList(p).join(" \u00B7 ")}</span>`}</td><td>${ok?"":'<button type="button" class="btn sm">Complete it \u2192</button>'}</td></tr>`;}).join("");
+ $("summary").onclick=e=>{const r=e.target.closest("tr[data-i]"); if(!r)return; e.preventDefault(); openFromSummary(+r.dataset.i);};
+ if(!SUBMITTED){$("submitMsg").style.color="#6b7280"; $("submitMsg").textContent=all?"":"Submit becomes available when all conversations are complete.";}
+ $("submitBtn").disabled=!all||SUBMITTED; show("done"); window.scrollTo(0,0);
 }
 // One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", reason_other / difficulty_other = the text written for "Other", comment = the one-sentence reason)
 function payload(){const rows=[];
@@ -823,12 +850,13 @@ $("submitBtn").onclick=async()=>{
  const body=payload(); try{localStorage.setItem(key()+":submitted",JSON.stringify(body));}catch(e){}
  const ok=CONFIG.ENDPOINT?await send(body):true;
  if(!ok){$("submitMsg").style.color="#b91c1c";$("submitMsg").textContent="Saving failed. Please check your connection and click Submit again.";b.disabled=false;return;}
- SUBMITTED=true; $("backBtn").classList.add("hidden"); b.classList.add("hidden");
+ SUBMITTED=true; $("backBtn").classList.add("hidden"); b.classList.add("hidden"); $("summary").style.pointerEvents="none";   // answers are saved: the rows no longer open conversations
  if(!CONFIG.ENDPOINT){$("submitMsg").style.color="#b45309";$("submitMsg").textContent="Test mode: no endpoint is set, so nothing was saved.";return;}
  $("submitMsg").style.color="#065f46"; $("submitMsg").textContent="✓ Your answers were saved. Thank you!";
  if(CONFIG.COMPLETION_URL&&PID){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");
   $("submitMsg").textContent+=" Returning you to Prolific…"; setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
 };
 $("backBtn").onclick=()=>{show("app");render();};
+$("sumBtn").onclick=finish;
 $("exportBtn").onclick=()=>{const box=$("exportBox");box.classList.remove("hidden");box.value=JSON.stringify(payload(),null,2);box.select();};
 </script></body></html>
