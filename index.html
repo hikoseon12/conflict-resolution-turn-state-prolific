@@ -606,7 +606,7 @@ function upd(){$("startBtn").disabled=!canStart();}
 $("rater").addEventListener("input",upd);
 $("rater").addEventListener("keydown",e=>{if(e.key==="Enter"&&canStart()) start();});
 $("startBtn").onclick=start;
-if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin.";}
+if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin. After the last conversation, click Submit: you will be returned to Prolific automatically.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
 fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
  DATA=prep(d); if(CONFIG.MAX_DIALOGUES>0) DATA=DATA.slice(0,CONFIG.MAX_DIALOGUES); LOADED=true;
@@ -854,7 +854,9 @@ $("submitBtn").onclick=async()=>{
  if(!CONFIG.ENDPOINT){$("submitMsg").style.color="#b45309";$("submitMsg").textContent="Test mode: no endpoint is set, so nothing was saved.";return;}
  $("submitMsg").style.color="#065f46"; $("submitMsg").textContent="✓ Your answers were saved. Thank you!";
  if(CONFIG.COMPLETION_URL&&PID){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");
-  $("submitMsg").textContent+=" Returning you to Prolific…"; setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
+  let cc=""; try{cc=new URL(CONFIG.COMPLETION_URL).searchParams.get("cc")||"";}catch(e){}
+  $("submitMsg").textContent+=" Returning you to Prolific…"+(cc?` If nothing happens, click “Return to Prolific” or enter the completion code ${cc} on Prolific.`:"");
+  setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
 };
 $("backBtn").onclick=()=>{show("app");render();};
 $("sumBtn").onclick=finish;
