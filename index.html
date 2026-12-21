@@ -584,8 +584,7 @@ function unescapeHtml(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").re
 
 let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 // FLAG = Next / Finish was clicked while the current conversation was unfinished: what is missing is shown in red until it is filled in.
-// FINISHING = Finish was clicked while a conversation was unfinished: until everything is complete, the main button says Finish and goes to the next unfinished conversation.
-let FLAG=false,FLAGMSG="",FINISHING=false;
+let FLAG=false,FLAGMSG="";
 function key(){return CONFIG.TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
 function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
@@ -601,7 +600,7 @@ fetch(CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.st
  $("loadNote").textContent=DATA.length+" conversations"; upd();})
  .catch(e=>{$("loadNote").textContent="Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
- $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0; FINISHING=false;
+ $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
  if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();show("practice");prRender();window.scrollTo(0,0);}
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
@@ -765,10 +764,9 @@ function paint(){const p=DATA[idx], a=A();
  td.innerHTML=`<span class="tl"><span class="a">To finish this conversation:</span><span class="b">\u2713 This conversation is done</span></span>`+pills.map(([k,ok,t])=>`<button type="button" class="tp ${ok?"ok":"miss"}" data-k="${k}"${ok?" tabindex='-1'":" title='Show me where'"}><span class="ic">${ok?"\u2713":"\u25CB"}</span>${t}</button>`).join("");
  td.querySelectorAll(".tp.miss").forEach(b=>b.onclick=()=>reveal(firstMissing(b.dataset.k)));
  const last=idx===DATA.length-1, nm=$("needMsg"); nm.classList.toggle("hidden",!FLAG);
- const fin=last||FINISHING;
- if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete the parts marked with a red dot, then click "+(fin?"Finish":"Next")+" again.";
+ if(FLAG) nm.textContent=(FLAGMSG||"This conversation is not finished yet.")+" Please complete the parts marked with a red dot"+(last?", then click Finish again.":FLAGMSG?". Then go on with Next and click Finish on the last conversation.":", then click Next again.");
  $("nextBtn").classList.toggle("notready",CONFIG.REQUIRE_COMPLETE&&!done);
- $("prevBtn").disabled=idx===0; $("nextBtn").textContent=fin?"Finish ✓":"Next →";
+ $("prevBtn").disabled=idx===0; $("nextBtn").textContent=last?"Finish ✓":"Next →";
 }
 // First unfinished part of the current conversation, in reading order (kind: lab / conf / out / why; none = any).
 function firstMissing(kind){const p=DATA[idx], a=A(), ws=[...document.querySelectorAll("#chat .msg.lab")];
@@ -786,7 +784,7 @@ function flagMissing(msg){FLAG=true; FLAGMSG=msg||""; paint();
  const app=$("app"); app.classList.remove("pulse"); void app.offsetWidth; app.classList.add("pulse"); clearTimeout(flagMissing.t); flagMissing.t=setTimeout(()=>app.classList.remove("pulse"),2800);
  requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(firstMissing())));}
 function next(){if(CONFIG.REQUIRE_COMPLETE&&!complete(DATA[idx])){flagMissing();return;}
- if(idx<DATA.length-1&&!FINISHING){idx++;render();}else finish();}
+ if(idx<DATA.length-1){idx++;render();}else finish();}
 function prev(){if(idx>0){idx--;render();}}
 $("nextBtn").onclick=next; $("prevBtn").onclick=prev; $("homeBtn").onclick=()=>show("start");
 $("why").addEventListener("input",()=>{const a=A();a.comment=$("why").value;stamp();save();paint();});
@@ -796,7 +794,7 @@ document.addEventListener("keydown",e=>{if($("app").classList.contains("hidden")
  if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") prev();});
 function finish(){
  // Finish never lands on the Submit page with something missing: it opens the first unfinished conversation and marks what is missing.
- const bad=DATA.findIndex(p=>!complete(p)); FINISHING=bad>=0;
+ const bad=DATA.findIndex(p=>!complete(p));
  if(bad>=0){const moved=bad!==idx; idx=bad; show("app"); FLAG=true; if(moved) render(true);
   flagMissing(`Conversation ${bad+1} of ${DATA.length} is not finished yet.`); return;}
  const n=DATA.filter(complete).length, all=n===DATA.length;
