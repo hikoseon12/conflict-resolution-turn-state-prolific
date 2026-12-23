@@ -528,6 +528,12 @@ const CONFIG={
   SET_DATA_URL:"main_items.json",
   SET_TASK:"conflict-label-main",
   SET_SIZE:10,
+  // Order in which the conversations of a set are shown: item ids, clearest first (a rough reading of how hard each one is to label, not a label).
+  // A set without an entry keeps the order of the file; ids that are not listed come after the listed ones, in file order.
+  // The position shown (1, 2, ...) is saved on every answer row as "position".
+  SET_ORDER:{
+    1:["M009","M010","M001","M008","M004","M003","M006","M007","M005","M002"],
+  },
 };
 // ==================================================
 let DATA=[];
@@ -626,7 +632,8 @@ $("startBtn").onclick=start;
 if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin. After the last conversation, click Submit: you will be returned to Prolific automatically.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
 fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
- if(SET){d=d.some(x=>x.set!=null)?d.filter(x=>+x.set===SET):d.slice((SET-1)*CONFIG.SET_SIZE,SET*CONFIG.SET_SIZE); if(!d.length)throw new Error("no such set");}
+ if(SET){d=d.some(x=>x.set!=null)?d.filter(x=>+x.set===SET):d.slice((SET-1)*CONFIG.SET_SIZE,SET*CONFIG.SET_SIZE); if(!d.length)throw new Error("no such set");
+  const ord=(CONFIG.SET_ORDER||{})[SET]; if(ord){const pos=x=>{const i=ord.indexOf(x.item_id??x.id);return i<0?ord.length:i;}; d=d.map((x,i)=>[x,i]).sort((a,b)=>pos(a[0])-pos(b[0])||a[1]-b[1]).map(x=>x[0]);}}
  DATA=prep(d); if(CONFIG.MAX_DIALOGUES>0) DATA=DATA.slice(0,CONFIG.MAX_DIALOGUES); LOADED=true;
  $("loadNote").textContent=DATA.length+" conversations"; upd();})
  .catch(e=>{$("loadNote").textContent=e.message==="no such set"?"This set of conversations does not exist. Please check the study link.":"Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
@@ -856,9 +863,9 @@ function finish(){
 //   annotator = prolific_pid or rater, item_id = dialogue_id, set, utt_id, label, timestamp = answered_at; the comment is on the dialogue row.
 // One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", reason_other / difficulty_other = the text written for "Other", comment = the one-sentence reason)
 function payload(){const rows=[];
- DATA.forEach(p=>{const a=ANS[p.id]||{utt:{}};
-  p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,set:p.set,utt_id:u.utt_id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:(a.uts||{})[u.uid]||""}));
-  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
+ DATA.forEach((p,pi)=>{const a=ANS[p.id]||{utt:{}};
+  p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,set:p.set,position:pi+1,utt_id:u.utt_id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:(a.uts||{})[u.uid]||""}));
+  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,position:pi+1,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
   user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,answers:rows};}
