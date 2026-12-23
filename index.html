@@ -458,6 +458,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <section id="practice" class="hidden"><div class="card">
 <h1>Practice</h1>
 <p class="sub" style="color:#374151">Three short conversations to try the rules before the real task. Label every reply in all three, then click <b>Check</b> at the bottom. You move on once all labels are right. These practice answers are not part of your work.</p>
+<div id="prSkipBox" class="notice hidden" style="margin:0 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1;min-width:220px"><b>You have already submitted this task once.</b> You can do the practice again or skip it.</span><button class="btn primary" id="prSkip">Skip practice →</button></div>
 <div id="prList"></div>
 <p id="prMsg" class="prmsg"></p>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="prBack">← Instructions</button><button class="btn primary" id="prCheck" disabled>Check</button></div>
@@ -615,6 +616,10 @@ let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 // SEEN_SUMMARY = the summary page (after Finish) was opened at least once: from then on a "Back to summary" button is shown next to Prev.
 let FLAG=false,FLAGMSG="",SEEN_SUMMARY=false;
 function key(){return TASK+":"+RATER;}
+// Returning annotators: after a successful Submit a mark is kept in this browser for this annotator (any set or task).
+// With the mark, the practice page shows "Skip practice". The page cannot look into the sheet, so another browser or device shows the practice again.
+function doneKey(){return "conflict-label:submitted-once:"+RATER;}
+function hasSubmittedOnce(){try{return !!localStorage.getItem(doneKey());}catch(e){return false;}}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
 function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
 function canStart(){return LOADED&&(PID||$("rater").value.trim());}
@@ -631,7 +636,7 @@ fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r
  .catch(e=>{$("loadNote").textContent=e.message==="no such set"?"This set of conversations does not exist. Please check the study link.":"Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
  $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
- if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();show("practice");prRender();window.scrollTo(0,0);}
+ if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();$("prSkipBox").classList.toggle("hidden",!hasSubmittedOnce());show("practice");prRender();window.scrollTo(0,0);}
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
 const REASONS={
@@ -739,6 +744,7 @@ function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
  $("prMsg").textContent=PR.msg; $("prMsg").style.color=PR.ok?"#15803d":"#b45309"; window.scrollTo(0,y);}
 function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify({errors:PR.errors,checks:PR.checks}));}catch(e){} show("app"); render();}
 $("prBack").onclick=()=>show("start");
+$("prSkip").onclick=()=>{try{localStorage.setItem(key()+":practice",JSON.stringify({skipped:true}));}catch(e){} show("app"); render();};
 $("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
  PR.checks++; let wrong=0;
  PRACTICE.forEach((d,i)=>{PR.fb[i]={}; PR.fbOut[i]=null; let w=0;
@@ -858,7 +864,7 @@ function payload(){const rows=[];
   rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
-  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",answers:rows};}
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
@@ -871,6 +877,7 @@ $("submitBtn").onclick=async()=>{
  if(!ok){$("submitMsg").style.color="#b91c1c";$("submitMsg").textContent="Saving failed. Please check your connection and click Submit again.";b.disabled=false;return;}
  SUBMITTED=true; $("backBtn").classList.add("hidden"); b.classList.add("hidden"); $("summary").style.pointerEvents="none";   // answers are saved: the rows no longer open conversations
  if(!CONFIG.ENDPOINT){$("submitMsg").style.color="#b45309";$("submitMsg").textContent="Test mode: no endpoint is set, so nothing was saved.";return;}
+ try{localStorage.setItem(doneKey(),JSON.stringify({task:TASK,at:new Date().toISOString()}));}catch(e){}
  $("submitMsg").style.color="#065f46"; $("submitMsg").textContent="✓ Your answers were saved. Thank you!";
  if(CONFIG.COMPLETION_URL&&PID){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");
   let cc=""; try{cc=new URL(CONFIG.COMPLETION_URL).searchParams.get("cc")||"";}catch(e){}
