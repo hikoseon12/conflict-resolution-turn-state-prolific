@@ -539,10 +539,10 @@ const TASK=SET?CONFIG.SET_TASK+"-set"+String(SET).padStart(2,"0"):CONFIG.TASK;
 function prep(dialogues){return dialogues.map(d=>{
  // annotation_items.json format: {item_id, turns:[{utt_id, role, text, to_label}]}
  if(d.turns){const dia=d.turns.map(t=>({role:t.role,content:t.text}));const ut=[];
-  d.turns.forEach((t,k)=>{if(t.to_label)ut.push({uid:d.item_id+"_"+t.utt_id,turn_index:k+1,k});});
-  return {id:d.item_id,dialogue:dia,utts:ut};}const ut=[];let n=0;
- d.dialogue.forEach((m,k)=>{if(m.role!=="user")return;n++;if(n>=2)ut.push({uid:d.id+"_u"+n,turn_index:k+1,k});});
- return {id:d.id,dialogue:d.dialogue,utts:ut};});}
+  d.turns.forEach((t,k)=>{if(t.to_label)ut.push({uid:d.item_id+"_"+t.utt_id,utt_id:t.utt_id,turn_index:k+1,k});});
+  return {id:d.item_id,set:d.set??(SET||""),dialogue:dia,utts:ut};}const ut=[];let n=0;
+ d.dialogue.forEach((m,k)=>{if(m.role!=="user")return;n++;if(n>=2)ut.push({uid:d.id+"_u"+n,utt_id:"U"+n,turn_index:k+1,k});});
+ return {id:d.id,set:d.set??(SET||""),dialogue:d.dialogue,utts:ut};});}
 const OUT={defused:"Defused",not_defused:"Not defused",no_conflict:"No conflict"};
 // Confidence slider. With DEFAULT_CONFIDENCE "" it starts unset (dimmed, no level highlighted) and the annotator has to click or drag it.
 const CONF_LEVELS=["weak","medium","strong"];
@@ -645,7 +645,7 @@ function step3Ok(a){return chipsOk(a)&&commentOk(a);}
 function tog(arr,code){const i=arr.indexOf(code); if(i>=0)arr.splice(i,1); else arr.push(code);}
 function chips(el,opts,sel,onpick,otherBox){el.innerHTML=opts.map(o=>`<button class="cb${sel.includes(o[0])?" sel":""}" data-c="${o[0]}">${o[1]}</button>`).join("");
  el.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{onpick(b.dataset.c);stamp();save();paint(); if(b.dataset.c==="other"&&!otherBox.classList.contains("hidden"))otherBox.focus();});}
-function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.oconf=x.oconf||"";x.reason=x.reason||[];x.hard=x.hard||[];if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},outcome:"",oconf:"",seconds:0,reason:[],hard:[],reasonOther:"",hardOther:"",comment:""});}
+function A(){const p=DATA[idx];const x=ANS[p.id];if(x){x.conf=x.conf||{};x.uts=x.uts||{};x.oconf=x.oconf||"";x.reason=x.reason||[];x.hard=x.hard||[];if(x.outcome==="resolved")x.outcome="defused";if(x.outcome==="not_resolved")x.outcome="not_defused";}return ANS[p.id]||(ANS[p.id]={utt:{},conf:{},uts:{},outcome:"",oconf:"",seconds:0,reason:[],hard:[],reasonOther:"",hardOther:"",comment:""});}
 function hasConflict(p,a){return p.utts.some(u=>a.utt[u.uid]==="conflict");}
 function outcome(p,a){return hasConflict(p,a)?a.outcome:"no_conflict";}
 function complete(p){const a=ANS[p.id];if(!a)return false;
@@ -667,7 +667,7 @@ function renderChat(el,p){
   if(u){const L=document.createElement("div");L.className="ulab";
    L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button><span class="crow"><span class="cq">Confidence:</span>'+CONF_SLIDER+'</span>';
    L.querySelectorAll(".ub").forEach(btn=>btn.onclick=()=>{a.utt[u.uid]=a.utt[u.uid]===btn.dataset.v?undefined:btn.dataset.v;
-    if(!a.utt[u.uid]){delete a.utt[u.uid];delete a.conf[u.uid];} else if(!a.conf[u.uid]&&CONFIG.DEFAULT_CONFIDENCE) a.conf[u.uid]=CONFIG.DEFAULT_CONFIDENCE; if(!hasConflict(p,a)){a.outcome="";a.oconf="";} stamp(); save(); paint();});
+    if(!a.utt[u.uid]){delete a.utt[u.uid];delete a.conf[u.uid];delete a.uts[u.uid];} else{a.uts[u.uid]=new Date().toISOString(); if(!a.conf[u.uid]&&CONFIG.DEFAULT_CONFIDENCE) a.conf[u.uid]=CONFIG.DEFAULT_CONFIDENCE;} if(!hasConflict(p,a)){a.outcome="";a.oconf="";} stamp(); save(); paint();});
    wireSlider(L.querySelector(".sw"),v=>{if(!a.utt[u.uid])return;a.conf[u.uid]=v;stamp();save();paint();});
    w.append(L); w.dataset.uid=u.uid;}
   if(role==="assistant"){const t=document.createElement("button");t.className="toggle hidden";t.textContent="Show more ▾";
@@ -849,11 +849,13 @@ function finish(){
  if(!SUBMITTED){$("submitMsg").style.color="#6b7280"; $("submitMsg").textContent=all?"":"Submit becomes available when all conversations are complete.";}
  $("submitBtn").disabled=!all||SUBMITTED; show("done"); window.scrollTo(0,0);
 }
+// Every row also has set, utt_id (U2, U3, ... or "dialogue") and answered_at, so rows join to conflict-data main200/key.csv by dialogue_id (= its item_id) as ANNOTATION.md asks:
+//   annotator = prolific_pid or rater, item_id = dialogue_id, set, utt_id, label, timestamp = answered_at; the comment is on the dialogue row.
 // One row per user reply (label = conflict / no_conflict) + one row per dialogue (item_id = <id>_dialogue, label = defused / not_defused / no_conflict, reason / difficulty = Step 3 codes joined by ";", reason_other / difficulty_other = the text written for "Other", comment = the one-sentence reason)
 function payload(){const rows=[];
  DATA.forEach(p=>{const a=ANS[p.id]||{utt:{}};
-  p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:""}));
-  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
+  p.utts.forEach(u=>rows.push({item_id:u.uid,dialogue_id:p.id,set:p.set,utt_id:u.utt_id,turn_index:u.turn_index,label:a.utt[u.uid]||"",confidence:(a.conf||{})[u.uid]||"",seconds:"",answered_at:(a.uts||{})[u.uid]||""}));
+  rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
   user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",answers:rows};}
