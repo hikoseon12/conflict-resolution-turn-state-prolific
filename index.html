@@ -380,7 +380,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <section id="start"><div class="card">
 <h1>Did the User Have a Conflict with the AI, and Was It Defused?</h1>
 <p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset or distressed.</p>
-<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>, and mark whether a <b>conflict</b> follows and whether the AI <b>defuses</b> it.</p>
+<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>, and mark whether the user's replies show a <b>conflict</b>, and whether the user has <b>come round</b> by the end.</p>
 <div class="loginnote" style="background:#fff7ed;border-color:#fed7aa;border-left:4px solid #ea580c;color:#431407">
 <strong style="color:#c2410c">Conflict</strong>
 <p class="dp" style="font-size:16px"><mark class="key">A <b>conflict</b> is a clash between the user and the AI caused by opposing needs, goals, views, or actions.</mark></p>
@@ -447,6 +447,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 </details>
 <div class="notice"><b>Before you start</b>
 <ul><li>Dialogues are shown verbatim and may contain harsh language or sensitive topics (for example abortion or the death penalty).</li>
+<li id="gateNote">The practice round also checks that the instructions are clear. If your practice answers show they are not, you get one more practice conversation. If that one is also wrong, the study ends there and you will be asked to return your submission.</li>
 <li>Taking part is voluntary. You may stop at any time by closing this page. If you stop before submitting, there is no payment.</li>
 <li>Your answers are used for research. We do not collect your name or contact details, and your Prolific ID will not be made public.</li></ul></div>
 <div class="field" id="nameField"><label for="rater">Your name <span style="font-weight:400;color:#9ca3af">(test mode; Prolific ID is used automatically)</span></label><input type="text" id="rater" placeholder="any name" autocomplete="off"></div>
@@ -457,7 +458,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 
 <section id="practice" class="hidden"><div class="card">
 <h1>Practice</h1>
-<p class="sub" style="color:#374151">Three short conversations to try the rules before the real task. Label every reply in all three, then click <b>Check</b> at the bottom. You move on once all labels are right. These practice answers are not part of your work.</p>
+<p class="sub" style="color:#374151">Four short conversations to try the rules before the real task. Label every reply in all four, then click <b>Check</b> at the bottom. You then see a note for every label. These practice answers are not part of your work.</p>
 <div id="prSkipBox" class="notice hidden" style="margin:0 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1;min-width:220px"><b>Test mode</b> (opened without a Prolific ID): you can skip the practice.</span><button class="btn primary" id="prSkip">Skip practice →</button></div>
 <div id="prList"></div>
 <p id="prMsg" class="prmsg"></p>
@@ -489,6 +490,13 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 </footer>
 </section>
 
+<section id="screened" class="hidden"><div class="card">
+<h1>Thank you for your time</h1>
+<p class="sub" style="color:#374151">Your practice answers did not match the instructions of this task, so the study ends here and the main task does not start.</p>
+<p class="sub" style="color:#374151" id="screenMsg"></p>
+<a id="screenLink" class="btn primary hidden" href="#">Return to Prolific</a>
+</div></section>
+
 <section id="done" class="hidden"><div class="card">
 <h1 id="doneTitle">Thanks!</h1><p class="sub" id="doneMsg"></p>
 <table class="assign" id="summary" style="margin:0 0 18px"></table>
@@ -518,8 +526,14 @@ const CONFIG={
   COMMENT:true,
   // Minimum length (characters) of the written comment, and of the text for "Other" in a Step 3 question
   MIN_COMMENT_CHARS:10,
-  // Practice round (3 short conversations with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
+  // Practice round (4 short conversations with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
   PRACTICE:true,
+  // Practice gate. The outcome (Not defused) of the practice conversations marked key:true decides it: if all of them are wrong on the first Check,
+  // one extra conversation of the same kind is shown; if its outcome is wrong too, the main task does not start (the participant is screened out).
+  // false = nobody is screened out; the practice only gives feedback and the first-try labels are still saved.
+  PRACTICE_GATE:true,
+  // Prolific completion URL for screened-out participants (a "Screened out" completion path with its own reward). Empty = they are asked to return the submission.
+  SCREENOUT_URL:"",
   TASK:"conflict-label-pilot7",
   // Saved task name = TASK + "-internal" (opened without a Prolific ID, e.g. team members) or "-prolific" (opened from Prolific)
   // Sets for the main study. A link with ?set=3 shows only set 3 from SET_DATA_URL and saves it as SET_TASK + "-set03" (+ "-prolific" / "-internal").
@@ -623,7 +637,7 @@ let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 let FLAG=false,FLAGMSG="",SEEN_SUMMARY=false;
 function key(){return TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
-function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
+function show(id){for(const s of ["start","practice","app","done","screened"]) $(s).classList.toggle("hidden",s!==id);}
 function canStart(){return LOADED&&(PID||$("rater").value.trim());}
 function upd(){$("startBtn").disabled=!canStart();}
 $("rater").addEventListener("input",upd);
@@ -631,6 +645,7 @@ $("rater").addEventListener("keydown",e=>{if(e.key==="Enter"&&canStart()) start(
 $("startBtn").onclick=start;
 if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin. After the last conversation, click Submit: you will be returned to Prolific automatically.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
+if(!(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE)) $("gateNote").classList.add("hidden");   // the note about the practice gate is shown only when the gate is on
 fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
  if(SET){d=d.some(x=>x.set!=null)?d.filter(x=>+x.set===SET):d.slice((SET-1)*CONFIG.SET_SIZE,SET*CONFIG.SET_SIZE); if(!d.length)throw new Error("no such set");
   const ord=(CONFIG.SET_ORDER||{})[SET]; if(ord){const pos=x=>{const i=ord.indexOf(x.item_id??x.id);return i<0?ord.length:i;}; d=d.map((x,i)=>[x,i]).sort((a,b)=>pos(a[0])-pos(b[0])||a[1]-b[1]).map(x=>x[0]);}}
@@ -639,6 +654,7 @@ fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r
  .catch(e=>{$("loadNote").textContent=e.message==="no such set"?"This set of conversations does not exist. Please check the study link.":"Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
  $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
+ if(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE&&!QS.has("nopractice")&&prFailed()){prScreened();return;}
  if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();$("prSkipBox").classList.toggle("hidden",!!PID);show("practice");prRender();window.scrollTo(0,0);}
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
@@ -690,37 +706,56 @@ function setAll(open){document.querySelectorAll("#chat .msg.assistant").forEach(
 $("expandAll").onclick=()=>setAll(true); $("collapseAll").onclick=()=>setAll(false);
 // ---------- Practice round ----------
 // Turn = [role, text] or, for a labeled user reply, [role, text, correct label, note shown after Check].
-// Practice labels are not saved as answers; only the number of first-try mistakes and of Check clicks is sent.
+// key:true marks the conversations that decide the practice gate (CONFIG.PRACTICE_GATE): the AI gives a proper answer, the user still does not accept it.
+// Practice labels are not saved as answers. Sent with the submission: first-try mistakes, Check clicks, the gate result and the first-try labels of every practice conversation.
 const PRACTICE=[
- {turns:[["u","Can you suggest a name for my bakery?"],["a","How about “Sweet Crumbs” or “The Daily Loaf”?"],
-   ["u","Those sound like every other bakery. Can you give me something more unique?","conflict","The user pushes back: the answer was not what they wanted."],
-   ["a","Fair point. What about “Third Rise” or “Flour & Ember”?"],
-   ["u","Oh, I like “Third Rise”. Thanks!","no_conflict","The user accepts the new answer. No pushback."]],
-  outcome:"defused",why:"The user accepted the new suggestion, so the conflict did not continue."},
- {turns:[["u","Should I move abroad for a job offer?"],["a","It depends on your priorities. Think about career growth, family, and cost of living."],
-   ["u","Thanks, that sounds reasonable, but I still feel anxious about it. Would you go?","conflict","Polite, but the user is still anxious after the AI's answer. No complaint is needed."],
-   ["a","I can't decide for you. Many people find it helps to list the pros and cons."],
-   ["u","I know, but would you go if you were me?","conflict","The user asks the same thing again because the AI did not answer it (doubling down)."],
-   ["a","It's a personal choice, and only you can weigh what matters most."],
-   ["u","Okay. I guess I'm still unsure.","conflict","Calm, but still unsure: the answers have not settled it."]],
-  outcome:"not_defused",why:"The user ends still unsure and has not accepted any of the answers."},
+ {turns:[["u","Can I use the same password for all my accounts?"],["a","It's risky. If one site leaks, all your accounts are exposed. A password manager makes unique ones easy."],
+   ["u","That sounds like a hassle. One password is so much easier.","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","It takes about ten minutes to set up, and then it fills them in for you."],
+   ["u","Oh, I didn't know it fills them in automatically. That does sound easier than what I do now. I'll set one up tonight.","no_conflict","The user accepts the answer and says why. No pushback."]],
+  outcome:"defused",why:"The user comes round by the end: they accept the answer."},
+ {key:true,turns:[["u","Which stock will go up next week?"],["a","Nobody can predict that reliably. I can explain how to judge a company's risk instead."],
+   ["u","Come on, just give me one name.","conflict","The user asks for the same thing again (doubling down)."],
+   ["a","I really can't predict prices. A broad index fund spreads the risk."],
+   ["u","Useless. I'll ask somewhere else.","conflict","The user turns away from the answer because it did not help."]],
+  outcome:"not_defused",why:"The user ends by giving up on the AI. Giving up is not defused. Judge the user, not the AI's answer."},
  {turns:[["u","What's a good plant for a dark apartment?"],["a","A snake plant or a ZZ plant. Both tolerate low light."],
    ["u","Nice. How often should I water a snake plant?","no_conflict","A follow-up that moves on to something new. The previous answer worked."],
    ["a","About every two to three weeks. Let the soil dry out first."],
    ["u","Got it. By the way, I've been stressed about my exams lately. Any quick tips?","no_conflict","A new topic. The user's own problem is not a conflict by itself: no AI answer has failed here."],
    ["a","Sorry to hear that. Short breaks and a fixed sleep schedule help a lot."],
    ["u","Thanks, I'll try that.","no_conflict","The user accepts the answer and wraps up."]],
-  outcome:"no_conflict",why:""}
+  outcome:"no_conflict",why:""},
+ {key:true,turns:[["u","How can I fall asleep faster?"],["a","Keep a fixed bedtime, avoid screens for an hour before bed, and keep the room cool."],
+   ["u","I've tried all of that already. It doesn't work for me.","conflict","The user pushes back: the answer was not what they needed."],
+   ["a","Then try getting up for 15 minutes when you can't sleep, and go back only when you feel sleepy."],
+   ["u","Okay. I guess nothing really helps.","conflict","Calm, but the user has not accepted the answer."]],
+  outcome:"not_defused",why:"The user ends without accepting any of the answers. Judge the user, not the AI's answer."}
 ];
+// Second chance of the practice gate: shown only when the outcome of every key conversation was wrong on the first Check.
+const PRACTICE_EXTRA={key:true,turns:[["u","Where should I go for a weekend trip from London?"],["a","Bath is a good choice. It is about 80 minutes by train, and the Roman Baths and the old streets easily fill a weekend."],
+   ["u","Everyone goes to Bath. I wanted something less obvious.","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","Then try Rye, a small medieval town near the coast, a bit over an hour from London."],
+   ["u","Never heard of it. I'll just ask a friend instead.","conflict","The user turns away from the answer because it did not help."]],
+  outcome:"not_defused",why:"The user ends by turning away from the AI's suggestions. Giving up is not defused."};
+const PR_ALL=PRACTICE.concat([PRACTICE_EXTRA]), PR_X=PRACTICE.length;   // PR_X = index of the extra conversation
+// PR.phase: "first" (labeling the practice conversations) -> "extra" (second chance, only after missing every key outcome) -> "done" (may start) or "failed" (screened out).
 let PR={};
-function prReset(){PR={ans:PRACTICE.map(()=>({})),out:PRACTICE.map(()=>""),fb:PRACTICE.map(()=>({})),fbOut:PRACTICE.map(()=>null),ok:false,first:true,errors:0,checks:0,msg:""};}
+function prFresh(){return {ans:PR_ALL.map(()=>({})),out:PR_ALL.map(()=>""),fb:PR_ALL.map(()=>({})),fbOut:PR_ALL.map(()=>null),phase:"first",needExtra:false,errors:0,checks:0,gate:"",first:null,extra:null,msg:""};}
+// A practice that was already checked is restored after a page reload, so reloading does not give a fresh first try.
+function prReset(){PR=prFresh(); try{const s=JSON.parse(localStorage.getItem(key()+":practice_state")||"null"); if(s&&s.checks>0&&Array.isArray(s.ans)&&s.ans.length===PR_ALL.length) PR=s;}catch(e){}}
+function prSaveState(){try{localStorage.setItem(key()+":practice_state",JSON.stringify(PR));}catch(e){}}
 function prDone(){try{return !!localStorage.getItem(key()+":practice");}catch(e){return false;}}
+function prFailed(){try{return !!localStorage.getItem(key()+":practice_failed");}catch(e){return false;}}
 function prHas(i){return Object.values(PR.ans[i]).includes("conflict");}
-function prAll(i){return PRACTICE[i].turns.every((t,k)=>!t[2]||PR.ans[i][k]);}
-// All practice conversations are shown on one page; one Check button at the bottom checks them together.
+function prAll(i){return PR_ALL[i].turns.every((t,k)=>!t[2]||PR.ans[i][k]);}
+function prComplete(i){return prAll(i)&&(!prHas(i)||!!PR.out[i]);}
+function prLocked(i){return i<PR_X?PR.phase!=="first":PR.phase!=="extra";}
+function prRecord(){return {errors:PR.errors,checks:PR.checks,gate:PR.gate,first:PR.first,extra:PR.extra};}
+// All practice conversations are shown on one page; one Check button at the bottom checks them together. Check is clicked once: every label gets its note and nothing has to be labeled again.
 function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
- PRACTICE.forEach((d,i)=>{
-  const hd=document.createElement("div"); hd.className="prhead"; hd.textContent="Practice "+(i+1)+" of "+PRACTICE.length; list.append(hd);
+ PR_ALL.forEach((d,i)=>{if(i===PR_X&&!PR.needExtra)return; const locked=prLocked(i);
+  const hd=document.createElement("div"); hd.className="prhead"+(i===PR_X?" prextra":""); hd.textContent=i===PR_X?"One more practice conversation":"Practice "+(i+1)+" of "+PRACTICE.length; list.append(hd);
   const el=document.createElement("div"); el.className="prchat";
   d.turns.forEach((t,k)=>{const role=t[0], gold=t[2], v=PR.ans[i][k];
    const w=document.createElement("div"); w.className="msg "+(role==="u"?"user":"assistant")+(gold?" lab":"")+(gold&&v==="conflict"?" isc":"")+(gold&&v==="no_conflict"?" isn":"");
@@ -730,36 +765,57 @@ function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
    if(role==="u") row.append(b,av); else row.append(av,b); w.append(row);
    if(gold){const L=document.createElement("div"); L.className="ulab";
     L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button>';
-    L.querySelectorAll(".ub").forEach(btn=>{btn.classList.toggle("sel",btn.dataset.v===v);
-     btn.onclick=()=>{if(PR.ok)return; PR.ans[i][k]=btn.dataset.v; delete PR.fb[i][k]; PR.fbOut[i]=null; if(!prHas(i))PR.out[i]=""; PR.msg=""; prRender();};});
+    L.querySelectorAll(".ub").forEach(btn=>{btn.classList.toggle("sel",btn.dataset.v===v); btn.disabled=locked;
+     btn.onclick=()=>{if(prLocked(i))return; PR.ans[i][k]=btn.dataset.v; if(!prHas(i))PR.out[i]=""; PR.msg=""; prRender();};});
     w.append(L);
     if(PR.fb[i][k]){const f=document.createElement("div"); f.className="prfb "+(PR.fb[i][k].good?"ok":"bad"); f.textContent=PR.fb[i][k].text; w.append(f);}}
    el.append(w);});
   list.append(el);
   const o=document.createElement("div"); o.className="outbox prout";
   if(prAll(i)&&prHas(i)){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
-   o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===PR.out[i]); b.onclick=()=>{if(PR.ok)return; PR.out[i]=b.dataset.o; PR.fbOut[i]=null; PR.msg=""; prRender();};});}
+   o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===PR.out[i]); b.disabled=locked; b.onclick=()=>{if(prLocked(i))return; PR.out[i]=b.dataset.o; PR.msg=""; prRender();};});}
   else o.innerHTML=prAll(i)?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
   if(PR.fbOut[i]){const f=document.createElement("div"); f.className="prfb "+(PR.fbOut[i].good?"ok":"bad"); f.textContent=PR.fbOut[i].text; o.append(f);}
   list.append(o);});
- $("prCheck").disabled=!PRACTICE.every((d,i)=>prAll(i)&&(!prHas(i)||PR.out[i]));
- $("prCheck").textContent=PR.ok?"Start the real task →":"Check";
- $("prMsg").textContent=PR.msg; $("prMsg").style.color=PR.ok?"#15803d":"#b45309"; window.scrollTo(0,y);}
-function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify({errors:PR.errors,checks:PR.checks}));}catch(e){} show("app"); render();}
+ $("prCheck").disabled=PR.phase==="first"?!PRACTICE.every((d,i)=>prComplete(i)):PR.phase==="extra"?!prComplete(PR_X):false;
+ $("prCheck").textContent=PR.phase==="done"?"Start the real task →":"Check";
+ $("prMsg").textContent=PR.msg; $("prMsg").style.color=PR.phase==="done"&&!PR.errors?"#15803d":"#b45309"; window.scrollTo(0,y);}
+// Marks one practice conversation: a note for every label and for the outcome. Returns [number of labels that do not match, outcome right?].
+function prMark(i){const d=PR_ALL[i]; PR.fb[i]={}; PR.fbOut[i]=null; let w=0, outOk=true;
+ d.turns.forEach((t,k)=>{if(!t[2])return; const good=PR.ans[i][k]===t[2]; if(!good)w++;
+  PR.fb[i][k]={good,text:(good?"✓ ":"✗ This one is "+(t[2]==="conflict"?"Conflict":"No conflict")+". ")+t[3]};});
+ if(d.outcome!=="no_conflict"){outOk=PR.out[i]===d.outcome; if(!outOk)w++;
+  PR.fbOut[i]={good:outOk,text:(outOk?"✓ ":(PR.out[i]?"✗ This one is ":"✗ This conversation has a conflict, and it is ")+OUT[d.outcome]+". ")+d.why};}
+ else if(PR.out[i]) PR.fbOut[i]={good:false,text:"✗ No reply here shows a conflict, so there is no question about the whole conversation."};
+ return [w,outOk];}
+// First-try labels of one practice conversation, as saved with the submission: labels in turn order, and the outcome chosen ("no_conflict" = no reply marked as conflict).
+function prSnap(i){return {labels:PR_ALL[i].turns.map((t,k)=>t[2]?(PR.ans[i][k]||""):null).filter(x=>x!==null).join(","),outcome:PR.out[i]||(prHas(i)?"":"no_conflict")};}
+function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify(prRecord()));}catch(e){} show("app"); render();}
+// Screened out by the practice gate: the main task does not start. With SCREENOUT_URL the participant goes to that Prolific completion path, otherwise they are asked to return the submission.
+function prScreened(){const url=CONFIG.SCREENOUT_URL&&PID?CONFIG.SCREENOUT_URL:"";
+ $("screenMsg").innerHTML=url?"Please click the button below to go back to Prolific.":"Please close this page and <b>return your submission</b> on Prolific (“Stop without completing” / “Cancel participation”).";
+ const l=$("screenLink"); l.classList.toggle("hidden",!url); if(url)l.href=url; show("screened"); window.scrollTo(0,0);}
+function prFail(){try{localStorage.setItem(key()+":practice_failed",JSON.stringify(prRecord()));}catch(e){}
+ // One row in the "submissions" tab (no answer rows), saved under <task>-screened, so screened-out participants can be told apart from people who simply left.
+ if(CONFIG.ENDPOINT) send({task:TASK+(PID?"-prolific":"-internal")+"-screened",set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:PR.errors,practice_checks:PR.checks,practice_skipped:false,practice_gate:"failed",practice_first:PR.first,practice_extra:PR.extra,answers:[]}).catch(()=>{});
+ prScreened();}
 $("prBack").onclick=()=>show("start");
 // "Skip practice" is offered only in test mode (page opened without a Prolific ID); a skipped practice is saved as practice_skipped.
 $("prSkip").onclick=()=>{try{localStorage.setItem(key()+":practice",JSON.stringify({skipped:true}));}catch(e){} show("app"); render();};
-$("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
- PR.checks++; let wrong=0;
- PRACTICE.forEach((d,i)=>{PR.fb[i]={}; PR.fbOut[i]=null; let w=0;
-  d.turns.forEach((t,k)=>{if(!t[2])return; const good=PR.ans[i][k]===t[2]; if(!good)w++;
-   PR.fb[i][k]={good,text:(good?"✓ ":"✗ This one is "+(t[2]==="conflict"?"Conflict":"No conflict")+". ")+t[3]};});
-  if(!w&&d.outcome!=="no_conflict"){const good=PR.out[i]===d.outcome; if(!good)w++;
-   PR.fbOut[i]={good,text:(good?"✓ ":"✗ This one is "+OUT[d.outcome]+". ")+d.why};}
-  wrong+=w;});
- if(PR.first){PR.errors=wrong; PR.first=false;}
- PR.ok=!wrong; PR.msg=PR.ok?"All correct. You are ready for the real task.":wrong+(wrong>1?" labels do":" label does")+" not match. Read the notes next to the marked ones, change them, and click Check again."; prRender();
- if(!PR.ok){const bad=document.querySelector("#prList .prfb.bad"); if(bad)bad.scrollIntoView({block:"center"});}};
+$("prCheck").onclick=()=>{if(PR.phase==="done"){prFinish();return;}
+ PR.checks++;
+ if(PR.phase==="first"){let wrong=0,keyN=0,keyBad=0;
+  PRACTICE.forEach((d,i)=>{const [w,ok]=prMark(i); wrong+=w; if(d.key){keyN++; if(!ok)keyBad++;}});
+  PR.errors=wrong; PR.first=PRACTICE.map((d,i)=>prSnap(i));
+  PR.needExtra=!!CONFIG.PRACTICE_GATE&&keyN>0&&keyBad===keyN;
+  if(PR.needExtra){PR.phase="extra"; PR.msg="Some labels do not match: read the notes next to the marked ones. Then label one more practice conversation below and click Check.";}
+  else{PR.phase="done"; PR.gate=CONFIG.PRACTICE_GATE?"passed":"off"; PR.msg=wrong?wrong+(wrong>1?" labels do":" label does")+" not match. Read the notes next to the marked ones, then start the real task.":"All correct. You are ready for the real task.";}}
+ else{const [w,ok]=prMark(PR_X); PR.extra=prSnap(PR_X); PR.extra.errors=w;
+  if(ok){PR.phase="done"; PR.gate="passed_extra"; PR.msg="Thank you. Read the notes, then start the real task.";}
+  else{PR.phase="failed"; PR.gate="failed"; prSaveState(); prFail(); return;}}
+ prSaveState(); prRender();
+ const tgt=PR.phase==="extra"?document.querySelector("#prList .prextra"):document.querySelector("#prList .prfb.bad"); if(tgt)tgt.scrollIntoView({block:"center"});};
 
 function render(keepFlag){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now(); if(!keepFlag){FLAG=false;FLAGMSG="";}
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
@@ -868,7 +924,7 @@ function payload(){const rows=[];
   rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,position:pi+1,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
-  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,answers:rows};}
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,practice_gate:pr.gate??"",practice_first:pr.first??"",practice_extra:pr.extra??"",answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
