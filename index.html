@@ -16,7 +16,7 @@
   .hidden{display:none !important}
 
   /* ---------- Start screen ---------- */
-  #start{max-width:720px;margin:40px auto;padding:0 20px}
+  #start{max-width:1320px;margin:40px auto;padding:0 20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
   h1{font-size:22px;margin:0 0 6px}
   .sub{color:var(--muted);margin:0 0 20px}
@@ -200,12 +200,13 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .mb.hl{background:#fff7d6;box-shadow:0 0 0 2px #f59e0b}
 .ml{margin-top:4px;text-align:center;font-weight:700;border-radius:6px;padding:4px;font-size:13px}
 .mw{text-align:center;color:#6b7280;font-size:12px}
-/* examples on the start page: the practice form (same classes as the practice round), two per row */
-.exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:0 0 18px;align-items:start}
+/* examples on the start page: the practice form (same classes as the practice round), four in one row on a wide screen */
+.exgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;margin:0 0 18px;align-items:start}
 .exgrid .prhead{margin-top:12px}
 .exgrid .ub,.exgrid .ob{cursor:default}
 .exgrid .prchat{padding:12px 10px 4px}.exgrid .ulab{flex-wrap:nowrap;gap:5px;margin-right:34px}.exgrid .ulab .lq{margin-right:0;white-space:nowrap}.exgrid .ub{padding:3px 8px;font-size:12.5px;white-space:nowrap}
 .exgrid .prfb{margin-right:34px}.exgrid .prout .prfb{margin-right:0}.exgrid .outbox .oq{font-size:14px}.exgrid .ob{padding:6px 14px;font-size:14px}
+@media(max-width:1180px){.exgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.exgrid{grid-template-columns:1fr}}
 .mc.O .ml{background:#eaf0ff;color:#2f5bea;border:1px solid #2f5bea}
 .mc.C .ml{background:#fef2f2;color:#b91c1c;border:1px solid #b91c1c}
