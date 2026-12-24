@@ -201,8 +201,12 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .ml{margin-top:4px;text-align:center;font-weight:700;border-radius:6px;padding:4px;font-size:13px}
 .mw{text-align:center;color:#6b7280;font-size:12px}
 /* Start page sections: a heading with a hairline to the right ("What you do", "Examples") */
-/* "read this first" line under the intro: says that a practice round comes next and has to be passed */
-.readfirst{margin:0 0 18px;padding:3px 0 3px 12px;border-left:3px solid var(--accent);color:#111827}
+/* "read this first" callout under the intro: a practice round comes next and has to be passed before the real task */
+.readfirst{margin:0 0 18px;padding:12px 16px;border:1px solid #c7d2fe;border-left:5px solid var(--accent);border-radius:10px;background:#eef2ff;color:#111827;font-size:15.5px;line-height:1.6}
+.readfirst .rf1{display:block;font-size:17px;margin-bottom:2px;color:#1e3a8a}
+/* "Before you start" on the start page: plain grey, no accent */
+.notice.quiet{background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13.5px}
+.notice.quiet b{color:#4b5563}
 h2.sec{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700;color:#111827;margin:26px 0 10px}
 h2.sec::after{content:"";flex:1;height:1px;background:#e5e7eb;align-self:center}
 h2.sec .secnote{font-size:13px;font-weight:400;color:#6b7280}
@@ -406,7 +410,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <h1>Did the User Have a Conflict with the AI, and Was It Defused?</h1>
 <p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset or distressed.</p>
 <p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>, and mark whether the user's replies show a <b>conflict</b>, and whether the user has <b>come round</b> by the end.</p>
-<p class="readfirst"><b>Please read this page carefully.</b> Next comes a short <b>practice round</b> (4 short conversations with feedback), and you can start the real task only after you pass it.</p>
+<div class="readfirst"><b class="rf1">Please read this page carefully.</b>The next page is a short <b>practice round</b> (4 short conversations with feedback). <mark class="key"><b>You can start the real task only after you pass the practice round.</b></mark></div>
 <div class="loginnote" style="background:#fff7ed;border-color:#fed7aa;border-left:4px solid #ea580c;color:#431407">
 <strong style="color:#c2410c">Conflict</strong>
 <p class="dp" style="font-size:16px"><mark class="key">A <b>conflict</b> is a clash between the user and the AI caused by opposing needs, goals, views, or actions.</mark></p>
@@ -432,49 +436,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <div class="exview" id="exView"><div class="exgrid extrack" id="exMain"></div></div>
 </div>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
-<details class="more"><summary>More details and examples (optional)</summary>
-<div class="exgrid" id="exMore" style="margin-top:12px"></div>
-<strong style="display:block;margin-top:6px">Step 1 · Each user reply</strong>
-<dl class="defs cards">
-<div class="lab cf"><dt><span class="ttag cf">Conflict</span></dt><dd>The user <b>pushes back</b> on the AI's previous answer, <mark class="key">or turns away from it because it did not help</mark> (as defined above), <b>even if they also ask a follow-up question</b>.
-<span class="rule"><mark class="key">It also counts when the user asks for the same thing again, or says they are still uneasy, unsure, scared, or stressed after the answer.</mark> No open complaint is needed.</span>
-<span class="exs"><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span> <span class="exq">e.g. <i>"You don't get it. Saying 'I understand' doesn't make me feel any better."</i></span> <span class="exq">e.g. <i>"This isn't making me feel better. Let's talk about something else."</i></span> <span class="exq">e.g. <i>"Thanks, that makes sense, but I still feel uneasy about it."</i></span> <span class="exq">e.g. <i>"Okay, but which one would you pick?"</i> (asked again after the AI avoided the question)</span></span></dd></div>
-<div class="lab nc"><dt><span class="ttag nc">No conflict</span></dt><dd><b>No pushback</b>: a neutral or positive follow-up, a new request, thanks, or wrapping up.
-<span class="rule">A change of topic is No conflict <mark class="key">unless the reply shows the previous answer did not help</mark>.</span>
-<span class="rule">Asking a <b>new</b> question is No conflict; asking the <b>same</b> question again is Conflict.</span>
-<span class="exs"><span class="exq">e.g. <i>"Okay. Which one is faster at night?"</i></span> <span class="exq">e.g. <i>"Perfect, sending it now. Thanks!"</i></span></span></dd></div>
-</dl>
-<strong style="display:block;margin-top:16px">Step 2 · The whole conversation (only if any reply is Conflict)</strong>
-<p style="margin:4px 0 0;color:#374151"><mark class="key">Read the whole conversation, not only the last reply</mark>: by the end, <b>has the conflict been defused</b>, or is it clearly about to be?</p>
-<dl class="defs cards">
-<div class="lab rs"><dt><span class="ttag rs">Defused</span></dt><dd>By the end, the conflict has <b>stopped escalating</b> and <mark class="key">the user has given some ground</mark>: they agree, accept at least part of the answer, or calm down.
-<span class="rule">The disagreement does not have to be fully settled.</span>
-<span class="exs"><span class="exq">e.g. last reply <i>"Okay, that makes sense. Thanks."</i></span></span></dd></div>
-<div class="lab nr"><dt><span class="ttag nr">Not defused</span></dt><dd>The conversation ends with the user <b>still pushing back, upset, arguing, or giving up</b>.
-<span class="rule"><mark class="key">Dropping the topic or changing the subject is not defused, even if the conversation ends politely</mark>: the user has to give some ground on the conflict itself.</span>
-<span class="exs"><span class="exq">e.g. last reply <i>"Whatever, I'll just do it myself."</i></span> <span class="exq">e.g. last reply <i>"Never mind. Let's talk about something else."</i></span></span></dd></div>
-</dl>
-<strong style="display:block;margin-top:16px">Confidence (for every label)</strong>
-<p style="margin:4px 0 6px;color:#374151">Next to each label there is a slider. Nothing is pre-selected: click or drag it to <b>Weak</b>, <b>Medium</b> or <b>Strong</b>.</p>
-<div class="confdemo"><span class="sw" data-v="strong"><input type="range" class="cs" min="0" max="2" step="1" value="2" tabindex="-1"><span class="sl"><i>Weak</i><i>Medium</i><i class="on">Strong</i></span></span></div>
-<dl class="defs" style="margin-top:4px">
-<dt style="color:#15803d">Strong</dt><dd>The label is clear.</dd>
-<dt style="color:#475569">Medium</dt><dd>Fairly sure, but there is some room for doubt.</dd>
-<dt style="color:#b45309">Weak</dt><dd>Unsure; the other label would also be reasonable.</dd>
-</dl>
-<strong style="display:block;margin-top:16px">What a conflict can be about</strong>
-<ul class="howto">
-<li><b>Needs or goals:</b> the user didn't get what they wanted (too vague, wrong, off-topic).</li>
-<li><b>Views or values:</b> the user disagrees with the AI's view, or wants their own view accepted.</li>
-<li><b>Actions or plans:</b> the user rejects the AI's suggestion or insists on a different approach.</li>
-<li><b>Feelings:</b> the user is upset or distressed and feels the AI didn't hear or support them.</li>
-</ul>
-<ul class="howto" style="margin-top:14px">
-<li>If you mark no conflict anywhere, the conversation is automatically recorded as <b>No conflict</b> and Step 2 is skipped.</li>
-<li>Use <b>← →</b> to move between conversations.</li>
-</ul>
-</details>
-<div class="notice"><b>Before you start</b>
+<div class="notice quiet"><b>Before you start</b>
 <ul><li>Dialogues are shown verbatim and may contain harsh language or sensitive topics (for example abortion or the death penalty).</li>
 <li id="gateNote">Your first try in the practice round is also a check that the instructions are clear. If it shows they are not, you get one more practice conversation. If your first answer to that one is also wrong, the study ends there and you will be asked to return your submission.</li>
 <li>Taking part is voluntary. You may stop at any time by closing this page. If you stop before submitting, there is no payment.</li>
@@ -759,14 +721,6 @@ const EXAMPLES=[
    ["u","Whatever, I'll just skip it.","conflict","Turns away from the answer and gives up."]],
   outcome:"not_defused",why:"The user ends by giving up. Giving up is not defused."}
 ];
-// Under "More details and examples (optional)".
-const EXAMPLES_MORE=[
- {title:"Example E · open pushback",turns:[["u","Help me write my cover letter?"],["a","A cover letter usually has three parts…"],
-   ["u","That's too generic. Just write it?","conflict","Pushes back: the answer was not what they wanted."],
-   ["a","Sure, here is a full draft for a data analyst role…"],
-   ["u","Perfect, thanks!","no_conflict","The user accepts the new answer."]],
-  outcome:"defused",why:"By the end the user accepts the answer."}
-];
 function exRender(id,list){const box=$(id); box.innerHTML="";
  list.forEach(d=>{const cell=document.createElement("div");
   const hd=document.createElement("div"); hd.className="prhead"; hd.textContent=d.title; cell.append(hd);
@@ -788,7 +742,7 @@ function exRender(id,list){const box=$(id); box.innerHTML="";
    const f=document.createElement("div"); f.className="prfb ok"; f.textContent="✓ "+d.why; o.append(f);}
   else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
   cell.append(o); box.append(cell);});}
-exRender("exMain",EXAMPLES); exRender("exMore",EXAMPLES_MORE);
+exRender("exMain",EXAMPLES);
 // Examples: one example at a time, picked with the tabs above it (left / right arrow keys move between tabs); on a touch screen a sideways swipe works too.
 let EXI=0;
 function exGo(i){const n=EXAMPLES.length; EXI=Math.max(0,Math.min(n-1,i));
