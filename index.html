@@ -200,19 +200,28 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .mb.hl{background:#fff7d6;box-shadow:0 0 0 2px #f59e0b}
 .ml{margin-top:4px;text-align:center;font-weight:700;border-radius:6px;padding:4px;font-size:13px}
 .mw{text-align:center;color:#6b7280;font-size:12px}
-/* examples on the start page: the practice form (same classes as the practice round).
-   The four main examples are a slider: one example at a time over the full width, Prev / Next below it.
-   All slides sit side by side in .extrack, so the slider is as tall as the tallest example and nothing below it jumps. */
+/* Start page sections: a heading with a hairline to the right ("What you do", "Examples") */
+h2.sec{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700;color:#111827;margin:26px 0 10px}
+h2.sec::after{content:"";flex:1;height:1px;background:#e5e7eb;align-self:center}
+h2.sec .secnote{font-size:13px;font-weight:400;color:#6b7280}
+#start ol.steps li{margin:7px 0}
+/* Examples on the start page: the practice form (same classes as the practice round), inside one light panel with tabs.
+   One example is shown at a time over the full width; a tab (or a sideways swipe on a touch screen) changes it.
+   All slides sit side by side in .extrack, so the panel is as tall as the tallest example and nothing below it jumps. */
 .exgrid{margin:0 0 18px}
 .exgrid .prhead{margin-top:12px}
 .exgrid .ub,.exgrid .ob{cursor:default}
+.expanel{background:#f5f7fb;border:1px solid #e1e6ee;border-radius:12px;padding:4px 16px 16px;margin:0 0 18px}
+.extabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid #dde3ec;margin:0 0 6px}
+.extab{appearance:none;border:0;border-bottom:3px solid transparent;background:none;margin:0 0 -1px;padding:11px 14px 8px;font:inherit;font-size:14.5px;font-weight:600;color:#6b7280;cursor:pointer}
+.extab:hover{color:#111827}
+.extab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.extab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:6px}
 .exview{overflow:hidden}
 .extrack{display:flex;align-items:flex-start;margin:0;transition:transform .28s ease}
 .extrack>div{flex:0 0 100%;min-width:0}
-.exnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 18px}
-.exnav .btn{padding:6px 14px;font-size:14px;font-weight:600}
-.exnav #exNext:not(:disabled){border-color:var(--accent);color:var(--accent)}
-.exnav .excount{font-size:13.5px;color:#4b5563;font-weight:600}
+.expanel .prhead{display:none}
+.expanel .prchat{background:#fff}
 @media(prefers-reduced-motion:reduce){.extrack{transition:none}}
 .mc.O .ml{background:#eaf0ff;color:#2f5bea;border:1px solid #2f5bea}
 .mc.C .ml{background:#fef2f2;color:#b91c1c;border:1px solid #b91c1c}
@@ -408,15 +417,17 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <p class="dp">It does <b>not</b> have to be an open fight: <mark class="key">a calm or polite complaint counts too, and so does dropping the topic</mark>.</p>
 <div class="notc"><b>Not a conflict:</b> the user's own problem (stress, a fight with a friend, a hard choice) is not a conflict <i>with the AI</i> by itself. <mark class="key">It becomes one when the user brings it to the AI, the AI's answer does not help, and the user's reply shows it.</mark> A neutral follow-up or a new request is not a conflict either.</div>
 </div>
-<strong>What you do</strong>
+<h2 class="sec">What you do</h2>
 <ol class="steps">
 <li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <mark class="key">Judge the user's reply, not the AI's answer.</mark> <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
 <li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark> <b>Judge the user, not the AI's answer:</b> if the user gives no ground by the end, it is not defused.</li>
 <li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
-<strong>Examples</strong> <span style="font-size:13px;color:#6b7280">(the right label for each reply, and why)</span>
+<h2 class="sec">Examples <span class="secnote">(the right label for each reply, and why)</span></h2>
+<div class="expanel">
+<div class="extabs" id="exTabs" role="tablist" aria-label="Examples"></div>
 <div class="exview" id="exView"><div class="exgrid extrack" id="exMain"></div></div>
-<div class="exnav"><button type="button" class="btn" id="exPrev">&lsaquo; Prev</button><span class="excount" id="exCount" aria-live="polite"></span><button type="button" class="btn" id="exNext">Next example &rsaquo;</button></div>
+</div>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
 <details class="more"><summary>More details and examples (optional)</summary>
 <div class="exgrid" id="exMore" style="margin-top:12px"></div>
@@ -775,13 +786,15 @@ function exRender(id,list){const box=$(id); box.innerHTML="";
   else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
   cell.append(o); box.append(cell);});}
 exRender("exMain",EXAMPLES); exRender("exMore",EXAMPLES_MORE);
-// Examples slider: one example at a time. Prev / Next move it; on a touch screen a sideways swipe does too.
+// Examples: one example at a time, picked with the tabs above it (left / right arrow keys move between tabs); on a touch screen a sideways swipe works too.
 let EXI=0;
 function exGo(i){const n=EXAMPLES.length; EXI=Math.max(0,Math.min(n-1,i));
  $("exMain").style.transform="translateX("+(-EXI*100)+"%)";
  [...$("exMain").children].forEach((c,k)=>c.setAttribute("aria-hidden",k===EXI?"false":"true"));
- $("exCount").textContent="Example "+(EXI+1)+" of "+n; $("exPrev").disabled=EXI===0; $("exNext").disabled=EXI===n-1;}
-$("exPrev").onclick=()=>exGo(EXI-1); $("exNext").onclick=()=>exGo(EXI+1);
+ [...$("exTabs").children].forEach((t,k)=>{t.classList.toggle("on",k===EXI); t.setAttribute("aria-selected",k===EXI?"true":"false"); t.tabIndex=k===EXI?0:-1;});}
+EXAMPLES.forEach((d,k)=>{const t=document.createElement("button"); t.type="button"; t.className="extab"; t.setAttribute("role","tab");
+ t.textContent=d.title; t.onclick=()=>exGo(k); $("exTabs").append(t);});
+$("exTabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return; e.preventDefault(); exGo(EXI+(e.key==="ArrowRight"?1:-1)); $("exTabs").children[EXI].focus();});
 (function(){let x0=null,y0=0; const v=$("exView");
  v.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  v.addEventListener("touchend",e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
