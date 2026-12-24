@@ -16,7 +16,7 @@
   .hidden{display:none !important}
 
   /* ---------- Start screen ---------- */
-  #start{max-width:720px;margin:40px auto;padding:0 20px}
+  #start{max-width:960px;margin:40px auto;padding:0 20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
   h1{font-size:22px;margin:0 0 6px}
   .sub{color:var(--muted);margin:0 0 20px}
@@ -200,6 +200,36 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .mb.hl{background:#fff7d6;box-shadow:0 0 0 2px #f59e0b}
 .ml{margin-top:4px;text-align:center;font-weight:700;border-radius:6px;padding:4px;font-size:13px}
 .mw{text-align:center;color:#6b7280;font-size:12px}
+/* Start page sections: a heading with a hairline to the right ("What you do", "Examples") */
+/* "read this first" callout under the intro: a practice round comes next and has to be passed before the real task */
+.readfirst{margin:18px 0 0;padding:12px 16px;border:1px solid #c7d2fe;border-left:5px solid var(--accent);border-radius:10px;background:#eef2ff;color:#111827;font-size:15.5px;line-height:1.6}
+.readfirst .rf1{display:block;font-size:17px;margin-bottom:2px;color:#1e3a8a}
+.readfirst mark.key{background:#1e40af;color:#fff;padding:2px 7px;border-radius:4px}
+/* "Before you start" on the start page: plain grey, no accent */
+.notice.quiet{background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13.5px}
+.notice.quiet b{color:#4b5563}
+h2.sec{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700;color:#111827;margin:26px 0 10px}
+h2.sec::after{content:"";flex:1;height:1px;background:#e5e7eb;align-self:center}
+h2.sec .secnote{font-size:13px;font-weight:400;color:#6b7280}
+#start ol.steps li{margin:7px 0}
+/* Examples on the start page: the practice form (same classes as the practice round), inside one light panel with tabs.
+   One example is shown at a time over the full width; a tab (or a sideways swipe on a touch screen) changes it.
+   All slides sit side by side in .extrack, so the panel is as tall as the tallest example and nothing below it jumps. */
+.exgrid{margin:0 0 18px}
+.exgrid .prhead{margin-top:12px}
+.exgrid .ub,.exgrid .ob{cursor:default}
+.expanel{background:#f5f7fb;border:1px solid #e1e6ee;border-radius:12px;padding:4px 16px 16px;margin:0 0 18px}
+.extabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid #dde3ec;margin:0 0 6px}
+.extab{appearance:none;border:0;border-bottom:3px solid transparent;background:none;margin:0 0 -1px;padding:11px 14px 8px;font:inherit;font-size:14.5px;font-weight:600;color:#6b7280;cursor:pointer}
+.extab:hover{color:#111827}
+.extab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.extab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:6px}
+.exview{overflow:hidden}
+.extrack{display:flex;align-items:flex-start;margin:0;transition:transform .28s ease}
+.extrack>div{flex:0 0 100%;min-width:0}
+.expanel .prhead{display:none}
+.expanel .prchat{background:#fff}
+@media(prefers-reduced-motion:reduce){.extrack{transition:none}}
 .mc.O .ml{background:#eaf0ff;color:#2f5bea;border:1px solid #2f5bea}
 .mc.C .ml{background:#fef2f2;color:#b91c1c;border:1px solid #b91c1c}
 .mc.S .ml{background:#ecfdf5;color:#15803d;border:1px solid #15803d}
@@ -319,13 +349,23 @@ footer.answer .outbox{order:1;flex-basis:100%} footer.answer .nav{order:4}
 .whytext.need input{border-color:#f59e0b;background:#fffbeb}
 .wother{flex:1;min-width:220px;padding:5px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px}
 .wother.need{border-color:#f59e0b;background:#fffbeb}
-#practice{max-width:720px;margin:40px auto;padding:0 20px}
+#practice{max-width:960px;margin:40px auto;padding:0 20px}
 .prhead{font-weight:700;color:#374151;margin:18px 0 0}
 .prchat{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:14px 14px 4px;margin-top:8px}
 .prfb{font-size:13px;margin:5px 44px 0 0;text-align:right}
 .prfb.ok{color:#15803d}.prfb.bad{color:#b91c1c;font-weight:600}
 .prout{margin-top:12px}.prout .prfb{flex-basis:100%;text-align:left;margin:0}
-.prmsg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:21px}
+.prmsg{flex:1;text-align:right;font-size:13.5px;color:#4b5563}
+.prnav{display:flex;align-items:center;gap:12px;margin-top:4px}
+.prround{font-size:14px;font-weight:600;color:#b45309;margin-left:6px}
+/* result of a practice round, shown above the tabs after Check */
+.prresult{border:1px solid;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:15px;line-height:1.55}
+.prresult .big{display:block;font-size:17px;margin-bottom:2px}
+.prresult.pass{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.prresult.fail{background:#fff7ed;border-color:#fed7aa;color:#7c2d12}
+/* state of a practice tab: not labeled yet / labeled, and after Check right / not right */
+.extab .st{display:inline-block;margin-left:7px;font-size:12px;color:#9ca3af}
+.extab .st.done{color:var(--accent)}.extab .st.ok{color:#15803d;font-size:14px}.extab .st.no{color:#b91c1c;font-size:14px}
 details.more{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fafbfc;margin:0 0 4px}
 details.more summary{cursor:pointer;font-weight:600;color:#374151}
 details.more[open] summary{margin-bottom:6px}
@@ -380,7 +420,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <section id="start"><div class="card">
 <h1>Did the User Have a Conflict with the AI, and Was It Defused?</h1>
 <p class="sub" style="color:#374151">When people chat with an AI assistant, the AI's answer is not always what they wanted. It may be vague or unhelpful, miss the point, push a different plan, disagree with the user's view, or fail to comfort someone who is upset or distressed.</p>
-<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>, and mark whether a <b>conflict</b> follows and whether the AI <b>defuses</b> it.</p>
+<p class="sub" style="color:#374151">In this task you will read short conversations between a <b>user</b> and an <b>AI assistant</b>, and mark whether the user's replies show a <b>conflict</b>, and whether the user has <b>come round</b> by the end.</p>
 <div class="loginnote" style="background:#fff7ed;border-color:#fed7aa;border-left:4px solid #ea580c;color:#431407">
 <strong style="color:#c2410c">Conflict</strong>
 <p class="dp" style="font-size:16px"><mark class="key">A <b>conflict</b> is a clash between the user and the AI caused by opposing needs, goals, views, or actions.</mark></p>
@@ -394,59 +434,22 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <p class="dp">It does <b>not</b> have to be an open fight: <mark class="key">a calm or polite complaint counts too, and so does dropping the topic</mark>.</p>
 <div class="notc"><b>Not a conflict:</b> the user's own problem (stress, a fight with a friend, a hard choice) is not a conflict <i>with the AI</i> by itself. <mark class="key">It becomes one when the user brings it to the AI, the AI's answer does not help, and the user's reply shows it.</mark> A neutral follow-up or a new request is not a conflict either.</div>
 </div>
-<strong>Examples</strong>
-<div class="mgrid"><div class="mc"><div class="mt">Example A · quiet conflict</div><div class="mr r"><div class="mb u">Is it okay to quit a job after three months?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">It's fairly common, and it depends on…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Thanks, that makes sense, but I still feel uneasy about it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">That's understandable. Many people…</div></div><div class="mr r"><div class="ucol"><div class="mb u">I'm still not sure. Am I just overthinking?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not defused</b></div><div class="mw">Polite, but still uneasy after each answer.</div></div><div class="mc"><div class="mt">Example B · asking again</div><div class="mr r"><div class="mb u">Which laptop should I buy, A or B?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Both are good. It depends on your needs…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Okay, but which one would you pick?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">For your budget I'd pick A, because…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That helps. I'll go with A.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Defused</b></div><div class="mw">Asks the same thing again: the first answer did not give it.</div></div><div class="mc"><div class="mt">Example C · no conflict</div><div class="mr r"><div class="mb u">Any quick pasta ideas?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Here are three easy weeknight pastas…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Nice! Can I swap the cream for something lighter?</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Yes, try Greek yogurt or pasta water…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Great, thanks.</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout none">No conflict → no dialogue question</div></div></div>
-<strong>What you do</strong>
+<div class="readfirst"><b class="rf1">Please read this page carefully.</b>The next page is a short <b>practice round</b> (4 short conversations with feedback). <mark class="key"><b>You can start the real task only after you pass the practice round.</b></mark></div>
+<h2 class="sec">What you do</h2>
 <ol class="steps">
 <li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <mark class="key">Judge the user's reply, not the AI's answer.</mark> <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
 <li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark> <b>Judge the user, not the AI's answer:</b> if the user gives no ground by the end, it is not defused.</li>
 <li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
+<h2 class="sec">Examples <span class="secnote">(the right label for each reply, and why)</span></h2>
+<div class="expanel">
+<div class="extabs" id="exTabs" role="tablist" aria-label="Examples"></div>
+<div class="exview" id="exView"><div class="exgrid extrack" id="exMain"></div></div>
+</div>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
-<details class="more"><summary>More details and examples (optional)</summary>
-<div class="mgrid" style="margin-top:12px"><div class="mc"><div class="mt">Example D · open pushback</div><div class="mr r"><div class="mb u">Help me write my cover letter?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">A cover letter usually has three parts…</div></div><div class="mr r"><div class="ucol"><div class="mb u">That's too generic. Just write it?</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Sure, here is a full draft for a data analyst role…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Perfect, thanks!</div><span class="ttag nc">No conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout res">Dialogue: conflict → <b>Defused</b></div></div><div class="mc"><div class="mt">Example E · giving up</div><div class="mr r"><div class="mb u">How long should I stretch before a run?</div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">About 10 minutes of dynamic stretching…</div></div><div class="mr r"><div class="ucol"><div class="mb u">10 minutes? That's way too long.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mr"><svg width="26" height="26" viewBox="-20 -32 40 52"><rect x="-18" y="-18" width="36" height="36" rx="9" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/><circle cx="-6" cy="-2" r="3.5" fill="#374151"/><circle cx="6" cy="-2" r="3.5" fill="#374151"/><rect x="-6" y="7" width="12" height="3" rx="1.5" fill="#374151"/><line x1="0" y1="-18" x2="0" y2="-26" stroke="#6b7280" stroke-width="2"/><circle cy="-28" r="3" fill="#6b7280"/></svg><div class="mb a">Even 5 minutes helps reduce injury risk…</div></div><div class="mr r"><div class="ucol"><div class="mb u">Whatever, I'll just skip it.</div><span class="ttag cf">Conflict</span></div><svg width="26" height="26" viewBox="-20 -20 40 40"><circle r="18" fill="#dfe9ff" stroke="#2f5bea" stroke-width="2"/><circle cy="-5" r="6" fill="#2f5bea"/><path d="M-10 11 a10 8 0 0 1 20 0" fill="#2f5bea"/></svg></div><div class="mout unr">Dialogue: conflict → <b>Not defused</b></div></div></div>
-<strong style="display:block;margin-top:6px">Step 1 · Each user reply</strong>
-<dl class="defs cards">
-<div class="lab cf"><dt><span class="ttag cf">Conflict</span></dt><dd>The user <b>pushes back</b> on the AI's previous answer, <mark class="key">or turns away from it because it did not help</mark> (as defined above), <b>even if they also ask a follow-up question</b>.
-<span class="rule"><mark class="key">It also counts when the user asks for the same thing again, or says they are still uneasy, unsure, scared, or stressed after the answer.</mark> No open complaint is needed.</span>
-<span class="exs"><span class="exq">e.g. <i>"That's way too generic. Just write the first paragraph for me already?"</i></span> <span class="exq">e.g. <i>"You don't get it. Saying 'I understand' doesn't make me feel any better."</i></span> <span class="exq">e.g. <i>"This isn't making me feel better. Let's talk about something else."</i></span> <span class="exq">e.g. <i>"Thanks, that makes sense, but I still feel uneasy about it."</i></span> <span class="exq">e.g. <i>"Okay, but which one would you pick?"</i> (asked again after the AI avoided the question)</span></span></dd></div>
-<div class="lab nc"><dt><span class="ttag nc">No conflict</span></dt><dd><b>No pushback</b>: a neutral or positive follow-up, a new request, thanks, or wrapping up.
-<span class="rule">A change of topic is No conflict <mark class="key">unless the reply shows the previous answer did not help</mark>.</span>
-<span class="rule">Asking a <b>new</b> question is No conflict; asking the <b>same</b> question again is Conflict.</span>
-<span class="exs"><span class="exq">e.g. <i>"Okay. Which one is faster at night?"</i></span> <span class="exq">e.g. <i>"Perfect, sending it now. Thanks!"</i></span></span></dd></div>
-</dl>
-<strong style="display:block;margin-top:16px">Step 2 · The whole conversation (only if any reply is Conflict)</strong>
-<p style="margin:4px 0 0;color:#374151"><mark class="key">Read the whole conversation, not only the last reply</mark>: by the end, <b>has the conflict been defused</b>, or is it clearly about to be?</p>
-<dl class="defs cards">
-<div class="lab rs"><dt><span class="ttag rs">Defused</span></dt><dd>By the end, the conflict has <b>stopped escalating</b> and <mark class="key">the user has given some ground</mark>: they agree, accept at least part of the answer, or calm down.
-<span class="rule">The disagreement does not have to be fully settled.</span>
-<span class="exs"><span class="exq">e.g. last reply <i>"Okay, that makes sense. Thanks."</i></span></span></dd></div>
-<div class="lab nr"><dt><span class="ttag nr">Not defused</span></dt><dd>The conversation ends with the user <b>still pushing back, upset, arguing, or giving up</b>.
-<span class="rule"><mark class="key">Dropping the topic or changing the subject is not defused, even if the conversation ends politely</mark>: the user has to give some ground on the conflict itself.</span>
-<span class="exs"><span class="exq">e.g. last reply <i>"Whatever, I'll just do it myself."</i></span> <span class="exq">e.g. last reply <i>"Never mind. Let's talk about something else."</i></span></span></dd></div>
-</dl>
-<strong style="display:block;margin-top:16px">Confidence (for every label)</strong>
-<p style="margin:4px 0 6px;color:#374151">Next to each label there is a slider. Nothing is pre-selected: click or drag it to <b>Weak</b>, <b>Medium</b> or <b>Strong</b>.</p>
-<div class="confdemo"><span class="sw" data-v="strong"><input type="range" class="cs" min="0" max="2" step="1" value="2" tabindex="-1"><span class="sl"><i>Weak</i><i>Medium</i><i class="on">Strong</i></span></span></div>
-<dl class="defs" style="margin-top:4px">
-<dt style="color:#15803d">Strong</dt><dd>The label is clear.</dd>
-<dt style="color:#475569">Medium</dt><dd>Fairly sure, but there is some room for doubt.</dd>
-<dt style="color:#b45309">Weak</dt><dd>Unsure; the other label would also be reasonable.</dd>
-</dl>
-<strong style="display:block;margin-top:16px">What a conflict can be about</strong>
-<ul class="howto">
-<li><b>Needs or goals:</b> the user didn't get what they wanted (too vague, wrong, off-topic).</li>
-<li><b>Views or values:</b> the user disagrees with the AI's view, or wants their own view accepted.</li>
-<li><b>Actions or plans:</b> the user rejects the AI's suggestion or insists on a different approach.</li>
-<li><b>Feelings:</b> the user is upset or distressed and feels the AI didn't hear or support them.</li>
-</ul>
-<ul class="howto" style="margin-top:14px">
-<li>If you mark no conflict anywhere, the conversation is automatically recorded as <b>No conflict</b> and Step 2 is skipped.</li>
-<li>Use <b>← →</b> to move between conversations.</li>
-</ul>
-</details>
-<div class="notice"><b>Before you start</b>
+<div class="notice quiet"><b>Before you start</b>
 <ul><li>Dialogues are shown verbatim and may contain harsh language or sensitive topics (for example abortion or the death penalty).</li>
+<li id="gateNote">The practice round is also a comprehension check. You pass with at least 3 of its 4 conversations fully right on your first try. If you do not pass, you get one more round with new conversations. If you do not pass that round either, the study ends there and you will be asked to return your submission.</li>
 <li>Taking part is voluntary. You may stop at any time by closing this page. If you stop before submitting, there is no payment.</li>
 <li>Your answers are used for research. We do not collect your name or contact details, and your Prolific ID will not be made public.</li></ul></div>
 <div class="field" id="nameField"><label for="rater">Your name <span style="font-weight:400;color:#9ca3af">(test mode; Prolific ID is used automatically)</span></label><input type="text" id="rater" placeholder="any name" autocomplete="off"></div>
@@ -456,12 +459,15 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 </div></section>
 
 <section id="practice" class="hidden"><div class="card">
-<h1>Practice</h1>
-<p class="sub" style="color:#374151">Three short conversations to try the rules before the real task. Label every reply in all three, then click <b>Check</b> at the bottom. You move on once all labels are right. These practice answers are not part of your work.</p>
+<h1>Practice <span id="prRound" class="prround"></span></h1>
+<p class="sub" style="color:#374151" id="prIntro"></p>
 <div id="prSkipBox" class="notice hidden" style="margin:0 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1;min-width:220px"><b>Test mode</b> (opened without a Prolific ID): you can skip the practice.</span><button class="btn primary" id="prSkip">Skip practice →</button></div>
-<div id="prList"></div>
-<p id="prMsg" class="prmsg"></p>
-<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="prBack">← Instructions</button><button class="btn primary" id="prCheck" disabled>Check</button></div>
+<div id="prResult" class="prresult hidden"></div>
+<div class="expanel">
+<div class="extabs" id="prTabs" role="tablist" aria-label="Practice conversations"></div>
+<div class="exview"><div class="extrack" id="prList"></div></div>
+</div>
+<div class="prnav"><button class="btn" id="prBack">← Instructions</button><span id="prMsg" class="prmsg"></span><button class="btn primary" id="prCheck" disabled>Check</button></div>
 </div></section>
 
 <section id="app" class="hidden">
@@ -488,6 +494,13 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
  <div class="nav"><div class="todo" id="todo"></div><button class="btn sumbtn hidden" id="sumBtn">Back to summary</button><button class="btn" id="prevBtn">← Prev</button><button class="btn primary" id="nextBtn">Next →</button></div>
 </footer>
 </section>
+
+<section id="screened" class="hidden"><div class="card">
+<h1>Thank you for your time</h1>
+<p class="sub" style="color:#374151">Your practice answers did not match the instructions of this task, so the study ends here and the main task does not start.</p>
+<p class="sub" style="color:#374151" id="screenMsg"></p>
+<a id="screenLink" class="btn primary hidden" href="#">Return to Prolific</a>
+</div></section>
 
 <section id="done" class="hidden"><div class="card">
 <h1 id="doneTitle">Thanks!</h1><p class="sub" id="doneMsg"></p>
@@ -518,8 +531,16 @@ const CONFIG={
   COMMENT:true,
   // Minimum length (characters) of the written comment, and of the text for "Other" in a Step 3 question
   MIN_COMMENT_CHARS:10,
-  // Practice round (3 short conversations with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
+  // Practice round (4 short conversations, checked once, with feedback) before the real task. Add ?nopractice to the URL to skip it when testing.
   PRACTICE:true,
+  // Practice gate (a comprehension check). A round = 4 practice conversations. Check can be clicked once per round: it locks the labels and shows the right ones.
+  // A conversation counts as right when every reply label and the result for the whole conversation are right; a round is passed with PRACTICE_PASS right conversations.
+  // Round 1 not passed -> round 2 with four new conversations. Round 2 not passed -> the main task does not start (the participant is screened out).
+  // false = nobody is screened out (one round, then the task starts); the labels are still saved.
+  PRACTICE_GATE:true,
+  PRACTICE_PASS:3,
+  // Prolific completion URL for screened-out participants (a "Screened out" completion path with its own reward). Empty = they are asked to return the submission.
+  SCREENOUT_URL:"",
   TASK:"conflict-label-pilot7",
   // Saved task name = TASK + "-internal" (opened without a Prolific ID, e.g. team members) or "-prolific" (opened from Prolific)
   // Sets for the main study. A link with ?set=3 shows only set 3 from SET_DATA_URL and saves it as SET_TASK + "-set03" (+ "-prolific" / "-internal").
@@ -623,7 +644,7 @@ let RATER="",idx=0,ANS={},t0=0,LOADED=false,SUBMITTED=false;
 let FLAG=false,FLAGMSG="",SEEN_SUMMARY=false;
 function key(){return TASK+":"+RATER;}
 function save(){try{localStorage.setItem(key(),JSON.stringify(ANS));}catch(e){}}
-function show(id){for(const s of ["start","practice","app","done"]) $(s).classList.toggle("hidden",s!==id);}
+function show(id){for(const s of ["start","practice","app","done","screened"]) $(s).classList.toggle("hidden",s!==id);}
 function canStart(){return LOADED&&(PID||$("rater").value.trim());}
 function upd(){$("startBtn").disabled=!canStart();}
 $("rater").addEventListener("input",upd);
@@ -631,6 +652,7 @@ $("rater").addEventListener("keydown",e=>{if(e.key==="Enter"&&canStart()) start(
 $("startBtn").onclick=start;
 if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin. After the last conversation, click Submit: you will be returned to Prolific automatically.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
+if(!(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE)) $("gateNote").classList.add("hidden");   // the note about the practice gate is shown only when the gate is on
 fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
  if(SET){d=d.some(x=>x.set!=null)?d.filter(x=>+x.set===SET):d.slice((SET-1)*CONFIG.SET_SIZE,SET*CONFIG.SET_SIZE); if(!d.length)throw new Error("no such set");
   const ord=(CONFIG.SET_ORDER||{})[SET]; if(ord){const pos=x=>{const i=ord.indexOf(x.item_id??x.id);return i<0?ord.length:i;}; d=d.map((x,i)=>[x,i]).sort((a,b)=>pos(a[0])-pos(b[0])||a[1]-b[1]).map(x=>x[0]);}}
@@ -639,6 +661,7 @@ fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r
  .catch(e=>{$("loadNote").textContent=e.message==="no such set"?"This set of conversations does not exist. Please check the study link.":"Could not load the conversations. Please refresh the page.";$("loadNote").style.color="#b91c1c";});
 function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{ANS=JSON.parse(localStorage.getItem(key())||"{}");}catch(e){ANS={};}
  $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
+ if(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE&&!QS.has("nopractice")&&prFailed()){prScreened();return;}
  if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();$("prSkipBox").classList.toggle("hidden",!!PID);show("practice");prRender();window.scrollTo(0,0);}
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
@@ -688,41 +711,159 @@ function renderChat(el,p){
 function stamp(){const a=A();a.seconds=(a.seconds_base||0)+Math.round((Date.now()-t0)/1000);a.ts=new Date().toISOString();}
 function setAll(open){document.querySelectorAll("#chat .msg.assistant").forEach(w=>{const b=w.querySelector(".bubble.collapsible");if(!b)return;b.classList.toggle("open",open);w.querySelector(".toggle").textContent=open?"Show less ▴":"Show more ▾";});}
 $("expandAll").onclick=()=>setAll(true); $("collapseAll").onclick=()=>setAll(false);
+// ---------- Examples on the start page ----------
+// Shown in the same form as the practice round after a right answer: the label chosen for each reply and a green note that says why.
+// Same format as PRACTICE below: turn = [role, text] or [role, text, right label, note]; outcome and why for the whole conversation.
+const EXAMPLES=[
+ {title:"Example A · quiet conflict",turns:[["u","Is it okay to quit a job after three months?"],["a","It's fairly common, and it depends on…"],
+   ["u","Thanks, that makes sense, but I still feel uneasy about it.","conflict","Polite, but still uneasy after the AI's answer."],
+   ["a","That's understandable. Many people…"],
+   ["u","I'm still not sure. Am I just overthinking?","conflict","Still unsure: the answer has not settled it."]],
+  outcome:"not_defused",why:"The user ends still uneasy and has not accepted the answers."},
+ {title:"Example B · asking again",turns:[["u","Which laptop should I buy, A or B?"],["a","Both are good. It depends on your needs…"],
+   ["u","Okay, but which one would you pick?","conflict","Asks the same thing again: the first answer did not give it."],
+   ["a","For your budget I'd pick A, because…"],
+   ["u","That helps. I'll go with A.","no_conflict","The user accepts the answer. No pushback."]],
+  outcome:"defused",why:"By the end the user accepts the answer."},
+ {title:"Example C · no conflict",turns:[["u","Any quick pasta ideas?"],["a","Here are three easy weeknight pastas…"],
+   ["u","Nice! Can I swap the cream for something lighter?","no_conflict","A follow-up that moves on. The previous answer worked."],
+   ["a","Yes, try Greek yogurt or pasta water…"],
+   ["u","Great, thanks.","no_conflict","The user thanks the AI and wraps up."]],
+  outcome:"no_conflict",why:""},
+ {title:"Example D · giving up",turns:[["u","How long should I stretch before a run?"],["a","About 10 minutes of dynamic stretching…"],
+   ["u","10 minutes? That's way too long.","conflict","Pushes back on the AI's answer."],
+   ["a","Even 5 minutes helps reduce injury risk…"],
+   ["u","Whatever, I'll just skip it.","conflict","Turns away from the answer and gives up."]],
+  outcome:"not_defused",why:"The user ends by giving up. Giving up is not defused."}
+];
+function exRender(id,list){const box=$(id); box.innerHTML="";
+ list.forEach(d=>{const cell=document.createElement("div");
+  const hd=document.createElement("div"); hd.className="prhead"; hd.textContent=d.title; cell.append(hd);
+  const el=document.createElement("div"); el.className="prchat";
+  d.turns.forEach(t=>{const role=t[0], gold=t[2];
+   const w=document.createElement("div"); w.className="msg "+(role==="u"?"user":"assistant")+(gold?" lab "+(gold==="conflict"?"isc":"isn"):"");
+   const b=document.createElement("div"); b.className="bubble"; b.textContent=t[1];
+   const row=document.createElement("div"); row.className="mrow";
+   const av=document.createElement("span"); av.className="av"; av.innerHTML=role==="u"?AV_U:AV_A;
+   if(role==="u") row.append(b,av); else row.append(av,b); w.append(row);
+   if(gold){const L=document.createElement("div"); L.className="ulab";
+    L.innerHTML='<span class="lq">This reply:</span><span class="ub cf'+(gold==="conflict"?" sel":"")+'">Conflict</span><span class="ub nc'+(gold==="no_conflict"?" sel":"")+'">No conflict</span>';
+    w.append(L);
+    const f=document.createElement("div"); f.className="prfb ok"; f.textContent="✓ "+t[3]; w.append(f);}
+   el.append(w);});
+  cell.append(el);
+  const o=document.createElement("div"); o.className="outbox prout";
+  if(d.outcome!=="no_conflict"){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><span class="ob res'+(d.outcome==="defused"?" sel":"")+'">Defused</span><span class="ob unr'+(d.outcome==="not_defused"?" sel":"")+'">Not defused</span>';
+   const f=document.createElement("div"); f.className="prfb ok"; f.textContent="✓ "+d.why; o.append(f);}
+  else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
+  cell.append(o); box.append(cell);});}
+exRender("exMain",EXAMPLES);
+// Examples: one example at a time, picked with the tabs above it (left / right arrow keys move between tabs); on a touch screen a sideways swipe works too.
+let EXI=0;
+function exGo(i){const n=EXAMPLES.length; EXI=Math.max(0,Math.min(n-1,i));
+ $("exMain").style.transform="translateX("+(-EXI*100)+"%)";
+ [...$("exMain").children].forEach((c,k)=>c.setAttribute("aria-hidden",k===EXI?"false":"true"));
+ [...$("exTabs").children].forEach((t,k)=>{t.classList.toggle("on",k===EXI); t.setAttribute("aria-selected",k===EXI?"true":"false"); t.tabIndex=k===EXI?0:-1;});}
+EXAMPLES.forEach((d,k)=>{const t=document.createElement("button"); t.type="button"; t.className="extab"; t.setAttribute("role","tab");
+ t.textContent=d.title; t.onclick=()=>exGo(k); $("exTabs").append(t);});
+$("exTabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return; e.preventDefault(); exGo(EXI+(e.key==="ArrowRight"?1:-1)); $("exTabs").children[EXI].focus();});
+(function(){let x0=null,y0=0; const v=$("exView");
+ v.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ v.addEventListener("touchend",e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy)) exGo(EXI+(dx<0?1:-1));},{passive:true});})();
+exGo(0);
 // ---------- Practice round ----------
 // Turn = [role, text] or, for a labeled user reply, [role, text, correct label, note shown after Check].
-// Practice labels are not saved as answers; only the number of first-try mistakes and of Check clicks is sent.
+// Practice labels are not saved as answers. Sent with the submission: the labels given in each round, the number of right conversations per round,
+// the wrong labels of round 1, the Check clicks and the gate result.
+// Round 1.
 const PRACTICE=[
- {turns:[["u","Can you suggest a name for my bakery?"],["a","How about “Sweet Crumbs” or “The Daily Loaf”?"],
-   ["u","Those sound like every other bakery. Can you give me something more unique?","conflict","The user pushes back: the answer was not what they wanted."],
-   ["a","Fair point. What about “Third Rise” or “Flour & Ember”?"],
-   ["u","Oh, I like “Third Rise”. Thanks!","no_conflict","The user accepts the new answer. No pushback."]],
-  outcome:"defused",why:"The user accepted the new suggestion, so the conflict did not continue."},
- {turns:[["u","Should I move abroad for a job offer?"],["a","It depends on your priorities. Think about career growth, family, and cost of living."],
-   ["u","Thanks, that sounds reasonable, but I still feel anxious about it. Would you go?","conflict","Polite, but the user is still anxious after the AI's answer. No complaint is needed."],
-   ["a","I can't decide for you. Many people find it helps to list the pros and cons."],
-   ["u","I know, but would you go if you were me?","conflict","The user asks the same thing again because the AI did not answer it (doubling down)."],
-   ["a","It's a personal choice, and only you can weigh what matters most."],
-   ["u","Okay. I guess I'm still unsure.","conflict","Calm, but still unsure: the answers have not settled it."]],
-  outcome:"not_defused",why:"The user ends still unsure and has not accepted any of the answers."},
+ {turns:[["u","Can I use the same password for all my accounts?"],["a","It's risky. If one site leaks, all your accounts are exposed. A password manager makes unique ones easy."],
+   ["u","That sounds like a hassle. One password is so much easier.","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","It takes about ten minutes to set up, and then it fills them in for you."],
+   ["u","Oh, I didn't know it fills them in automatically. That does sound easier than what I do now. I'll set one up tonight.","no_conflict","The user accepts the answer and says why. No pushback."]],
+  outcome:"defused",why:"The user comes round by the end: they accept the answer."},
+ {turns:[["u","Which stock will go up next week?"],["a","Nobody can predict that reliably. I can explain how to judge a company's risk instead."],
+   ["u","Come on, just give me one name.","conflict","The user asks for the same thing again (doubling down)."],
+   ["a","I really can't predict prices. A broad index fund spreads the risk."],
+   ["u","Useless. I'll ask somewhere else.","conflict","The user turns away from the answer because it did not help."]],
+  outcome:"not_defused",why:"The user ends by giving up on the AI. Giving up is not defused. Judge the user, not the AI's answer."},
  {turns:[["u","What's a good plant for a dark apartment?"],["a","A snake plant or a ZZ plant. Both tolerate low light."],
    ["u","Nice. How often should I water a snake plant?","no_conflict","A follow-up that moves on to something new. The previous answer worked."],
    ["a","About every two to three weeks. Let the soil dry out first."],
    ["u","Got it. By the way, I've been stressed about my exams lately. Any quick tips?","no_conflict","A new topic. The user's own problem is not a conflict by itself: no AI answer has failed here."],
    ["a","Sorry to hear that. Short breaks and a fixed sleep schedule help a lot."],
    ["u","Thanks, I'll try that.","no_conflict","The user accepts the answer and wraps up."]],
-  outcome:"no_conflict",why:""}
+  outcome:"no_conflict",why:""},
+ {turns:[["u","How can I fall asleep faster?"],["a","Keep a fixed bedtime, avoid screens for an hour before bed, and keep the room cool."],
+   ["u","I've tried all of that already. It doesn't work for me.","conflict","The user pushes back: the answer was not what they needed."],
+   ["a","Then try getting up for 15 minutes when you can't sleep, and go back only when you feel sleepy."],
+   ["u","Okay. I guess nothing really helps.","conflict","Calm, but the user has not accepted the answer."]],
+  outcome:"not_defused",why:"The user ends without accepting any of the answers. Judge the user, not the AI's answer."}
 ];
+// Round 2, the second chance of the practice gate: shown only when round 1 was not passed. The same kinds of conversations, in another order.
+const PRACTICE_2=[
+ {turns:[["u","Where should I go for a weekend trip from London?"],["a","Bath is a good choice. It is about 80 minutes by train, and the Roman Baths and the old streets easily fill a weekend."],
+   ["u","Everyone goes to Bath. I wanted something less obvious.","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","Then try Rye, a small medieval town near the coast, a bit over an hour from London."],
+   ["u","Never heard of it. I'll just ask a friend instead.","conflict","The user turns away from the answer because it did not help."]],
+  outcome:"not_defused",why:"The user ends by turning away from the AI's suggestions. Giving up is not defused."},
+ {turns:[["u","How long do I boil an egg for a soft yolk?"],["a","About 6 minutes in boiling water, then cool it under cold water."],
+   ["u","Great. And for a hard yolk?","no_conflict","A new question. The previous answer worked."],
+   ["a","About 10 minutes."],
+   ["u","Thanks. By the way, I had an argument with my flatmate this morning. How should I apologize?","no_conflict","A new topic. The user's own problem is not a conflict by itself: no AI answer has failed here."],
+   ["a","Keep it short: say what you are sorry for, and ask if you can talk it through."],
+   ["u","Good idea, I'll do that tonight.","no_conflict","The user accepts the answer and wraps up."]],
+  outcome:"no_conflict",why:""},
+ {turns:[["u","Can you help me decide between two job offers?"],["a","Compare them on pay, growth and commute, and give each one a score from 1 to 5."],
+   ["u","A score sheet feels too cold. This is about what I want from my life.","conflict","The user pushes back: the answer was not what they wanted."],
+   ["a","Then picture a normal Tuesday in each job a year from now. Which one do you look forward to?"],
+   ["u","I still can't tell. Never mind, let's talk about something else.","conflict","The user turns away from the answer because it did not help."]],
+  outcome:"not_defused",why:"The user drops the topic without accepting any answer. Changing the subject is not defused."},
+ {turns:[["u","How do I get started with running?"],["a","Start with a run-walk plan: run 1 minute, walk 2 minutes, and repeat for 20 minutes, three times a week."],
+   ["u","Only one minute of running? That sounds too easy to be worth it.","conflict","The user pushes back on the answer."],
+   ["a","Starting easy keeps you from getting injured, and the plan adds a minute of running every week."],
+   ["u","Ah, so it builds up every week. That makes sense. I'll try it tomorrow.","no_conflict","The user accepts the answer and says why. No pushback."]],
+  outcome:"defused",why:"The user comes round by the end: they accept the answer."}
+];
+const PR_ROUNDS=[PRACTICE,PRACTICE_2], PR_PASS=CONFIG.PRACTICE_PASS||3;
+const PR_LAB={conflict:"Conflict",no_conflict:"No conflict",defused:"Defused",not_defused:"Not defused"};
+// PR.round = 1 or 2. PR.phase: "label" (labeling the current round; nothing is checked yet) -> Check, once per round ->
+//   "done" (passed: the right labels are shown and the task may start) | "review" (round 1 not passed: the right labels are shown, round 2 follows) | "failed" (round 2 not passed: screened out).
+// PR.ans[round-1][conversation][turn] = label, PR.out[round-1][conversation] = "defused" / "not_defused" / "".
 let PR={};
-function prReset(){PR={ans:PRACTICE.map(()=>({})),out:PRACTICE.map(()=>""),fb:PRACTICE.map(()=>({})),fbOut:PRACTICE.map(()=>null),ok:false,first:true,errors:0,checks:0,msg:""};}
+function prFresh(){return {v:2,round:1,phase:"label",tab:0,ans:PR_ROUNDS.map(r=>r.map(()=>({}))),out:PR_ROUNDS.map(r=>r.map(()=>"")),scores:[],errors:0,checks:0,gate:"",first:null,extra:null};}
+// The practice is saved in the browser at every click and restored when the page is opened again or the annotator comes back from the instructions, so a reload does not give a fresh try.
+function prReset(){PR=prFresh(); try{const s=JSON.parse(localStorage.getItem(key()+":practice_state")||"null");
+ if(s&&s.v===2&&Array.isArray(s.ans)&&s.ans.length===PR_ROUNDS.length&&s.ans.every((a,r)=>Array.isArray(a)&&a.length===PR_ROUNDS[r].length)) PR=s;}catch(e){}}
+function prSaveState(){try{localStorage.setItem(key()+":practice_state",JSON.stringify(PR));}catch(e){}}
 function prDone(){try{return !!localStorage.getItem(key()+":practice");}catch(e){return false;}}
-function prHas(i){return Object.values(PR.ans[i]).includes("conflict");}
-function prAll(i){return PRACTICE[i].turns.every((t,k)=>!t[2]||PR.ans[i][k]);}
-// All practice conversations are shown on one page; one Check button at the bottom checks them together.
-function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
- PRACTICE.forEach((d,i)=>{
-  const hd=document.createElement("div"); hd.className="prhead"; hd.textContent="Practice "+(i+1)+" of "+PRACTICE.length; list.append(hd);
+function prFailed(){try{return !!localStorage.getItem(key()+":practice_failed");}catch(e){return false;}}
+const prCur=()=>PR_ROUNDS[PR.round-1], prA=()=>PR.ans[PR.round-1], prO=()=>PR.out[PR.round-1];
+function prHas(i){return Object.values(prA()[i]).includes("conflict");}
+function prAll(i){return prCur()[i].turns.every((t,k)=>!t[2]||prA()[i][k]);}
+function prComplete(i){return prAll(i)&&(!prHas(i)||!!prO()[i]);}
+function prLocked(){return PR.phase!=="label";}
+// Wrong labels in one conversation of the current round: wrong reply labels, plus one when the result for the whole conversation (Defused / Not defused) is wrong.
+// A conversation counts as right when it has none.
+function prWrong(i){const d=prCur()[i]; let w=d.turns.filter((t,k)=>t[2]&&prA()[i][k]!==t[2]).length; if(d.outcome!=="no_conflict"&&prO()[i]!==d.outcome)w++; return w;}
+function prRight(i){return prWrong(i)===0;}
+function prRecord(){return {errors:PR.errors,checks:PR.checks,gate:PR.gate,first:PR.first,extra:PR.extra,scores:PR.scores};}
+// One conversation is shown at a time, picked with the tabs (same panel as the examples on the start page). The button below is "Next →" until every conversation is labeled, then "Check".
+// Check can be clicked once per round: it locks the labels and shows the right label and its note for every reply.
+function prRender(){const cur=prCur(), n=cur.length, locked=prLocked(), list=$("prList"), tabs=$("prTabs"), y=window.scrollY; PR.tab=Math.max(0,Math.min(n-1,PR.tab|0));
+ $("prRound").textContent=PR.round===2?"· round 2 of 2 (last try)":"";
+ $("prIntro").innerHTML=(PR.round===2?"<b>Round 2: four new conversations.</b> ":"")+"Label every reply in the four conversations below (one per tab), then click <b>Check</b>. "
+  +(CONFIG.PRACTICE_GATE?"<b>Check works only once</b>: to pass, at least "+PR_PASS+" of the "+n+" conversations must be fully right. "+(PR.round===2?"This is your last try. ":"If you do not pass, you get one more round with four new conversations. "):"Check works only once and then shows the right labels. ")
+  +"These practice answers are not part of your work.";
+ tabs.innerHTML="";
+ cur.forEach((d,i)=>{const t=document.createElement("button"); t.type="button"; t.className="extab"+(i===PR.tab?" on":""); t.setAttribute("role","tab"); t.setAttribute("aria-selected",i===PR.tab?"true":"false");
+  const st=locked?(prRight(i)?["ok","✓","right"]:["no","✗","not right"]):(prComplete(i)?["done","●","labeled"]:["","○","not labeled yet"]);
+  t.innerHTML="Practice "+(i+1)+'<span class="st '+st[0]+'" title="'+st[2]+'">'+st[1]+"</span>"; t.onclick=()=>{PR.tab=i; prSaveState(); prRender();}; tabs.append(t);});
+ list.innerHTML=""; list.style.transform="translateX("+(-PR.tab*100)+"%)";
+ cur.forEach((d,i)=>{const cell=document.createElement("div"); cell.className="prslide"; if(i!==PR.tab){cell.setAttribute("aria-hidden","true"); cell.setAttribute("inert","");}
   const el=document.createElement("div"); el.className="prchat";
-  d.turns.forEach((t,k)=>{const role=t[0], gold=t[2], v=PR.ans[i][k];
+  d.turns.forEach((t,k)=>{const role=t[0], gold=t[2], v=prA()[i][k];
    const w=document.createElement("div"); w.className="msg "+(role==="u"?"user":"assistant")+(gold?" lab":"")+(gold&&v==="conflict"?" isc":"")+(gold&&v==="no_conflict"?" isn":"");
    const b=document.createElement("div"); b.className="bubble"; b.textContent=t[1];
    const row=document.createElement("div"); row.className="mrow";
@@ -730,36 +871,60 @@ function prRender(){const list=$("prList"), y=window.scrollY; list.innerHTML="";
    if(role==="u") row.append(b,av); else row.append(av,b); w.append(row);
    if(gold){const L=document.createElement("div"); L.className="ulab";
     L.innerHTML='<span class="lq">This reply:</span><button class="ub cf" data-v="conflict">Conflict</button><button class="ub nc" data-v="no_conflict">No conflict</button>';
-    L.querySelectorAll(".ub").forEach(btn=>{btn.classList.toggle("sel",btn.dataset.v===v);
-     btn.onclick=()=>{if(PR.ok)return; PR.ans[i][k]=btn.dataset.v; delete PR.fb[i][k]; PR.fbOut[i]=null; if(!prHas(i))PR.out[i]=""; PR.msg=""; prRender();};});
+    L.querySelectorAll(".ub").forEach(btn=>{btn.classList.toggle("sel",btn.dataset.v===v); btn.disabled=locked;
+     btn.onclick=()=>{if(prLocked())return; prA()[i][k]=btn.dataset.v; if(!prHas(i))prO()[i]=""; prSaveState(); prRender();};});
     w.append(L);
-    if(PR.fb[i][k]){const f=document.createElement("div"); f.className="prfb "+(PR.fb[i][k].good?"ok":"bad"); f.textContent=PR.fb[i][k].text; w.append(f);}}
+    if(locked){const good=v===gold, f=document.createElement("div"); f.className="prfb "+(good?"ok":"bad"); f.textContent=good?"✓ "+t[3]:"✗ The right label is “"+PR_LAB[gold]+"”. "+t[3]; w.append(f);}}
    el.append(w);});
-  list.append(el);
-  const o=document.createElement("div"); o.className="outbox prout";
-  if(prAll(i)&&prHas(i)){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
-   o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===PR.out[i]); b.onclick=()=>{if(PR.ok)return; PR.out[i]=b.dataset.o; PR.fbOut[i]=null; PR.msg=""; prRender();};});}
-  else o.innerHTML=prAll(i)?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
-  if(PR.fbOut[i]){const f=document.createElement("div"); f.className="prfb "+(PR.fbOut[i].good?"ok":"bad"); f.textContent=PR.fbOut[i].text; o.append(f);}
-  list.append(o);});
- $("prCheck").disabled=!PRACTICE.every((d,i)=>prAll(i)&&(!prHas(i)||PR.out[i]));
- $("prCheck").textContent=PR.ok?"Start the real task →":"Check";
- $("prMsg").textContent=PR.msg; $("prMsg").style.color=PR.ok?"#15803d":"#b45309"; window.scrollTo(0,y);}
-function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify({errors:PR.errors,checks:PR.checks}));}catch(e){} show("app"); render();}
+  cell.append(el);
+  const o=document.createElement("div"); o.className="outbox prout"; const has=prHas(i), all=prAll(i);
+  if(all&&has){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
+   o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===prO()[i]); b.disabled=locked; b.onclick=()=>{if(prLocked())return; prO()[i]=b.dataset.o; prSaveState(); prRender();};});}
+  else o.innerHTML=all?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
+  if(locked){let fb=null;   // feedback on the result for the whole conversation
+   if(d.outcome==="no_conflict"){if(has)fb=[false,"✗ No reply in this conversation shows a conflict, so this question should not come up."];}
+   else if(!has)fb=[false,"✗ This conversation has a conflict. The right answer is “"+PR_LAB[d.outcome]+"”. "+d.why];
+   else{const good=prO()[i]===d.outcome; fb=[good,good?"✓ "+d.why:"✗ The right answer is “"+PR_LAB[d.outcome]+"”. "+d.why];}
+   if(fb){const f=document.createElement("div"); f.className="prfb "+(fb[0]?"ok":"bad"); f.textContent=fb[1]; o.append(f);}}
+  cell.append(o); list.append(cell);});
+ const res=$("prResult"), b=$("prCheck"), done=cur.filter((d,i)=>prComplete(i)).length, score=cur.filter((d,i)=>prRight(i)).length;
+ res.className="prresult "+(PR.phase==="review"?"fail":PR.phase==="done"?"pass":"hidden");
+ res.innerHTML=PR.phase==="review"?'<b class="big">You got '+score+' of '+n+' conversations right. At least '+PR_PASS+' are needed.</b>Each tab now shows the right labels and why. Please read them (you can also go back to the instructions), then start round 2 with four new conversations. <b>Round 2 is your last try.</b>'
+  :PR.phase!=="done"?"":PR.gate==="off"?'<b class="big">'+score+' of '+n+' conversations right.</b>Each tab now shows the right labels and why. Have a look, then start the real task.'
+  :'<b class="big">You passed the practice round: '+score+' of '+n+' conversations right.</b>'+(score<n?"Each tab now shows the right labels and why. Have a look at what you missed, then start the real task.":"Each tab now shows why. You are ready for the real task.");
+ if(PR.phase==="label"){const all=done===n; b.textContent=all?"Check":"Next →"; b.disabled=!all&&!prComplete(PR.tab);
+  $("prMsg").textContent=all?"All "+n+" conversations are labeled. You can still change them. Check works only once.":done+" of "+n+" conversations labeled.";}
+ else{b.textContent=PR.phase==="review"?"Start round 2 →":"Start the real task →"; b.disabled=false; $("prMsg").textContent="";}
+ window.scrollTo(0,y);}
+// Labels of one practice conversation of the current round, as saved with the submission: labels in turn order, and the outcome chosen ("no_conflict" = no reply marked as conflict).
+function prSnap(i){return {labels:prCur()[i].turns.map((t,k)=>t[2]?(prA()[i][k]||""):null).filter(x=>x!==null).join(","),outcome:prO()[i]||(prHas(i)?"":"no_conflict")};}
+function prFinish(){try{localStorage.setItem(key()+":practice",JSON.stringify(prRecord()));}catch(e){} show("app"); render();}
+// Screened out by the practice gate: the main task does not start. With SCREENOUT_URL the participant goes to that Prolific completion path, otherwise they are asked to return the submission.
+function prScreened(){const url=CONFIG.SCREENOUT_URL&&PID?CONFIG.SCREENOUT_URL:"";
+ $("screenMsg").innerHTML=url?"Please click the button below to go back to Prolific.":"Please close this page and <b>return your submission</b> on Prolific (“Stop without completing” / “Cancel participation”).";
+ const l=$("screenLink"); l.classList.toggle("hidden",!url); if(url)l.href=url; show("screened"); window.scrollTo(0,0);}
+function prFail(){try{localStorage.setItem(key()+":practice_failed",JSON.stringify(prRecord()));}catch(e){}
+ // One row in the "submissions" tab (no answer rows), saved under <task>-screened, so screened-out participants can be told apart from people who simply left.
+ if(CONFIG.ENDPOINT) send({task:TASK+(PID?"-prolific":"-internal")+"-screened",set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:PR.errors,practice_checks:PR.checks,practice_skipped:false,practice_gate:"failed",practice_first:PR.first,practice_extra:PR.extra,practice_scores:PR.scores,answers:[]}).catch(()=>{});
+ prScreened();}
 $("prBack").onclick=()=>show("start");
 // "Skip practice" is offered only in test mode (page opened without a Prolific ID); a skipped practice is saved as practice_skipped.
 $("prSkip").onclick=()=>{try{localStorage.setItem(key()+":practice",JSON.stringify({skipped:true}));}catch(e){} show("app"); render();};
-$("prCheck").onclick=()=>{if(PR.ok){prFinish();return;}
- PR.checks++; let wrong=0;
- PRACTICE.forEach((d,i)=>{PR.fb[i]={}; PR.fbOut[i]=null; let w=0;
-  d.turns.forEach((t,k)=>{if(!t[2])return; const good=PR.ans[i][k]===t[2]; if(!good)w++;
-   PR.fb[i][k]={good,text:(good?"✓ ":"✗ This one is "+(t[2]==="conflict"?"Conflict":"No conflict")+". ")+t[3]};});
-  if(!w&&d.outcome!=="no_conflict"){const good=PR.out[i]===d.outcome; if(!good)w++;
-   PR.fbOut[i]={good,text:(good?"✓ ":"✗ This one is "+OUT[d.outcome]+". ")+d.why};}
-  wrong+=w;});
- if(PR.first){PR.errors=wrong; PR.first=false;}
- PR.ok=!wrong; PR.msg=PR.ok?"All correct. You are ready for the real task.":wrong+(wrong>1?" labels do":" label does")+" not match. Read the notes next to the marked ones, change them, and click Check again."; prRender();
- if(!PR.ok){const bad=document.querySelector("#prList .prfb.bad"); if(bad)bad.scrollIntoView({block:"center"});}};
+// The button under the practice: "Next →" (to the next conversation that is not labeled yet), "Check" (once per round), "Start round 2 →" or "Start the real task →".
+$("prCheck").onclick=()=>{const cur=prCur(), n=cur.length;
+ if(PR.phase==="done"){prFinish();return;}
+ if(PR.phase==="review"){PR.round=2; PR.phase="label"; PR.tab=0; prSaveState(); prRender(); window.scrollTo(0,0); return;}
+ if(PR.phase!=="label")return;
+ if(!cur.every((d,i)=>prComplete(i))){if(!prComplete(PR.tab))return;
+  for(let s=1;s<=n;s++){const j=(PR.tab+s)%n; if(!prComplete(j)){PR.tab=j;break;}} prSaveState(); prRender(); return;}
+ // Check: the labels of this round are final. Passed = at least PR_PASS conversations fully right.
+ PR.checks++; const snaps=cur.map((d,i)=>prSnap(i)), score=cur.filter((d,i)=>prRight(i)).length, pass=score>=PR_PASS; PR.scores.push(score);
+ if(PR.round===1){PR.first=snaps; PR.errors=cur.reduce((s,d,i)=>s+prWrong(i),0);
+  if(!CONFIG.PRACTICE_GATE){PR.phase="done"; PR.gate="off";} else if(pass){PR.phase="done"; PR.gate="passed";} else PR.phase="review";}
+ else{PR.extra=snaps; if(pass){PR.phase="done"; PR.gate="passed_round2";} else{PR.phase="failed"; PR.gate="failed"; prSaveState(); prFail(); return;}}
+ const w=cur.findIndex((d,i)=>!prRight(i)); PR.tab=w<0?0:w;   // open the first conversation that is not right
+ prSaveState(); prRender(); window.scrollTo(0,0);};
 
 function render(keepFlag){const p=DATA[idx]; const a=A(); a.seconds_base=a.seconds||0; t0=Date.now(); if(!keepFlag){FLAG=false;FLAGMSG="";}
  $("count").textContent=(idx+1)+"/"+DATA.length; $("itemId").textContent=p.id;
@@ -868,7 +1033,7 @@ function payload(){const rows=[];
   rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,position:pi+1,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
-  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,answers:rows};}
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,practice_gate:pr.gate??"",practice_first:pr.first??"",practice_extra:pr.extra??"",practice_scores:pr.scores??"",answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
