@@ -200,10 +200,20 @@ dl.defs{margin:8px 0 0;font-size:14px} dl.defs dt{font-weight:700;margin-top:8px
 .mb.hl{background:#fff7d6;box-shadow:0 0 0 2px #f59e0b}
 .ml{margin-top:4px;text-align:center;font-weight:700;border-radius:6px;padding:4px;font-size:13px}
 .mw{text-align:center;color:#6b7280;font-size:12px}
-/* examples on the start page: the practice form (same classes as the practice round), one example per row */
-.exgrid{display:grid;grid-template-columns:1fr;gap:4px 0;margin:0 0 18px}
+/* examples on the start page: the practice form (same classes as the practice round).
+   The four main examples are a slider: one example at a time over the full width, Prev / Next below it.
+   All slides sit side by side in .extrack, so the slider is as tall as the tallest example and nothing below it jumps. */
+.exgrid{margin:0 0 18px}
 .exgrid .prhead{margin-top:12px}
 .exgrid .ub,.exgrid .ob{cursor:default}
+.exview{overflow:hidden}
+.extrack{display:flex;align-items:flex-start;margin:0;transition:transform .28s ease}
+.extrack>div{flex:0 0 100%;min-width:0}
+.exnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 18px}
+.exnav .btn{padding:6px 14px;font-size:14px;font-weight:600}
+.exnav #exNext:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.exnav .excount{font-size:13.5px;color:#4b5563;font-weight:600}
+@media(prefers-reduced-motion:reduce){.extrack{transition:none}}
 .mc.O .ml{background:#eaf0ff;color:#2f5bea;border:1px solid #2f5bea}
 .mc.C .ml{background:#fef2f2;color:#b91c1c;border:1px solid #b91c1c}
 .mc.S .ml{background:#ecfdf5;color:#15803d;border:1px solid #15803d}
@@ -405,7 +415,8 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
 <strong>Examples</strong> <span style="font-size:13px;color:#6b7280">(the right label for each reply, and why)</span>
-<div class="exgrid" id="exMain"></div>
+<div class="exview" id="exView"><div class="exgrid extrack" id="exMain"></div></div>
+<div class="exnav"><button type="button" class="btn" id="exPrev">&lsaquo; Prev</button><span class="excount" id="exCount" aria-live="polite"></span><button type="button" class="btn" id="exNext">Next example &rsaquo;</button></div>
 <p style="margin:0 0 12px;color:#374151;font-size:14px">You start with a short <b>practice round</b> with feedback. The first user message only opens the conversation, so it is not labeled.</p>
 <details class="more"><summary>More details and examples (optional)</summary>
 <div class="exgrid" id="exMore" style="margin-top:12px"></div>
@@ -764,6 +775,18 @@ function exRender(id,list){const box=$(id); box.innerHTML="";
   else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
   cell.append(o); box.append(cell);});}
 exRender("exMain",EXAMPLES); exRender("exMore",EXAMPLES_MORE);
+// Examples slider: one example at a time. Prev / Next move it; on a touch screen a sideways swipe does too.
+let EXI=0;
+function exGo(i){const n=EXAMPLES.length; EXI=Math.max(0,Math.min(n-1,i));
+ $("exMain").style.transform="translateX("+(-EXI*100)+"%)";
+ [...$("exMain").children].forEach((c,k)=>c.setAttribute("aria-hidden",k===EXI?"false":"true"));
+ $("exCount").textContent="Example "+(EXI+1)+" of "+n; $("exPrev").disabled=EXI===0; $("exNext").disabled=EXI===n-1;}
+$("exPrev").onclick=()=>exGo(EXI-1); $("exNext").onclick=()=>exGo(EXI+1);
+(function(){let x0=null,y0=0; const v=$("exView");
+ v.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ v.addEventListener("touchend",e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>1.5*Math.abs(dy)) exGo(EXI+(dx<0?1:-1));},{passive:true});})();
+exGo(0);
 // ---------- Practice round ----------
 // Turn = [role, text] or, for a labeled user reply, [role, text, correct label, note shown after Check].
 // key:true marks the conversations that decide the practice gate (CONFIG.PRACTICE_GATE): the AI gives a proper answer, the user still does not accept it.
