@@ -519,6 +519,9 @@ const CONFIG={
   DATA_URL:"annotation_items.json",
   // Number of dialogues to show (0 = all)
   MAX_DIALOGUES:0,
+  // true = a conversation that ends with an AI answer is shown without that last answer, so every conversation ends with the user's reply.
+  // Nothing follows that answer, so it cannot change any label. The data files are not changed and the saved rows stay the same.
+  DROP_LAST_AI_TURN:true,
   // Confidence pre-selected when a label is chosen ("weak" / "medium" / "strong", or "" for none = annotator must pick)
   DEFAULT_CONFIDENCE:"",
   // Step 3 click questions (reason for the labels, what was hard to decide). false = off: Step 3 is only the written comment below.
@@ -563,14 +566,16 @@ const PID=QS.get("PROLIFIC_PID")||"", STUDY_ID=QS.get("STUDY_ID")||"", SESSION_I
 // SET = set number from the link (0 = no set: the default conversations). TASK = name the answers are saved under.
 const SET=/^[1-9]\d*$/.test(QS.get("set")||"")?+QS.get("set"):0;
 const TASK=SET?CONFIG.SET_TASK+"-set"+String(SET).padStart(2,"0"):CONFIG.TASK;
+// CONFIG.DROP_LAST_AI_TURN: turns after the last user turn (an AI answer nobody replied to) are not shown.
+function trimEnd(dia){if(!CONFIG.DROP_LAST_AI_TURN)return dia; let n=dia.length; while(n>0&&dia[n-1].role!=="user")n--; return dia.slice(0,n);}
 // user-agent utterances = every user turn except the opening one
 function prep(dialogues){return dialogues.map(d=>{
  // annotation_items.json format: {item_id, turns:[{utt_id, role, text, to_label}]}
  if(d.turns){const dia=d.turns.map(t=>({role:t.role,content:t.text}));const ut=[];
   d.turns.forEach((t,k)=>{if(t.to_label)ut.push({uid:d.item_id+"_"+t.utt_id,utt_id:t.utt_id,turn_index:k+1,k});});
-  return {id:d.item_id,set:d.set??(SET||""),dialogue:dia,utts:ut};}const ut=[];let n=0;
+  return {id:d.item_id,set:d.set??(SET||""),dialogue:trimEnd(dia),utts:ut};}const ut=[];let n=0;
  d.dialogue.forEach((m,k)=>{if(m.role!=="user")return;n++;if(n>=2)ut.push({uid:d.id+"_u"+n,utt_id:"U"+n,turn_index:k+1,k});});
- return {id:d.id,set:d.set??(SET||""),dialogue:d.dialogue,utts:ut};});}
+ return {id:d.id,set:d.set??(SET||""),dialogue:trimEnd(d.dialogue),utts:ut};});}
 const OUT={defused:"Defused",not_defused:"Not defused",no_conflict:"No conflict"};
 // Confidence slider. With DEFAULT_CONFIDENCE "" it starts unset (dimmed, no level highlighted) and the annotator has to click or drag it.
 const CONF_LEVELS=["weak","medium","strong"];
@@ -1033,7 +1038,7 @@ function payload(){const rows=[];
   rows.push({item_id:p.id+"_dialogue",dialogue_id:p.id,set:p.set,position:pi+1,utt_id:"dialogue",turn_index:"dialogue",label:complete(p)?outcome(p,a):"",confidence:hasConflict(p,a)?(a.oconf||""):"",seconds:a.seconds??"",answered_at:a.ts||"",reason:(a.reason||[]).join(";"),reason_other:(a.reason||[]).includes("other")?(a.reasonOther||"").trim():"",difficulty:(a.hard||[]).join(";"),difficulty_other:(a.hard||[]).includes("other")?(a.hardOther||"").trim():"",comment:(a.comment||"").trim()});});
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
-  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,practice_gate:pr.gate??"",practice_first:pr.first??"",practice_extra:pr.extra??"",practice_scores:pr.scores??"",answers:rows};}
+  user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,practice_gate:pr.gate??"",practice_first:pr.first??"",practice_extra:pr.extra??"",practice_scores:pr.scores??"",last_ai_turn_hidden:!!CONFIG.DROP_LAST_AI_TURN,answers:rows};}
 async function send(body){
  const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
  try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
