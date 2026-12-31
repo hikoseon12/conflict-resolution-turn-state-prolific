@@ -658,7 +658,9 @@ $("rater").addEventListener("keydown",e=>{if(e.key==="Enter"&&canStart()) start(
 $("startBtn").onclick=start;
 if(PID){$("nameField").classList.add("hidden");$("pidNote").classList.remove("hidden");$("pidNote").textContent="✓ Prolific ID detected. Click Start to begin. After the last conversation, click Submit: you will be returned to Prolific automatically.";}
 if(QS.has("debug")) $("exportBtn").classList.remove("hidden");
-if(!(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE)) $("gateNote").classList.add("hidden");   // the note about the practice gate is shown only when the gate is on
+if(!(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE)) $("gateNote").classList.add("hidden");
+// With a Prolific screen-out path, the notice says screened-out participants are sent back to Prolific and paid the screening reward.
+if(CONFIG.SCREENOUT_URL&&PID) $("gateNote").innerHTML=$("gateNote").innerHTML.replace("you will be asked to return your submission.","you are sent back to Prolific and paid a small fixed amount for the screening.");   // the note about the practice gate is shown only when the gate is on
 fetch(SET?CONFIG.SET_DATA_URL:CONFIG.DATA_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
  if(SET){d=d.some(x=>x.set!=null)?d.filter(x=>+x.set===SET):d.slice((SET-1)*CONFIG.SET_SIZE,SET*CONFIG.SET_SIZE); if(!d.length)throw new Error("no such set");
   const ord=(CONFIG.SET_ORDER||{})[SET]; if(ord){const pos=x=>{const i=ord.indexOf(x.item_id??x.id);return i<0?ord.length:i;}; d=d.map((x,i)=>[x,i]).sort((a,b)=>pos(a[0])-pos(b[0])||a[1]-b[1]).map(x=>x[0]);}}
