@@ -262,6 +262,7 @@ h2.sec .secnote{font-size:13px;font-weight:400;color:#6b7280}
 .choice.O.sel{background:#2f5bea;color:#fff;border-color:#2f5bea}
 .choice.C.sel{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .choice.R.sel{background:#15803d;color:#fff;border-color:#15803d}
+.oqh{display:block;font-weight:400;font-size:12.5px;color:#6b7280;margin-top:2px}
 </style><style>
 ol.steps{margin:4px 0 14px;padding-left:22px;color:#374151} ol.steps li{margin:4px 0}
 .ttag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 8px;border:1px solid}
@@ -438,7 +439,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <h2 class="sec">What you do</h2>
 <ol class="steps">
 <li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <mark class="key">Judge the user's reply, not the AI's answer.</mark> <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
-<li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark> <b>Judge the user, not the AI's answer:</b> if the user gives no ground by the end, it is not defused.</li>
+<li><b>The whole conversation</b> (only if you marked a conflict): from the <b>user's side</b>, was <b>their</b> conflict defused? Look at the user's own last replies. <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark> <b>Judge the user, not the AI's answer:</b> if the user gives no ground by the end, it is not defused.</li>
 <li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
 <h2 class="sec">Examples <span class="secnote">(the right label for each reply, and why)</span></h2>
@@ -758,7 +759,7 @@ function exRender(id,list){const box=$(id); box.innerHTML="";
    el.append(w);});
   cell.append(el);
   const o=document.createElement("div"); o.className="outbox prout";
-  if(d.outcome!=="no_conflict"){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><span class="ob res'+(d.outcome==="defused"?" sel":"")+'">Defused</span><span class="ob unr'+(d.outcome==="not_defused"?" sel":"")+'">Not defused</span>';
+  if(d.outcome!=="no_conflict"){o.innerHTML='<span class="oq">You marked a conflict. <b>From the user\'s side:</b> do the user\'s own replies show that <b>their</b> conflict with the AI was defused by the end?<span class="oqh">Go by what the user says, not by whether you think the AI\'s answer was good.</span></span><span class="ob res'+(d.outcome==="defused"?" sel":"")+'">Defused</span><span class="ob unr'+(d.outcome==="not_defused"?" sel":"")+'">Not defused</span>';
    const f=document.createElement("div"); f.className="prfb ok"; f.textContent="✓ "+d.why; o.append(f);}
   else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
   cell.append(o); box.append(cell);});}
@@ -883,7 +884,7 @@ function prRender(){const cur=prCur(), n=cur.length, locked=prLocked(), list=$("
    el.append(w);});
   cell.append(el);
   const o=document.createElement("div"); o.className="outbox prout"; const has=prHas(i), all=prAll(i);
-  if(all&&has){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
+  if(all&&has){o.innerHTML='<span class="oq">You marked a conflict. <b>From the user\'s side:</b> do the user\'s own replies show that <b>their</b> conflict with the AI was defused by the end?<span class="oqh">Go by what the user says, not by whether you think the AI\'s answer was good.</span></span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
    o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===prO()[i]); b.disabled=locked; b.onclick=()=>{if(prLocked())return; prO()[i]=b.dataset.o; prSaveState(); prRender();};});}
   else o.innerHTML=all?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
   if(locked){let fb=null;   // feedback on the result for the whole conversation
@@ -946,7 +947,7 @@ function paint(){const p=DATA[idx], a=A();
 });
  const nLab=p.utts.filter(u=>a.utt[u.uid]).length, all=nLab===p.utts.length, box=$("outBox");
  if(hasConflict(p,a)&&all){
-  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span>'+CONF_SLIDER+'</span>';
+  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. <b>From the user\'s side:</b> do the user\'s own replies show that <b>their</b> conflict with the AI was defused by the end?<span class="oqh">Go by what the user says, not by whether you think the AI\'s answer was good.</span></span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span>'+CONF_SLIDER+'</span>';
   box.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===a.outcome);
    b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf&&CONFIG.DEFAULT_CONFIDENCE)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
   const oc=box.querySelector(".crow"); oc.classList.toggle("off",!a.outcome); oc.classList.toggle("need",!!a.outcome&&!a.oconf);
