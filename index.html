@@ -550,7 +550,8 @@ const CONFIG={
   // A set = the conversations whose "set" field has that number or, if the file has no "set" fields, SET_SIZE conversations in file order.
   // Without ?set= the page works as before (DATA_URL and TASK). Add &nopractice=1 to a set link for annotators who already did the practice.
   SET_DATA_URL:"main_items.json",
-  SET_TASK:"conflict-label-main",
+  // v4 = revised instructions (user's point of view), rerun of Set 1 from Pilot ver.3. ver.3 answers were saved as "conflict-label-main-set01-…".
+  SET_TASK:"conflict-label-main-v4",
   SET_SIZE:10,
   // Order in which the conversations of a set are shown: item ids, clearest first (a rough reading of how hard each one is to label, not a label).
   // A set without an entry keeps the order of the file; ids that are not listed come after the listed ones, in file order.
