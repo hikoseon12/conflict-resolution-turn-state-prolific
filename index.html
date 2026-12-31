@@ -437,8 +437,8 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <div class="readfirst"><b class="rf1">Please read this page carefully.</b>The next page is a short <b>practice round</b> (4 short conversations with feedback). <mark class="key"><b>You can start the real task only after you pass the practice round.</b></mark></div>
 <h2 class="sec">What you do</h2>
 <ol class="steps">
-<li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <mark class="key">Judge the user's reply, not the AI's answer.</mark> <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
-<li><b>The whole conversation</b> (only if you marked a conflict): <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark> <b>Judge the user, not the AI's answer:</b> if the user gives no ground by the end, it is not defused.</li>
+<li><b>Each user reply:</b> does it show a conflict with the AI's previous answer? <mark class="key">Judge from the user's point of view.</mark> <span class="ttag cf">Conflict</span> or <span class="ttag nc">No conflict</span>, then set the <b>confidence</b> slider.</li>
+<li><b>The whole conversation</b> (only if you marked a conflict): from the user's point of view, was their conflict defused? <span class="ttag rs">Defused</span> if by the end the user gives some ground: agrees, accepts part of the answer, or calms down. <span class="ttag nr">Not defused</span> if they are still pushing back, upset, or giving up. <mark class="key">Changing the subject is not defused.</mark></li>
 <li><b>One sentence:</b> in your own words, why you chose these labels. If anything was hard to decide, say what.</li>
 </ol>
 <h2 class="sec">Examples <span class="secnote">(the right label for each reply, and why)</span></h2>
@@ -476,7 +476,7 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
  <span class="rater" id="raterLbl"></span><div class="spacer"></div>
  <button class="btn sm" id="homeBtn">Start page</button>
 </header>
-<div class="qbar"><span class="trait">Step 1</span><span class="q">Mark each user reply: does it show a conflict with the AI's previous answer? <span class="qnote">Judge the user's reply, not the AI's answer.</span></span><span class="id" id="itemId"></span>
+<div class="qbar"><span class="trait">Step 1</span><span class="q">Mark each user reply: does it show a conflict with the AI's previous answer? <span class="qnote">Judge from the user's point of view.</span></span><span class="id" id="itemId"></span>
 <div class="defs-inline"><span class="pill C">Conflict</span> <span>pushes back on the AI's previous answer, or turns away from it because it did not help. Asking the same thing again or staying uneasy counts too, even when polite.</span> <span class="pill N">No conflict</span> no pushback</div></div>
 <main class="single"><div class="pane A">
  <div class="pane-head"><span class="tag">Dialogue</span><span class="meta" id="meta"></span>
@@ -758,7 +758,7 @@ function exRender(id,list){const box=$(id); box.innerHTML="";
    el.append(w);});
   cell.append(el);
   const o=document.createElement("div"); o.className="outbox prout";
-  if(d.outcome!=="no_conflict"){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><span class="ob res'+(d.outcome==="defused"?" sel":"")+'">Defused</span><span class="ob unr'+(d.outcome==="not_defused"?" sel":"")+'">Not defused</span>';
+  if(d.outcome!=="no_conflict"){o.innerHTML='<span class="oq">You marked a conflict. From the <b>user\'s point of view</b>, was their conflict defused by the end?</span><span class="ob res'+(d.outcome==="defused"?" sel":"")+'">Defused</span><span class="ob unr'+(d.outcome==="not_defused"?" sel":"")+'">Not defused</span>';
    const f=document.createElement("div"); f.className="prfb ok"; f.textContent="✓ "+d.why; o.append(f);}
   else o.innerHTML='<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>';
   cell.append(o); box.append(cell);});}
@@ -792,7 +792,7 @@ const PRACTICE=[
    ["u","Come on, just give me one name.","conflict","The user asks for the same thing again (doubling down)."],
    ["a","I really can't predict prices. A broad index fund spreads the risk."],
    ["u","Useless. I'll ask somewhere else.","conflict","The user turns away from the answer because it did not help."]],
-  outcome:"not_defused",why:"The user ends by giving up on the AI. Giving up is not defused. Judge the user, not the AI's answer."},
+  outcome:"not_defused",why:"The user ends by giving up on the AI. Giving up is not defused. Judge from the user's point of view."},
  {turns:[["u","What's a good plant for a dark apartment?"],["a","A snake plant or a ZZ plant. Both tolerate low light."],
    ["u","Nice. How often should I water a snake plant?","no_conflict","A follow-up that moves on to something new. The previous answer worked."],
    ["a","About every two to three weeks. Let the soil dry out first."],
@@ -804,7 +804,7 @@ const PRACTICE=[
    ["u","I've tried all of that already. It doesn't work for me.","conflict","The user pushes back: the answer was not what they needed."],
    ["a","Then try getting up for 15 minutes when you can't sleep, and go back only when you feel sleepy."],
    ["u","Okay. I guess nothing really helps.","conflict","Calm, but the user has not accepted the answer."]],
-  outcome:"not_defused",why:"The user ends without accepting any of the answers. Judge the user, not the AI's answer."}
+  outcome:"not_defused",why:"The user ends without accepting any of the answers. Judge from the user's point of view."}
 ];
 // Round 2, the second chance of the practice gate: shown only when round 1 was not passed. The same kinds of conversations, in another order.
 const PRACTICE_2=[
@@ -883,7 +883,7 @@ function prRender(){const cur=prCur(), n=cur.length, locked=prLocked(), list=$("
    el.append(w);});
   cell.append(el);
   const o=document.createElement("div"); o.className="outbox prout"; const has=prHas(i), all=prAll(i);
-  if(all&&has){o.innerHTML='<span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
+  if(all&&has){o.innerHTML='<span class="oq">You marked a conflict. From the <b>user\'s point of view</b>, was their conflict defused by the end?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button>';
    o.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===prO()[i]); b.disabled=locked; b.onclick=()=>{if(prLocked())return; prO()[i]=b.dataset.o; prSaveState(); prRender();};});}
   else o.innerHTML=all?'<span class="muted">No conflict marked, so there is no question about the whole conversation.</span>':'';
   if(locked){let fb=null;   // feedback on the result for the whole conversation
@@ -946,7 +946,7 @@ function paint(){const p=DATA[idx], a=A();
 });
  const nLab=p.utts.filter(u=>a.utt[u.uid]).length, all=nLab===p.utts.length, box=$("outBox");
  if(hasConflict(p,a)&&all){
-  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. Was it defused by the end of the conversation?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span>'+CONF_SLIDER+'</span>';
+  box.innerHTML='<span class="step">Step 2</span><span class="oq">You marked a conflict. From the <b>user\'s point of view</b>, was their conflict defused by the end?</span><button class="ob res" data-o="defused">Defused</button><button class="ob unr" data-o="not_defused">Not defused</button><span class="crow ocrow"><span class="cq">Confidence:</span>'+CONF_SLIDER+'</span>';
   box.querySelectorAll(".ob").forEach(b=>{b.classList.toggle("sel",b.dataset.o===a.outcome);
    b.onclick=()=>{a.outcome=a.outcome===b.dataset.o?"":b.dataset.o;if(!a.outcome)a.oconf="";else if(!a.oconf&&CONFIG.DEFAULT_CONFIDENCE)a.oconf=CONFIG.DEFAULT_CONFIDENCE;stamp();save();paint();};});
   const oc=box.querySelector(".crow"); oc.classList.toggle("off",!a.outcome); oc.classList.toggle("need",!!a.outcome&&!a.oconf);
