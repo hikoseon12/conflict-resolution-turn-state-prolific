@@ -507,6 +507,11 @@ footer.answer .nav{order:5;flex-basis:100%;flex-wrap:wrap}
 <table class="assign" id="summary" style="margin:0 0 18px"></table>
 <p id="submitMsg" style="font-size:14px;margin:12px 0 0"></p>
 <div style="display:flex;gap:8px;margin-top:14px;align-items:center"><button class="btn" id="backBtn">Review answers</button><button class="btn primary" id="submitBtn">Submit</button><a id="returnLink" class="btn primary hidden" href="#">Return to Prolific</a><button class="btn sm hidden" id="exportBtn" style="margin-left:auto">Export JSON</button></div>
+<div id="failBox" class="hidden" style="margin-top:14px;padding:12px 14px;border:1px solid #fca5a5;background:#fef2f2;border-radius:10px;font-size:14px">
+<b>Still not saved?</b> Your work is not lost. Please do this:
+<ol style="margin:8px 0 8px 20px;padding:0"><li>Click <b>Copy my answers</b>.</li><li>Paste them into a message to the researcher on Prolific.</li><li>Then click <b>Return to Prolific</b>.</li></ol>
+<button type="button" class="btn sm" id="copyBtn">Copy my answers</button> <span id="copyMsg" style="color:#065f46"></span>
+<textarea id="backupBox" readonly style="width:100%;height:110px;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea></div>
 <textarea id="exportBox" class="hidden" style="width:100%;height:220px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>
 </div></section>
 <script>
@@ -683,6 +688,7 @@ function start(){if(!canStart())return;RATER=PID||$("rater").value.trim();try{AN
  $("raterLbl").textContent=PID?"":"Annotator: "+RATER; idx=0;
  if(CONFIG.PRACTICE&&CONFIG.PRACTICE_GATE&&!QS.has("nopractice")&&prFailed()){prScreened();return;}
  if(CONFIG.PRACTICE&&!QS.has("nopractice")&&!prDone()){prReset();$("prSkipBox").classList.toggle("hidden",!!PID);show("practice");prRender();window.scrollTo(0,0);}
+ else if(DATA.length&&DATA.every(complete)){finish();}   // every conversation is already complete (the page was opened again): go straight to the last page, where Submit is
  else{show("app");render();}}
 // Step 3 options: [code saved in the sheet, text shown]. "c" = the annotator marked a conflict, "n" = no conflict marked.
 const REASONS={
@@ -1054,16 +1060,38 @@ function payload(){const rows=[];
  let pr={};try{pr=JSON.parse(localStorage.getItem(key()+":practice")||"{}");}catch(e){}
  return {task:TASK+(PID?"-prolific":"-internal"),set:SET||"",submission_id:(PID||RATER)+"-"+Date.now(),prolific_pid:PID,study_id:STUDY_ID,session_id:SESSION_ID,rater:RATER,
   user_agent:navigator.userAgent,submitted_at:new Date().toISOString(),practice_errors:pr.errors??"",practice_checks:pr.checks??"",practice_skipped:!!pr.skipped,practice_gate:pr.gate??"",practice_first:pr.first??"",practice_extra:pr.extra??"",practice_scores:pr.scores??"",last_ai_turn_hidden:!!CONFIG.DROP_LAST_AI_TURN,answers:rows};}
+// A save counts only when the endpoint answers {ok:true}. Up to 3 tries with a short pause. A reply that cannot be read is NOT a save
+// (before 2027-01-01 an unreadable reply was followed by a no-cors request that was taken as success: one submission was lost that way).
+const SAVE_TRIES=3;
 async function send(body){
- const opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
- try{const r=await fetch(CONFIG.ENDPOINT,opts);const j=await r.json();if(!j.ok)throw new Error(j.error||"save failed");return true;}
- catch(e){try{await fetch(CONFIG.ENDPOINT,{...opts,mode:"no-cors"});return true;}catch(e2){return false;}}
+ for(let i=0;i<SAVE_TRIES;i++){
+  try{const r=await fetch(CONFIG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,save_try:i+1})});
+   const j=await r.json(); if(j&&j.ok) return true;}catch(e){}
+  if(i<SAVE_TRIES-1) await new Promise(r=>setTimeout(r,1500*(i+1)));
+ }
+ // Last resort, never counted as saved: one request whose reply cannot be read. If it arrives, the sheet has the answers (save_mode marks it).
+ try{fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,save_mode:"no-cors"})}).catch(()=>{});}catch(e){}
+ return false;
 }
+// Short copy of the answers that a participant can paste into a message when saving cannot be confirmed:
+// [dialogue, message labels in order (C/N), their confidence (s/m/w), dialogue label (D/ND/NC), its confidence, comment]
+function backupText(body){
+ const L={conflict:"C",no_conflict:"N"}, D={defused:"D",not_defused:"ND",no_conflict:"NC"}, F={strong:"s",medium:"m",weak:"w"}, by=new Map();
+ body.answers.forEach(r=>{if(!by.has(r.dialogue_id))by.set(r.dialogue_id,{u:"",f:"",d:"",df:"",t:""}); const x=by.get(r.dialogue_id);
+  if(r.utt_id==="dialogue"){x.d=D[r.label]||r.label;x.df=F[r.confidence]||"-";x.t=r.comment||"";} else{x.u+=L[r.label]||"?";x.f+=F[r.confidence]||"-";}});
+ return JSON.stringify({v:1,task:body.task,pid:body.prolific_pid||body.rater,study:body.study_id,session:body.session_id,at:body.submitted_at,a:[...by].map(([id,x])=>[id,x.u,x.f,x.d,x.df,x.t])});
+}
+let SAVE_FAILS=0;
 $("submitBtn").onclick=async()=>{
  const b=$("submitBtn"); b.disabled=true; $("submitMsg").style.color="#6b7280"; $("submitMsg").textContent="Saving…";
  const body=payload(); try{localStorage.setItem(key()+":submitted",JSON.stringify(body));}catch(e){}
  const ok=CONFIG.ENDPOINT?await send(body):true;
- if(!ok){$("submitMsg").style.color="#b91c1c";$("submitMsg").textContent="Saving failed. Please check your connection and click Submit again.";b.disabled=false;return;}
+ if(!ok){SAVE_FAILS++; b.disabled=false; $("submitMsg").style.color="#b91c1c";
+  $("submitMsg").textContent="We could not confirm that your answers were saved. Please check your connection, wait a moment, and click Submit again.";
+  if(SAVE_FAILS>=2){$("backupBox").value=backupText(body); $("failBox").classList.remove("hidden");
+   if(CONFIG.COMPLETION_URL&&PID){const l=$("returnLink");l.href=CONFIG.COMPLETION_URL;l.classList.remove("hidden");}}
+  return;}
+ $("failBox").classList.add("hidden");
  SUBMITTED=true; $("backBtn").classList.add("hidden"); b.classList.add("hidden"); $("summary").style.pointerEvents="none";   // answers are saved: the rows no longer open conversations
  if(!CONFIG.ENDPOINT){$("submitMsg").style.color="#b45309";$("submitMsg").textContent="Test mode: no endpoint is set, so nothing was saved.";return;}
  $("submitMsg").style.color="#065f46"; $("submitMsg").textContent="✓ Your answers were saved. Thank you!";
@@ -1072,6 +1100,8 @@ $("submitBtn").onclick=async()=>{
   $("submitMsg").textContent+=" Returning you to Prolific…"+(cc?` If nothing happens, click “Return to Prolific” or enter the completion code ${cc} on Prolific.`:"");
   setTimeout(()=>{location.href=CONFIG.COMPLETION_URL;},2500);}
 };
+$("copyBtn").onclick=async()=>{const t=$("backupBox"); t.select(); let ok=false; try{await navigator.clipboard.writeText(t.value);ok=true;}catch(e){try{ok=document.execCommand("copy");}catch(e2){}}
+ $("copyMsg").textContent=ok?"Copied. Now paste it into a Prolific message.":"Select the text in the box and copy it (Ctrl+C or Cmd+C).";};
 $("backBtn").onclick=()=>{show("app");render();};
 $("sumBtn").onclick=finish;
 $("exportBtn").onclick=()=>{const box=$("exportBox");box.classList.remove("hidden");box.value=JSON.stringify(payload(),null,2);box.select();};
