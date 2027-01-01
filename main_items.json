@@ -2185,7 +2185,7 @@
  },
  {
   "item_id": "M032",
-  "set": 4,
+  "set": null,
   "turns": [
    {
     "utt_id": "U1",
@@ -8377,7 +8377,7 @@
  },
  {
   "item_id": "M122",
-  "set": 13,
+  "set": 4,
   "turns": [
    {
     "utt_id": "U1",
