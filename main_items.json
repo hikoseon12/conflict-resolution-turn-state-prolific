@@ -991,7 +991,7 @@
  },
  {
   "item_id": "M015",
-  "set": 2,
+  "set": null,
   "turns": [
    {
     "utt_id": "U1",
@@ -1339,7 +1339,7 @@
  },
  {
   "item_id": "M020",
-  "set": 2,
+  "set": null,
   "turns": [
    {
     "utt_id": "U1",
@@ -5923,7 +5923,7 @@
  },
  {
   "item_id": "M087",
-  "set": 9,
+  "set": null,
   "turns": [
    {
     "utt_id": "U1",
@@ -7069,7 +7069,7 @@
  },
  {
   "item_id": "M103",
-  "set": 11,
+  "set": 2,
   "turns": [
    {
     "utt_id": "U1",
@@ -10975,7 +10975,7 @@
  },
  {
   "item_id": "M159",
-  "set": 16,
+  "set": 9,
   "turns": [
    {
     "utt_id": "U1",
@@ -13141,7 +13141,7 @@
  },
  {
   "item_id": "M190",
-  "set": 19,
+  "set": 2,
   "turns": [
    {
     "utt_id": "U1",
